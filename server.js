@@ -172,6 +172,7 @@ if (DATA_DIR === PERSISTENT_DIR) {
 
 // Load questions bank (base seed + persistent custom imports)
 let QUESTIONS = [];
+let SEED_QUESTION_IDS = new Set();
 
 function hasQuestionMedia(q) {
   if (!q || typeof q !== "object") return false;
@@ -189,13 +190,15 @@ function hasQuestionMedia(q) {
 
 function loadQuestions() {
   const mergedMap = new Map();
-  const loadList = (filePath) => {
+  const seedIds = new Set();
+  const loadList = (filePath, isSeed = false) => {
     try {
       if (fs.existsSync(filePath)) {
         const list = JSON.parse(fs.readFileSync(filePath, "utf8"));
         if (Array.isArray(list)) {
           for (const item of list) {
             if (item && Number.isInteger(item.id)) {
+              if (isSeed) seedIds.add(item.id);
               const normalized = { ...item, has_image: hasQuestionMedia(item) };
               mergedMap.set(item.id, normalized);
             }
@@ -206,8 +209,9 @@ function loadQuestions() {
       console.error(`Failed to load questions from ${filePath}:`, e);
     }
   };
-  loadList(QUESTIONS_FILE);
-  loadList(CUSTOM_QUESTIONS_FILE);
+  loadList(QUESTIONS_FILE, true);
+  SEED_QUESTION_IDS = seedIds;
+  loadList(CUSTOM_QUESTIONS_FILE, false);
   QUESTIONS = Array.from(mergedMap.values()).sort((a, b) => a.id - b.id);
   return QUESTIONS;
 }
@@ -826,6 +830,19 @@ function getQNetSchedule(currentKST = getKSTDateString()) {
     };
   }
 
+  let qnetSyncCache = null;
+  for (const cacheCandidate of [
+    path.join(DATA_DIR, "qnet_schedule_cache.json"),
+    path.join(__dirname, "data", "qnet_schedule_cache.json")
+  ]) {
+    try {
+      if (fs.existsSync(cacheCandidate)) {
+        qnetSyncCache = JSON.parse(fs.readFileSync(cacheCandidate, "utf8"));
+        break;
+      }
+    } catch (e) {}
+  }
+
   return {
     kstDate: currentKST,
     nextWritten,
@@ -833,7 +850,8 @@ function getQNetSchedule(currentKST = getKSTDateString()) {
     schedules: evaluatedSchedules,
     official_source: "한국산업인력공단 Q-Net 국가기술자격 시험일정 (종목코드: 1150 전기기사)",
     qnet_url: "https://www.q-net.or.kr/crf005.do?id=crf00505&gSite=Q&gId=&jmCd=1150",
-    kec_url: "https://www.kea.kr"
+    kec_url: "https://www.kea.kr",
+    ...(qnetSyncCache ? { apiSyncInfo: { updatedAt: qnetSyncCache.updatedAt, liveSynced: Boolean(qnetSyncCache.liveSynced) } } : {})
   };
 }
 
@@ -902,7 +920,8 @@ function parseJSONBody(req, maxBytes = MAX_JSON_BODY_BYTES) {
       totalBytes += chunk.length;
       if (totalBytes > maxBytes) {
         aborted = true;
-        const err = new Error("요청 본문이 허용 용량(1MB)을 초과했습니다.");
+        const mbLabel = Math.max(1, Math.round(maxBytes / (1024 * 1024)));
+        const err = new Error(`요청 본문이 허용 용량(${mbLabel}MB)을 초과했습니다.`);
         err.statusCode = 413;
         req.destroy();
         reject(err);
@@ -1564,15 +1583,23 @@ function createServerHandler() {
           }
           const rawSubdir = String(body.subdir || "custom").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40) || "custom";
           const rawBase = path.basename(String(body.filename || `snap_${Date.now()}.${detected}`));
-          const cleanStem = rawBase.replace(/\.[^.]+$/, "").replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 80) || `snap_${Date.now()}`;
+          const strippedStem = rawBase.replace(/\.[^.]+$/, "").replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 64);
+          const needsUniqueSuffix = !strippedStem || /^[_.-]+$/.test(strippedStem);
+          const cleanStem = needsUniqueSuffix
+            ? `snap_${Date.now()}_${crypto.randomBytes(3).toString("hex")}`
+            : strippedStem;
           const finalExt = detected === "jpeg" ? ".jpg" : `.${detected}`;
-          const finalFile = `${cleanStem}${finalExt}`;
+          let finalFile = `${cleanStem}${finalExt}`;
           const targetDir = path.resolve(CUSTOM_SNAPSHOTS_DIR, rawSubdir);
           if (!targetDir.startsWith(CUSTOM_SNAPSHOTS_DIR + path.sep)) {
             return sendJSON(res, 403, { success: false, error: "허용되지 않는 저장 경로입니다." });
           }
           if (!fs.existsSync(targetDir)) fs.mkdirSync(targetDir, { recursive: true });
-          const targetPath = path.resolve(targetDir, finalFile);
+          let targetPath = path.resolve(targetDir, finalFile);
+          if (fs.existsSync(targetPath) && !body.overwrite) {
+            finalFile = `${cleanStem}_${Date.now()}_${crypto.randomBytes(2).toString("hex")}${finalExt}`;
+            targetPath = path.resolve(targetDir, finalFile);
+          }
           if (!targetPath.startsWith(targetDir + path.sep)) {
             return sendJSON(res, 403, { success: false, error: "허용되지 않는 파일명입니다." });
           }
@@ -1637,7 +1664,8 @@ function createServerHandler() {
             }
             const sid = parseInt(rawItem.subject_id, 10);
             const hash = rawItem.dedupe_hash || computeDedupeHash(rawItem.question);
-            const requestedId = Number.isInteger(rawItem.id) && rawItem.id > 0 ? rawItem.id : null;
+            const rawReqId = Number.isInteger(rawItem.id) && rawItem.id > 0 ? rawItem.id : null;
+            const requestedId = (rawReqId && !SEED_QUESTION_IDS.has(rawReqId)) ? rawReqId : null;
 
             const existingIdForHash = knownHashes.get(hash);
             if (existingIdForHash && (!requestedId || existingIdForHash !== requestedId)) {
@@ -1648,18 +1676,26 @@ function createServerHandler() {
             const finalId = requestedId || ++maxId;
             if (finalId > maxId) maxId = finalId;
 
+            const normalizedSubSubject = sid === 4
+              ? (["회로이론", "제어공학"].includes(rawItem.sub_subject) ? rawItem.sub_subject : "회로이론")
+              : (rawItem.sub_subject || SUBJECT_NAMES_MAP[sid]);
+            const normalizedExplanation = (typeof rawItem.explanation === "string" && rawItem.explanation.trim())
+              ? rawItem.explanation.trim()
+              : `【공식 출처】 ${rawItem.official_source || "국내 전기기사 기출"}\n【상세 풀이】 정답은 ${parseInt(rawItem.answer, 10)}번입니다. 첨부된 스냅샷을 참고하세요.\n【오답 분석】 나머지 보기는 조건·단위가 다릅니다.`;
+
             const normalized = {
               ...rawItem,
               id: finalId,
               subject_id: sid,
               subject: rawItem.subject || SUBJECT_NAMES_MAP[sid],
-              sub_subject: rawItem.sub_subject || SUBJECT_NAMES_MAP[sid],
+              sub_subject: normalizedSubSubject,
               chapter_id: Number.isInteger(rawItem.chapter_id) && rawItem.chapter_id > 0 ? rawItem.chapter_id : 1,
               chapter_name: rawItem.chapter_name || "제1장 핵심 기출",
               exam_track: sid === 6 ? "practical" : (rawItem.exam_track === "practical" ? "practical" : "written"),
               level: Number.isInteger(rawItem.level) && rawItem.level >= 1 && rawItem.level <= 5 ? rawItem.level : 3,
               level_name: rawItem.level_name || LEVEL_NAMES[rawItem.level] || "실전/응용",
               answer: parseInt(rawItem.answer, 10),
+              explanation: normalizedExplanation,
               hint: rawItem.hint || "핵심 공식 및 전기설비기준을 확인하세요.",
               official_source: rawItem.official_source || "국내 전기기사 기출·커뮤니티",
               year: rawItem.year || "기출 스냅샷",

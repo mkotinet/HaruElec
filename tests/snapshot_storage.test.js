@@ -209,6 +209,35 @@ async function runTests() {
     assert.strictEqual(impRes2.status, 200);
     assert.strictEqual(impRes2.data.added, 0, "Duplicate dedupe_hash must not add a second question");
 
+    // 10. Collision-safe filenames on Korean/duplicate admin uploads
+    const koUp1 = await request("POST", "/api/admin/snapshots/upload", {
+      subdir: "_test_upload",
+      filename: "회로도.webp",
+      dataBase64: VALID_WEBP.toString("base64")
+    }, { Authorization: `Bearer ${adminToken}` });
+    const koUp2 = await request("POST", "/api/admin/snapshots/upload", {
+      subdir: "_test_upload",
+      filename: "벡터도.webp",
+      dataBase64: VALID_WEBP.toString("base64")
+    }, { Authorization: `Bearer ${adminToken}` });
+    assert.strictEqual(koUp1.status, 200);
+    assert.strictEqual(koUp2.status, 200);
+    assert.notStrictEqual(koUp1.data.url, koUp2.data.url, "Korean/colliding admin filenames must not overwrite each other");
+
+    // 11. Subject 4 sub_subject normalization, explanation fallback & seed ID protection
+    const sub4Import = await request("POST", "/api/admin/questions/import", {
+      questions: [{
+        id: 1, // Seed ID collision attempt must not overwrite seed Q1
+        subject_id: 4,
+        question: `관리자 테스트 4과목 스냅샷 문항 ${Date.now()}`,
+        options: ["1A", "2A", "3A", "4A"],
+        answer: 2
+      }]
+    }, { Authorization: `Bearer ${adminToken}` });
+    assert.strictEqual(sub4Import.status, 200, `Expected 200, got ${sub4Import.status}: ${sub4Import.raw}`);
+    const q1Check = await request("POST", "/api/questions/by-ids", { ids: [1] });
+    assert.ok(q1Check.data.questions[0].question.includes("쿨롱") || q1Check.data.questions[0].question.includes("점전하"), "Seed Q1 must not be overwritten");
+
     console.log("✅ Snapshot Storage, Admin Upload & Question Import tests passed!");
   } finally {
     server.close();

@@ -186,6 +186,7 @@
 
     // v4.0.0 Snapshot Bank & Lightbox State
     filterHasImage: false,
+    searchFilterHasImage: false,
     lightboxImages: [],
     lightboxIndex: 0,
     lightboxZoomed: false,
@@ -317,6 +318,7 @@
     get explanationMediaGallery() { return $("explanationMediaGallery"); },
     get questionSourceAttribution() { return $("questionSourceAttribution"); },
     get filterHasImageBtn() { return $("filterHasImageBtn"); },
+    get searchFilterHasImageBtn() { return $("searchFilterHasImageBtn"); },
     get snapshotLightbox() { return $("snapshotLightbox"); },
     get lightboxImage() { return $("lightboxImage"); },
     get lightboxCaption() { return $("lightboxCaption"); },
@@ -1756,8 +1758,11 @@
       const rawList = data.questions || [];
 
       if (rawList.length === 0) {
-        showToast("선택하신 단원에 해당하는 문제가 없습니다.");
-        if (DOM.questionText) DOM.questionText.textContent = "해당 조건의 문제가 없습니다. 다른 단원을 선택해주세요.";
+        state.questions = [];
+        state.currentIndex = 0;
+        renderQuestion();
+        showToast("선택하신 단원/필터에 해당하는 문제가 없습니다.");
+        if (DOM.questionText) DOM.questionText.textContent = "해당 조건의 문제가 없습니다. 다른 단원 또는 필터를 선택해주세요.";
         return;
       }
 
@@ -1800,23 +1805,27 @@
   // Perform Keyword Search
   async function performSearch(query) {
     const trimmed = (query || "").trim();
-    if (!trimmed) {
-      showToast("검색할 키워드를 입력해주세요.");
+    if (!trimmed && !state.searchFilterHasImage) {
+      showToast("검색할 키워드를 입력하거나 이미지 필터를 선택해주세요.");
       return;
     }
     try {
       const roundBadge = document.getElementById("quizRoundBadge");
       if (roundBadge) roundBadge.classList.add("hidden");
-      if (DOM.searchInfoText) DOM.searchInfoText.textContent = `'${trimmed}' 검색 중...`;
-      const res = await fetch(`/api/questions/search?q=${encodeURIComponent(trimmed)}`);
+      if (DOM.searchInfoText) DOM.searchInfoText.textContent = trimmed ? `'${trimmed}' 검색 중...` : "🖼️ 스냅샷 이미지 문항 검색 중...";
+      const searchUrl = `/api/questions/search?q=${encodeURIComponent(trimmed)}${state.searchFilterHasImage ? "&has_image=1" : ""}`;
+      const res = await fetch(searchUrl);
       const data = await res.json();
       const results = data.questions || [];
       if (results.length === 0) {
-        if (DOM.searchInfoText) DOM.searchInfoText.textContent = `'${trimmed}'에 대한 검색 결과가 없습니다. 다른 검색어를 시도해 보세요.`;
+        state.questions = [];
+        state.currentIndex = 0;
+        renderQuestion();
+        if (DOM.searchInfoText) DOM.searchInfoText.textContent = `'${trimmed || "이미지 문항"}'에 대한 검색 결과가 없습니다. 다른 검색어를 시도해 보세요.`;
         showToast("검색 결과가 없습니다.");
         return;
       }
-      if (DOM.searchInfoText) DOM.searchInfoText.textContent = `'${trimmed}' 검색 완료: 총 ${results.length}개의 관련 문제가 발견되었습니다.`;
+      if (DOM.searchInfoText) DOM.searchInfoText.textContent = `'${trimmed || "이미지·도면 전체"}' 검색 완료: 총 ${results.length}개의 관련 문제가 발견되었습니다.`;
       state.questions = results.map(q => shuffleQuestionOptions(q));
       state.currentIndex = 0;
       state.userAnswers = {};
@@ -2127,8 +2136,14 @@
     if (!state.questions || state.questions.length === 0) {
       if (DOM.questionText) DOM.questionText.textContent = "표시할 문제가 없습니다.";
       if (DOM.optionsList) DOM.optionsList.replaceChildren();
-      if (DOM.questionMediaGallery) DOM.questionMediaGallery.classList.add("hidden");
-      if (DOM.optionsSheetGallery) DOM.optionsSheetGallery.classList.add("hidden");
+      if (DOM.questionMediaGallery) { DOM.questionMediaGallery.replaceChildren(); DOM.questionMediaGallery.classList.add("hidden"); }
+      if (DOM.optionsSheetGallery) { DOM.optionsSheetGallery.replaceChildren(); DOM.optionsSheetGallery.classList.add("hidden"); }
+      if (DOM.answerMediaGallery) { DOM.answerMediaGallery.replaceChildren(); DOM.answerMediaGallery.classList.add("hidden"); }
+      if (DOM.explanationMediaGallery) { DOM.explanationMediaGallery.replaceChildren(); DOM.explanationMediaGallery.classList.add("hidden"); }
+      if (DOM.explanationBox) DOM.explanationBox.classList.add("hidden");
+      if (DOM.questionSnapshotBadge) DOM.questionSnapshotBadge.classList.add("hidden");
+      if (DOM.questionOriginBadge) DOM.questionOriginBadge.classList.add("hidden");
+      if (DOM.questionSourceAttribution) DOM.questionSourceAttribution.classList.add("hidden");
       return;
     }
 
@@ -3787,6 +3802,14 @@
         loadPracticeQuestions();
       });
     }
+    if (DOM.searchFilterHasImageBtn) {
+      DOM.searchFilterHasImageBtn.addEventListener("click", () => {
+        state.searchFilterHasImage = !state.searchFilterHasImage;
+        DOM.searchFilterHasImageBtn.classList.toggle("active", state.searchFilterHasImage);
+        DOM.searchFilterHasImageBtn.setAttribute("aria-pressed", state.searchFilterHasImage ? "true" : "false");
+        performSearch(DOM.searchInput ? DOM.searchInput.value : "");
+      });
+    }
     if (DOM.btnExitLightbox) {
       DOM.btnExitLightbox.addEventListener("click", closeSnapshotLightbox);
     }
@@ -3838,11 +3861,13 @@
             closeSnapshotLightbox();
           } else {
             const q = state.questions && state.questions[state.currentIndex];
+            const isAnswered = q && state.userAnswers[q.id] !== undefined;
             const imgs = q && q.media ? [
               ...(q.media.questionImages || []),
+              ...((q.media.optionImages || []).filter(Boolean)),
               ...(q.media.optionsSheetImage ? [q.media.optionsSheetImage] : []),
-              ...(q.media.answerImage ? [q.media.answerImage] : []),
-              ...(q.media.explanationImages || [])
+              ...(isAnswered && q.media.answerImage ? [q.media.answerImage] : []),
+              ...(isAnswered ? (q.media.explanationImages || []) : [])
             ] : [];
             if (imgs.length > 0) openSnapshotLightbox(imgs, 0);
           }
@@ -3868,6 +3893,8 @@
         };
         try {
           const subjectId = parseInt($("importSubjectSelect").value, 10);
+          const subSubjectEl = $("importSubSubjectSelect");
+          const subSubject = subjectId === 4 && subSubjectEl ? subSubjectEl.value : undefined;
           const qText = ($("importQuestionText").value || "").trim();
           const opts = ($("importOptionsText").value || "").split("\n").map(s => s.trim()).filter(Boolean);
           const ans = parseInt($("importAnswerSelect").value, 10);
@@ -3905,6 +3932,7 @@
           const payload = {
             questions: [{
               subject_id: subjectId,
+              ...(subSubject ? { sub_subject: subSubject } : {}),
               question: qText,
               options: opts,
               answer: ans,

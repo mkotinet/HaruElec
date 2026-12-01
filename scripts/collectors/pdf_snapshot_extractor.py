@@ -2,6 +2,7 @@
 """
 HaruElec v4.0 - Domestic CBT PDF Snapshot Extractor
 Pairs Student PDF (unspoiled question + diagram snapshot) with Teacher PDF (verified answers + answerImage snapshot)
+and Explanation PDF (community explanations + explanationImages snapshot)
 from local PDF archives (/Users/kotinet/Documents/comcbt_kt_files).
 """
 
@@ -34,10 +35,11 @@ CIRCLE_CHOICE_MAP = {"①": 1, "②": 2, "③": 3, "④": 4}
 
 
 def subject_info_for_qnum(qnum: int):
+    """Map Q-Net question number (1..100) to subject & sub_subject (Q61-70: 제어공학, Q71-80: 회로이론)."""
     for start, end, sid, sname, sub in SUBJECT_BY_RANGE:
         if start <= qnum <= end:
-            if qnum >= 71 and sid == 4:
-                return sid, sname, "제어공학"
+            if sid == 4:
+                return sid, sname, ("제어공학" if qnum <= 70 else "회로이론")
             return sid, sname, sub
     return 1, "전기자기학", "전기자기학"
 
@@ -46,7 +48,7 @@ def parse_year_label(filename: str) -> str:
     m = re.search(r"(20\d{2})(\d{2})(\d{2})", filename)
     if m:
         y, mo, _ = m.groups()
-        round_num = "1" if int(mo) <= 4 else ("2" if int(mo) <= 7 else "3")
+        round_num = "1" if int(mo) <= 3 else ("2" if int(mo) <= 6 else "3")
         return f"{y}년 {round_num}회 기출"
     return "국내 CBT 기출"
 
@@ -54,7 +56,6 @@ def parse_year_label(filename: str) -> str:
 def parse_teacher_answers(teacher_doc: fitz.Document) -> dict:
     """Extract verified 1-based answers (1..4) for Q1..Q100 from teacher PDF."""
     answers = {}
-    # 1. Check inline filled circles ❶❷❸❹ per question
     full_text = "\n".join(p.get_text("text") for p in teacher_doc)
     q_blocks = re.split(r"(?m)^(?=\d{1,3}\.\s)", full_text)
     for blk in q_blocks:
@@ -69,7 +70,6 @@ def parse_teacher_answers(teacher_doc: fitz.Document) -> dict:
                 answers[qnum] = num
                 break
 
-    # 2. Parse answer table on last page (handles rows of 1..10 followed by ①..④)
     last_lines = [ln.strip() for ln in teacher_doc[-1].get_text("text").splitlines() if ln.strip()]
     i = 0
     while i < len(last_lines):
@@ -90,15 +90,54 @@ def parse_teacher_answers(teacher_doc: fitz.Document) -> dict:
     return answers
 
 
+def has_all_four_choices(txt: str) -> bool:
+    return (
+        ("①" in txt or "❶" in txt)
+        and ("②" in txt or "❷" in txt)
+        and ("③" in txt or "❸" in txt)
+        and ("④" in txt or "❹" in txt)
+    )
+
+
+def parse_stem_and_options(full_txt: str, qnum: int):
+    """Extract full multi-line stem and 4 options starting from the LAST ①..②..③..④ sequence."""
+    body = re.sub(rf"^{qnum}\.\s*", "", full_txt, count=1).strip()
+    norm = (
+        body.replace("❶", "①")
+        .replace("❷", "②")
+        .replace("❸", "③")
+        .replace("❹", "④")
+    )
+    # Find the last ① that precedes ②, ③, ④
+    opt_pattern = re.compile(r"①\s*(.*?)\s*②\s*(.*?)\s*③\s*(.*?)\s*④\s*(.*)$", re.DOTALL)
+    # Search from the last occurrence of ① before ②
+    matches = list(re.finditer(r"①", norm))
+    chosen_match = None
+    for m in reversed(matches):
+        sub = norm[m.start():]
+        om = opt_pattern.match(sub)
+        if om:
+            chosen_match = (m.start(), om)
+            break
+
+    if chosen_match:
+        split_pos, om = chosen_match
+        stem = re.sub(r"\s+", " ", norm[:split_pos]).strip()
+        opts = [re.sub(r"\s+", " ", om.group(i)).strip() or f"스냅샷 보기 {sym}" for i, sym in enumerate(["①", "②", "③", "④"], start=1)]
+    else:
+        stem = re.sub(r"\s+", " ", norm.split("①")[0]).strip()
+        opts = ["스냅샷 보기 ①", "스냅샷 보기 ②", "스냅샷 보기 ③", "스냅샷 보기 ④"]
+    return stem, opts
+
+
 def find_question_bbox_map(doc: fitz.Document):
     """Map qnum -> (page_idx, fitz.Rect, full_txt, stem, has_visual)."""
     result = {}
     q_header_re = re.compile(r"^(\d{1,3})\.\s+(.+)", re.DOTALL)
-    choice_re = re.compile(r"[①②③④❶❷❸❹]")
 
     for page_idx, page in enumerate(doc):
-        images = page.get_images(full=True)
         drawings = page.get_drawings()
+        img_infos = page.get_image_info(xrefs=False)
         text_dict = page.get_text("dict")
         blocks = text_dict.get("blocks", [])
         page_rect = page.rect
@@ -118,10 +157,20 @@ def find_question_bbox_map(doc: fitz.Document):
                         if spans_text.strip():
                             lines_text.append(spans_text.strip())
                     if lines_text:
-                        col_blocks.append((by0, by1, bx0, bx1, "\n".join(lines_text)))
+                        txt_joined = "\n".join(lines_text)
+                        if txt_joined.startswith("전자문제집 CBT") or txt_joined.startswith("최강 자격증"):
+                            continue
+                        col_blocks.append((by0, by1, bx0, bx1, txt_joined))
 
             col_blocks.sort(key=lambda item: item[0])
-            for idx, (y0, y1, x0, x1, txt) in enumerate(col_blocks):
+            col_x0 = 18.0 if col == 0 else mid_x - 6.0
+            col_x1 = mid_x + 6.0 if col == 0 else page_rect.width - 18.0
+
+            # Identify all question header indices in this column
+            q_starts = [i for i, (_, _, _, _, t) in enumerate(col_blocks) if q_header_re.match(t)]
+
+            for pos_idx, start_i in enumerate(q_starts):
+                y0, y1, _, _, txt = col_blocks[start_i]
                 m = q_header_re.match(txt)
                 if not m:
                     continue
@@ -129,84 +178,123 @@ def find_question_bbox_map(doc: fitz.Document):
                 if not (1 <= qnum <= 100) or qnum in result:
                     continue
 
-                next_y = page_rect.height - 36
-                combined_lines = [txt]
-                for ny0, ny1, nx0, nx1, ntxt in col_blocks[idx + 1 :]:
-                    if q_header_re.match(ntxt) or ntxt.startswith("전자문제집 CBT"):
-                        next_y = max(y1 + 10, ny0 - 4)
-                        break
-                    combined_lines.append(ntxt)
+                end_i = q_starts[pos_idx + 1] if pos_idx + 1 < len(q_starts) else len(col_blocks)
+                q_text_blocks = col_blocks[start_i:end_i]
+                full_txt = "\n".join(b[4] for b in q_text_blocks)
 
-                full_txt = "\n".join(combined_lines)
-                if not choice_re.search(full_txt):
+                # Must contain all 4 choices completely inside this column block (reject column-split questions)
+                if not has_all_four_choices(full_txt):
                     continue
 
-                col_x0 = 18 if col == 0 else mid_x - 6
-                col_x1 = mid_x + 6 if col == 0 else page_rect.width - 18
-                q_bbox = fitz.Rect(col_x0, max(24, y0 - 4), col_x1, min(page_rect.height - 24, next_y))
+                prev_text_bottom = col_blocks[start_i - 1][1] if start_i > 0 else 44.0
+                next_text_top = col_blocks[end_i][0] if end_i < len(col_blocks) else (page_rect.height - 28.0)
+                block_bottom = max(b[1] for b in q_text_blocks)
 
-                has_local_img = any(
-                    fitz.Rect(info["bbox"]).intersects(q_bbox)
-                    for info in page.get_image_info(xrefs=False)
-                )
-                has_local_draw = sum(
-                    1 for d in drawings if fitz.Rect(d["rect"]).intersects(q_bbox)
-                ) >= 6
+                # Initial tight text box bounded strictly between previous and next questions
+                crop_top = max(prev_text_bottom + 2.0, y0 - 6.0)
+                crop_bot = min(next_text_top - 2.0, max(block_bottom + 8.0, next_text_top - 4.0))
 
-                stem = re.split(r"[①❶]", m.group(2))[0]
-                stem = re.sub(r"\s+", " ", stem).strip()
+                # Expand slightly for inline equations/figures within this question's exclusive vertical band
+                search_band = fitz.Rect(col_x0, max(prev_text_bottom + 1.0, y0 - 24.0), col_x1, min(next_text_top - 1.0, block_bottom + 24.0))
+                has_local_img = False
+                for info in img_infos:
+                    ir = fitz.Rect(info["bbox"])
+                    if ir.intersects(search_band) and ir.height < 360:
+                        # Only include if image center is inside our exclusive vertical band (avoid neighbor bleed)
+                        icy = (ir.y0 + ir.y1) / 2.0
+                        if search_band.y0 <= icy <= search_band.y1:
+                            has_local_img = True
+                            crop_top = min(crop_top, max(prev_text_bottom + 1.0, ir.y0 - 3.0))
+                            crop_bot = max(crop_bot, min(next_text_top - 1.0, ir.y1 + 4.0))
+
+                draw_count = 0
+                for d in drawings:
+                    dr = fitz.Rect(d["rect"])
+                    if dr.intersects(search_band) and dr.height < 360:
+                        dcy = (dr.y0 + dr.y1) / 2.0
+                        if search_band.y0 <= dcy <= search_band.y1:
+                            draw_count += 1
+                            crop_top = min(crop_top, max(prev_text_bottom + 1.0, dr.y0 - 3.0))
+                            crop_bot = max(crop_bot, min(next_text_top - 1.0, dr.y1 + 4.0))
+
+                has_local_draw = draw_count >= 6
+                q_bbox = fitz.Rect(col_x0, max(24.0, crop_top), col_x1, min(page_rect.height - 22.0, crop_bot))
+                stem, _ = parse_stem_and_options(full_txt, qnum)
                 result[qnum] = (page_idx, q_bbox, full_txt, stem, has_local_img or has_local_draw)
+    return result
+
+
+def find_explanation_bbox_map(exp_doc: fitz.Document):
+    """Map qnum -> (exp_text, page_idx, exp_bbox) cropping the actual <문제 해설> block."""
+    if exp_doc is None:
+        return {}
+
+    text_map = {}
+    full_text = "\n".join(p.get_text("text") for p in exp_doc)
+    for blk in re.split(r"(?m)^(?=\d{1,3}\.\s)", full_text):
+        m = re.match(r"^(\d{1,3})\.\s", blk)
+        if not m or "<문제 해설>" not in blk:
+            continue
+        qnum = int(m.group(1))
+        if 1 <= qnum <= 100:
+            exp_part = blk.split("<문제 해설>", 1)[1].strip()
+            exp_clean = re.sub(r"\n{3,}", "\n\n", exp_part).strip()
+            if exp_clean:
+                text_map[qnum] = exp_clean[:900]
+
+    bbox_map = {}
+    q_header_re = re.compile(r"^(\d{1,3})\.\s+")
+    for page_idx, page in enumerate(exp_doc):
+        text_dict = page.get_text("dict")
+        page_rect = page.rect
+        mid_x = page_rect.width / 2.0
+        for col in (0, 1):
+            col_blocks = []
+            for b in text_dict.get("blocks", []):
+                if b.get("type") != 0:
+                    continue
+                bx0, by0, bx1, by1 = b["bbox"]
+                cx = (bx0 + bx1) / 2.0
+                if (col == 0 and cx < mid_x) or (col == 1 and cx >= mid_x):
+                    lines_text = []
+                    for line in b.get("lines", []):
+                        spans_text = "".join(s.get("text", "") for s in line.get("spans", []))
+                        if spans_text.strip():
+                            lines_text.append(spans_text.strip())
+                    if lines_text:
+                        t = "\n".join(lines_text)
+                        if not t.startswith("전자문제집 CBT"):
+                            col_blocks.append((by0, by1, t))
+            col_blocks.sort(key=lambda x: x[0])
+            col_x0 = 18.0 if col == 0 else mid_x - 6.0
+            col_x1 = mid_x + 6.0 if col == 0 else page_rect.width - 18.0
+            q_starts = [i for i, (_, _, t) in enumerate(col_blocks) if q_header_re.match(t)]
+            for pos_idx, start_i in enumerate(q_starts):
+                m = q_header_re.match(col_blocks[start_i][2])
+                qnum = int(m.group(1))
+                if qnum not in text_map or qnum in bbox_map:
+                    continue
+                end_i = q_starts[pos_idx + 1] if pos_idx + 1 < len(q_starts) else len(col_blocks)
+                chunk = col_blocks[start_i:end_i]
+                exp_marker_idx = next((idx for idx, b in enumerate(chunk) if "<문제 해설>" in b[2]), None)
+                if exp_marker_idx is None:
+                    continue
+                exp_top = max(24.0, chunk[exp_marker_idx][0] - 4.0)
+                exp_bot = min(page_rect.height - 22.0, chunk[-1][1] + 6.0)
+                if exp_bot - exp_top >= 30.0:
+                    bbox_map[qnum] = (page_idx, fitz.Rect(col_x0, exp_top, col_x1, exp_bot))
+
+    result = {}
+    for qnum, txt in text_map.items():
+        result[qnum] = (txt, bbox_map.get(qnum))
     return result
 
 
 def crop_webp(page: fitz.Page, bbox: fitz.Rect, out_path: Path):
     pix = page.get_pixmap(clip=bbox, matrix=fitz.Matrix(2.0, 2.0), alpha=False)
     img = Image.open(io.BytesIO(pix.tobytes("png"))).convert("RGB")
-    img.save(str(out_path), "WEBP", quality=82, method=6)
+    img.save(str(out_path), "WEBP", quality=84, method=6)
     return img.width, img.height
-
-
-def extract_explanation_map(exp_doc: fitz.Document, snap_dir: Path, batch_slug: str, year_label: str) -> dict:
-    """Extract explanation text & snapshot bbox per question number from (해설집).pdf."""
-    exp_map = {}
-    if exp_doc is None:
-        return exp_map
-
-    full_text = "\n".join(p.get_text("text") for p in exp_doc)
-    blocks = re.split(r"(?m)^(?=\d{1,3}\.\s)", full_text)
-    for blk in blocks:
-        m = re.match(r"^(\d{1,3})\.\s", blk)
-        if not m:
-            continue
-        qnum = int(m.group(1))
-        if not (1 <= qnum <= 100) or "<문제 해설>" not in blk:
-            continue
-        exp_part = blk.split("<문제 해설>", 1)[1].strip()
-        exp_clean = re.sub(r"\n{3,}", "\n\n", exp_part).strip()
-        if exp_clean:
-            exp_map[qnum] = exp_clean[:900]
-
-    # Also capture snapshot of the question+explanation block from 해설집 PDF when it fits cleanly on a column
-    exp_bbox_map = find_question_bbox_map(exp_doc)
-    out_snap_dir = snap_dir / batch_slug
-    out_snap_dir.mkdir(parents=True, exist_ok=True)
-    result = {}
-    for qnum, txt in exp_map.items():
-        snap_obj = None
-        if qnum in exp_bbox_map:
-            page_idx, bbox, _, _, _ = exp_bbox_map[qnum]
-            snap_name = f"q{qnum:03d}_exp.webp"
-            snap_path = out_snap_dir / snap_name
-            w, h = crop_webp(exp_doc[page_idx], bbox, snap_path)
-            snap_obj = {
-                "url": f"/snapshots/cbt_pdf/{batch_slug}/{snap_name}",
-                "alt": f"{year_label} {qnum}번 커뮤니티 해설집 스냅샷",
-                "caption": f"{year_label} {qnum}번 해설집 스냅샷",
-                "width": w,
-                "height": h,
-            }
-        result[qnum] = (txt, snap_obj)
-    return result
 
 
 def extract_exam_pair(teacher_pdf: Path, snap_dir: Path, max_items: int = 12):
@@ -221,10 +309,10 @@ def extract_exam_pair(teacher_pdf: Path, snap_dir: Path, max_items: int = 12):
     answers = parse_teacher_answers(teacher_doc)
     student_map = find_question_bbox_map(student_doc)
     teacher_map = find_question_bbox_map(teacher_doc)
+    exp_meta_map = find_explanation_bbox_map(exp_doc)
 
     year_label = parse_year_label(teacher_pdf.name)
     batch_slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", teacher_pdf.stem.replace("(교사용)", ""))[:40]
-    exp_data = extract_explanation_map(exp_doc, snap_dir, batch_slug, year_label)
     out_snap_dir = snap_dir / batch_slug
     out_snap_dir.mkdir(parents=True, exist_ok=True)
 
@@ -239,17 +327,15 @@ def extract_exam_pair(teacher_pdf: Path, snap_dir: Path, max_items: int = 12):
         s_page_idx, s_bbox, full_txt, stem, has_visual = student_map[qnum]
         if not has_visual:
             continue
-        sid_check, _, _ = subject_info_for_qnum(qnum)
-        if per_subject_count.get(sid_check, 0) >= max_per_subject:
+        sid, sname, sub_sub = subject_info_for_qnum(qnum)
+        if per_subject_count.get(sid, 0) >= max_per_subject:
             continue
-        per_subject_count[sid_check] = per_subject_count.get(sid_check, 0) + 1
+        per_subject_count[sid] = per_subject_count.get(sid, 0) + 1
 
-        # Capture clean unspoiled question+figure snapshot from Student PDF
         q_snap_name = f"q{qnum:03d}_stem.webp"
         q_snap_path = out_snap_dir / q_snap_name
         w, h = crop_webp(student_doc[s_page_idx], s_bbox, q_snap_path)
 
-        # Capture verified answer-marked snapshot from Teacher PDF
         answer_img_obj = None
         if qnum in teacher_map:
             t_page_idx, t_bbox, _, _, _ = teacher_map[qnum]
@@ -264,22 +350,26 @@ def extract_exam_pair(teacher_pdf: Path, snap_dir: Path, max_items: int = 12):
                 "height": ah,
             }
 
-        opts = []
-        for sym, nxt in [("①", "②"), ("②", "③"), ("③", "④"), ("④", None)]:
-            if sym in full_txt:
-                after = full_txt.split(sym, 1)[1]
-                lines_after = after.splitlines()
-                part = after.split(nxt, 1)[0] if nxt and nxt in after else (lines_after[0] if lines_after else "")
-                cleaned = re.sub(r"\s+", " ", part).strip()
-                opts.append(cleaned if cleaned else f"스냅샷 보기 {sym}")
-            else:
-                opts.append(f"스냅샷 보기 {sym}")
-
-        sid, sname, sub_sub = subject_info_for_qnum(qnum)
+        _, opts = parse_stem_and_options(full_txt, qnum)
         ans_num = answers[qnum]
         digest = hashlib.sha256(f"{teacher_pdf.name}:{qnum}:{stem}".encode("utf-8")).hexdigest()[:10]
         clean_stem = stem if len(stem) >= 6 else "아래 문제 스냅샷 그림 및 수식을 보고 알맞은 답을 고르시오."
-        comm_exp_text, comm_exp_snap = exp_data.get(qnum, (None, None))
+
+        comm_exp_text, exp_loc = exp_meta_map.get(qnum, (None, None))
+        comm_exp_snap = None
+        if exp_doc is not None and exp_loc is not None:
+            e_page_idx, e_bbox = exp_loc
+            e_snap_name = f"q{qnum:03d}_exp.webp"
+            e_snap_path = out_snap_dir / e_snap_name
+            ew, eh = crop_webp(exp_doc[e_page_idx], e_bbox, e_snap_path)
+            comm_exp_snap = {
+                "url": f"/snapshots/cbt_pdf/{batch_slug}/{e_snap_name}",
+                "alt": f"{year_label} {qnum}번 커뮤니티 해설집 스냅샷",
+                "caption": f"{year_label} {qnum}번 해설집 스냅샷",
+                "width": ew,
+                "height": eh,
+            }
+
         detail_text = (
             comm_exp_text
             if comm_exp_text
@@ -334,7 +424,7 @@ def main():
     parser.add_argument("--out-dir", default="data/staging")
     parser.add_argument("--snap-dir", default="public/snapshots/cbt_pdf")
     parser.add_argument("--max-files", type=int, default=4)
-    parser.add_argument("--max-per-file", type=int, default=12)
+    parser.add_argument("--max-per-file", type=int, default=15)
     args = parser.parse_args()
 
     in_dir = Path(args.input_dir)

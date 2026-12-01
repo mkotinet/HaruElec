@@ -2336,24 +2336,21 @@ body.zen-fullscreen {
   flex: 1;
   overflow: auto;
   display: flex;
-  align-items: center;
-  justify-content: center;
   padding: 16px;
   padding-bottom: calc(20px + env(safe-area-inset-bottom, 16px));
 }
 .lightbox-img {
+  margin: auto;
   max-width: 96vw;
   max-height: calc(100dvh - 110px);
   border-radius: 10px;
   background: #ffffff;
   object-fit: contain;
-  transition: transform 0.2s ease;
 }
 .lightbox-img.zoomed {
+  width: 185%;
   max-width: none;
   max-height: none;
-  transform: scale(1.85);
-  transform-origin: center center;
   cursor: zoom-out;
 }
 .lightbox-nav-btn {

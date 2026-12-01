@@ -271,6 +271,9 @@
         <input type="text" id="searchInput" class="search-input" placeholder="키워드 검색 (예: KEC, 인덕턴스, 누전차단기, 쿨롱, 접지...)">
         <button class="btn btn-primary" id="searchSubmitBtn">검색</button>
       </div>
+      <div class="snapshot-filter-row" style="margin-top: 8px; padding-top: 8px;">
+        <button class="sub-chip" id="searchFilterHasImageBtn" type="button" aria-pressed="false">🖼️ 이미지·도면 포함만</button>
+      </div>
       <div class="search-info-text" id="searchInfoText">전체 문제은행(텍스트·스냅샷 342제) 및 KEC 규정 검색어를 입력하세요.</div>
     </div>
 
@@ -982,6 +985,13 @@
             <option value="4" selected>4. 회로이론 및 제어공학</option>
             <option value="5">5. 전기설비기술기준</option>
             <option value="6">6. 실기 전기설비설계 및 관리</option>
+          </select>
+        </div>
+        <div class="form-group" id="importSubSubjectGroup">
+          <label for="importSubSubjectSelect">4과목 세부 구분</label>
+          <select id="importSubSubjectSelect" class="form-input">
+            <option value="회로이론">회로이론</option>
+            <option value="제어공학">제어공학</option>
           </select>
         </div>
         <div class="form-group">

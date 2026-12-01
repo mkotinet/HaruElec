@@ -129,4 +129,13 @@ assert.ok(
   "ego_snapshot_collector.mjs must NOT call unsupported Playwright methods"
 );
 
+// 5. Verify pdf_snapshot_extractor.py Subject 4 split (Q61-70 제어공학, Q71-80 회로이론) & round mapping
+const pdfExtSrc = fs.readFileSync(
+  path.join(__dirname, "..", "scripts", "collectors", "pdf_snapshot_extractor.py"),
+  "utf8"
+);
+assert.ok(pdfExtSrc.includes("qnum <= 70") && pdfExtSrc.includes('"제어공학"'), "Q61-70 must map to 제어공학");
+assert.ok(pdfExtSrc.includes('int(mo) <= 3'), "2022-04-24 must map to 2회 (months <= 3 -> 1회)");
+assert.ok(pdfExtSrc.includes("get_image_info"), "PDF cropper must expand bbox for inline equation/diagram images");
+
 console.log("✅ Collector Pipeline & Ego-Browser Guard tests passed!");
