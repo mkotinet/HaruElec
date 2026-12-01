@@ -13,7 +13,7 @@ assert(fs.existsSync(questionsPath), "data/questions.json must exist");
 const raw = fs.readFileSync(questionsPath, "utf8");
 const questions = JSON.parse(raw);
 assert(Array.isArray(questions), "questions.json must contain an array");
-assert.strictEqual(questions.length, 300, `Expected exactly 300 questions, found ${questions.length}`);
+assert(questions.length >= 300, `Expected at least 300 questions, found ${questions.length}`);
 
 // 3. Subject validation (6 subjects: 1~5 Written, 6 Practical)
 const subjectMap = {
@@ -86,6 +86,23 @@ questions.forEach((q, index) => {
     assert(typeof q.kec_revision.topic === "string" && q.kec_revision.topic.length > 0, `Item ${index}: kec_revision.topic required`);
     assert(typeof q.kec_revision.before === "string", `Item ${index}: kec_revision.before required`);
     assert(typeof q.kec_revision.after === "string", `Item ${index}: kec_revision.after required`);
+  }
+
+  // v4.0 Snapshot media & source_meta integrity checks
+  if (q.media && typeof q.media === "object") {
+    const mediaUrls = [];
+    if (Array.isArray(q.media.questionImages)) q.media.questionImages.forEach(img => img && img.url && mediaUrls.push(img.url));
+    if (Array.isArray(q.media.optionImages)) q.media.optionImages.forEach(img => img && img.url && mediaUrls.push(img.url));
+    if (q.media.optionsSheetImage && q.media.optionsSheetImage.url) mediaUrls.push(q.media.optionsSheetImage.url);
+    if (q.media.answerImage && q.media.answerImage.url) mediaUrls.push(q.media.answerImage.url);
+    if (Array.isArray(q.media.explanationImages)) q.media.explanationImages.forEach(img => img && img.url && mediaUrls.push(img.url));
+    mediaUrls.forEach(u => {
+      assert(typeof u === "string" && (u.startsWith("/snapshots/") || /^https?:\/\//i.test(u)), `Item ${index}: invalid media URL ${u}`);
+      if (u.startsWith("/snapshots/")) {
+        const diskPath = path.resolve(__dirname, "..", "public", u.replace(/^\/+/, ""));
+        assert(fs.existsSync(diskPath), `Item ${index}: snapshot file missing on disk: ${diskPath}`);
+      }
+    });
   }
 });
 

@@ -3,7 +3,7 @@
 > **매일 10문제로 완성하는 전기기사 필기 시험 데일리 퀴즈 & KEC 최신 개정판 대조 분석, 스마트 오답노트 웹 애플리케이션**
 
 [![GitHub Repo](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/mkotinet/HaruElec)
-[![Version: 3.1.0](https://img.shields.io/badge/version-3.1.0-amber.svg?style=for-the-badge)](version.json)
+[![Version: 4.0.0](https://img.shields.io/badge/version-4.0.0-amber.svg?style=for-the-badge)](version.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-20+-green.svg?style=for-the-badge&logo=node.js)](https://nodejs.org/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED.svg?style=for-the-badge&logo=docker)](docker-compose.yml)
@@ -96,9 +96,14 @@
 - 순수 crypto 기반 P-256 ECDSA VAPID 키페어 발급 및 W3C Web Push OS 네이티브 알림 지원.
 
 ### 19. 📲 PWA 독립 실행 & 모바일 완제품 바이너리 다운로드 (v3.1.0 New)
-- W3C Web App Manifest (`manifest.json`) 및 Service Worker v3.1.0 오프라인 캐시 탑재.
-- Android: 크롬 브라우저 1초 원클릭 앱 설치 + 완제품 `HaruElec-v3.1.0-release.apk` (0.44MB) 직접 다운로드.
-- iOS: Safari 브라우저 "홈 화면에 추가" 무인증서 0초 네이티브 구동 + `HaruElec-v3.1.0.ipa` (0.40MB) 다운로드 및 사이드로딩 안내.
+- W3C Web App Manifest (`manifest.json`) 및 Service Worker v4.0.0 오프라인 캐시 탑재.
+- Android: 크롬 브라우저 1초 원클릭 앱 설치 + 완제품 `HaruElec-v3.3.0-release.apk` 직접 다운로드.
+- iOS: Safari 브라우저 "홈 화면에 추가" 무인증서 0초 네이티브 구동 + `HaruElec-v3.3.0.ipa` 다운로드 및 사이드로딩 안내.
+
+### 20. 🖼️ 국내 전기기사 스냅샷 문제은행 & Zen 확대 뷰어 (v4.0.0 New)
+- 회로도·유전체 도해·수식 이미지가 포함된 국내 기출 42제(총 342제) 스냅샷 수록 (문제: 학생용 / 정답: 교사용 / 해설: 해설집 분리 크롭).
+- `100vw × 100vh` Zen 확대 라이트박스(`ESC`, `Alt+F`, 2배 줌) 및 `🖼️ 이미지·도면 포함만` 필터 제공.
+- `ego-browser` 웹 수집기, Q-Net 공공 API 동기화기, PDF 크롭 추출기 및 관리자(`단민러브`) 전용 WebP 업로드·임포트 API 지원.
 
 ---
 

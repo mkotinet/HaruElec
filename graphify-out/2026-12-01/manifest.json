@@ -1,0 +1,1046 @@
+{
+  "data/questions.json": {
+    "mtime": 1796130929.966417,
+    "seen": 1796131036.632201,
+    "ast_hash": "c6a45396916b75b9bb5c773832e2b129",
+    "semantic_hash": ""
+  },
+  "docker-compose.yml": {
+    "mtime": 1795382117.798186,
+    "seen": 1795382764.5168798,
+    "ast_hash": "fbaf83f0be86eb8e231adc30ee9915a7",
+    "semantic_hash": ""
+  },
+  "generate_questions.js": {
+    "mtime": 1794542326.844457,
+    "seen": 1794698468.7834592,
+    "ast_hash": "94ac6b07752a7afa4360a9174b58ec44",
+    "semantic_hash": "94ac6b07752a7afa4360a9174b58ec44"
+  },
+  "package.json": {
+    "mtime": 1796131013.0562272,
+    "seen": 1796131036.6322079,
+    "ast_hash": "ddda075c64a5c50825aedd3b50fb7135",
+    "semantic_hash": ""
+  },
+  "public/js/app.js": {
+    "mtime": 1796129287.071664,
+    "seen": 1796131036.6322088,
+    "ast_hash": "5085392e6494b90c0aaf08107634ad30",
+    "semantic_hash": ""
+  },
+  "scripts/build_questions.js": {
+    "mtime": 1794556571.8653328,
+    "seen": 1794698468.783535,
+    "ast_hash": "660c09347de6d949bcfcd7730d750f52",
+    "semantic_hash": "660c09347de6d949bcfcd7730d750f52"
+  },
+  "scripts/sub1.js": {
+    "mtime": 1794556400.4669802,
+    "seen": 1794698468.7835588,
+    "ast_hash": "0a33d62c3badc2ac696e4929a375213c",
+    "semantic_hash": "0a33d62c3badc2ac696e4929a375213c"
+  },
+  "scripts/sub2.js": {
+    "mtime": 1794556436.5357356,
+    "seen": 1794698468.7836,
+    "ast_hash": "90294ccb3a257cbf5901b8223c597a34",
+    "semantic_hash": "90294ccb3a257cbf5901b8223c597a34"
+  },
+  "scripts/sub3.js": {
+    "mtime": 1794556475.7826874,
+    "seen": 1794698468.783628,
+    "ast_hash": "5c4bab94cfcd81340bd9525b73c61c16",
+    "semantic_hash": "5c4bab94cfcd81340bd9525b73c61c16"
+  },
+  "scripts/sub4.js": {
+    "mtime": 1794556513.6989076,
+    "seen": 1794698468.783651,
+    "ast_hash": "dd56b132f21b3e618072d82a17cd129b",
+    "semantic_hash": "dd56b132f21b3e618072d82a17cd129b"
+  },
+  "scripts/sub5.js": {
+    "mtime": 1794556567.1025198,
+    "seen": 1794698468.783674,
+    "ast_hash": "0af6dac1778d0260a3728f17a04554ac",
+    "semantic_hash": "0af6dac1778d0260a3728f17a04554ac"
+  },
+  "server.js": {
+    "mtime": 1796128146.2943425,
+    "seen": 1796131036.632241,
+    "ast_hash": "88b8501dc8616d0b5b04e8722277db3b",
+    "semantic_hash": ""
+  },
+  "tests/audit_logs.test.js": {
+    "mtime": 1794642533.7335975,
+    "seen": 1794698468.78372,
+    "ast_hash": "0e6768fcd62a842a1935e7e459f0730d",
+    "semantic_hash": "0e6768fcd62a842a1935e7e459f0730d"
+  },
+  "tests/frontend_lifecycle.test.js": {
+    "mtime": 1794642654.0918632,
+    "seen": 1794698468.783744,
+    "ast_hash": "d558a0734b75682024dc0ac4bd1c7200",
+    "semantic_hash": "d558a0734b75682024dc0ac4bd1c7200"
+  },
+  "tests/leaderboard_rounds.test.js": {
+    "mtime": 1794642595.6075065,
+    "seen": 1794698468.7837682,
+    "ast_hash": "26ded461e0d4fb57cc136a9b26f35535",
+    "semantic_hash": "26ded461e0d4fb57cc136a9b26f35535"
+  },
+  "tests/questions.test.js": {
+    "mtime": 1796130585.2588975,
+    "seen": 1796131036.63226,
+    "ast_hash": "25e1475fff6c087edf0c1f7e2f2ae73c",
+    "semantic_hash": ""
+  },
+  "tests/server.test.js": {
+    "mtime": 1795382555.3976185,
+    "seen": 1795382764.5169332,
+    "ast_hash": "9b024006f04cf1ad2da544dda6c5142c",
+    "semantic_hash": ""
+  },
+  "tests/gamification_shield.test.js": {
+    "mtime": 1794698741.295918,
+    "seen": 1794698986.397364,
+    "ast_hash": "14c9bd07613cd46bed7636004ec4b3c6",
+    "semantic_hash": ""
+  },
+  "tests/persistent_auth.test.js": {
+    "mtime": 1794698551.3942354,
+    "seen": 1794698986.397367,
+    "ast_hash": "d4925eba12f06c3bc515346aa6481f9f",
+    "semantic_hash": ""
+  },
+  "tests/quiz_session_persistence.test.js": {
+    "mtime": 1794698620.8827164,
+    "seen": 1794698986.3973691,
+    "ast_hash": "0f43b608b6fc7db055c21778cb13caa3",
+    "semantic_hash": ""
+  },
+  "tests/unsolved_priority.test.js": {
+    "mtime": 1794698616.8372197,
+    "seen": 1794698986.3973708,
+    "ast_hash": "94a2e48f55cf1cde30ee6066f1ab0ec9",
+    "semantic_hash": ""
+  },
+  "tests/version_check.test.js": {
+    "mtime": 1794698744.831664,
+    "seen": 1794698986.397373,
+    "ast_hash": "dc47574072a010bdcb7838f55271dc01",
+    "semantic_hash": ""
+  },
+  "version.json": {
+    "mtime": 1796131009.9055395,
+    "seen": 1796131036.63227,
+    "ast_hash": "8545d3eb3a0946e4d441cf204e95219a",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1794813773.7884302,
+    "seen": 1794867400.8916512,
+    "ast_hash": "b855de011d6df8ab55bd8d8202d1691f",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-11-14-haruelec-enhancement-v2.md": {
+    "mtime": 1794642520.6522043,
+    "seen": 1794698986.397376,
+    "ast_hash": "a6cb42cc6225a20788b0cc92386d0ab9",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-11-15-haruelec-enhancement-v21.md": {
+    "mtime": 1794698515.6383793,
+    "seen": 1794698986.397377,
+    "ast_hash": "83a0897288cfff32babf249c707d35d8",
+    "semantic_hash": ""
+  },
+  "ledger.md": {
+    "mtime": 1794699156.2771516,
+    "seen": 1794699169.905289,
+    "ast_hash": "db9d3b92991e6becb20cbcb183b033b5",
+    "semantic_hash": ""
+  },
+  "public/index.html": {
+    "mtime": 1796131016.2726953,
+    "seen": 1796131036.63228,
+    "ast_hash": "29c95d35542911f14b249bc04b5a3425",
+    "semantic_hash": ""
+  },
+  "\uae30\uc220\ub808\ud3ec\ud2b8.md": {
+    "mtime": 1795382751.0787115,
+    "seen": 1795382764.516945,
+    "ast_hash": "0269745f98644568247d038e89438731",
+    "semantic_hash": ""
+  },
+  "\uc81c\uc791\ud788\uc2a4\ud1a0\ub9ac.md": {
+    "mtime": 1795382753.0856168,
+    "seen": 1795382764.5169458,
+    "ast_hash": "d0e7e2223aea79f9d898b5aa5acc485b",
+    "semantic_hash": ""
+  },
+  "scripts/build_250_questions.js": {
+    "mtime": 1794792953.8497365,
+    "seen": 1794794132.7968051,
+    "ast_hash": "afa4935f97c934e991f87c2aecd9b1fc",
+    "semantic_hash": ""
+  },
+  "scripts/check_questions.js": {
+    "mtime": 1794792461.9377487,
+    "seen": 1794794132.796808,
+    "ast_hash": "d558302cbebae71f8db44dbc7454e710",
+    "semantic_hash": ""
+  },
+  "scripts/generate_full_bank_v3.js": {
+    "mtime": 1794792478.9899094,
+    "seen": 1794794132.796809,
+    "ast_hash": "8f799a185d18efd42e758349b9a78541",
+    "semantic_hash": ""
+  },
+  "scripts/questions_sub1_data.js": {
+    "mtime": 1794792988.4237137,
+    "seen": 1794794132.79681,
+    "ast_hash": "b22828311124c0ea6b6988f88e3ffa9f",
+    "semantic_hash": ""
+  },
+  "scripts/questions_sub2.js": {
+    "mtime": 1794792578.651514,
+    "seen": 1794794132.796811,
+    "ast_hash": "46fd77459514d74b0315532e3661e15c",
+    "semantic_hash": ""
+  },
+  "scripts/questions_sub3.js": {
+    "mtime": 1794792632.413193,
+    "seen": 1794794132.796812,
+    "ast_hash": "50142d3f05793cbe8cc6224833f34fca",
+    "semantic_hash": ""
+  },
+  "scripts/questions_sub4.js": {
+    "mtime": 1794792682.0441673,
+    "seen": 1794794132.796813,
+    "ast_hash": "0c751447178948fd516a023a0eb38998",
+    "semantic_hash": ""
+  },
+  "scripts/questions_sub5.js": {
+    "mtime": 1794792744.0970407,
+    "seen": 1794794132.796814,
+    "ast_hash": "0313c3aa0a4c9a0452df88bc8f50da92",
+    "semantic_hash": ""
+  },
+  "scripts/questions_sub6_practical.js": {
+    "mtime": 1794792929.068038,
+    "seen": 1794794132.7968152,
+    "ast_hash": "a67d51824608b6e1d5796f7ea1b05bdf",
+    "semantic_hash": ""
+  },
+  "tests/dual_track_leaderboard.test.js": {
+    "mtime": 1794793226.38001,
+    "seen": 1794794132.7968252,
+    "ast_hash": "9e2ba6e329fcb308fe339ea48913b543",
+    "semantic_hash": ""
+  },
+  "tests/game_items_7.test.js": {
+    "mtime": 1794793941.5283267,
+    "seen": 1794794132.7968278,
+    "ast_hash": "c0ff78ab6f99cd9f5b53bd91b05dbcc1",
+    "semantic_hash": ""
+  },
+  "tests/level_quiz.test.js": {
+    "mtime": 1794793994.2404032,
+    "seen": 1794794132.796832,
+    "ast_hash": "194ea0056fa10ba443d67744fd9d3332",
+    "semantic_hash": ""
+  },
+  "tests/lucky_box.test.js": {
+    "mtime": 1794793960.7046843,
+    "seen": 1794794132.796833,
+    "ast_hash": "10ec919edc2739ee137942877d3d6b5e",
+    "semantic_hash": ""
+  },
+  "tests/qnet_schedule.test.js": {
+    "mtime": 1796130965.2202075,
+    "seen": 1796131036.632258,
+    "ast_hash": "d1ebebc716720d7fc064703e83d9eb1d",
+    "semantic_hash": ""
+  },
+  "manifest.json": {
+    "mtime": 1795382112.5291278,
+    "seen": 1795382764.516883,
+    "ast_hash": "3328a527dbd879c5a30fd7f50edc7a91",
+    "semantic_hash": ""
+  },
+  "public/manifest.json": {
+    "mtime": 1795382110.6469767,
+    "seen": 1795382764.516886,
+    "ast_hash": "3328a527dbd879c5a30fd7f50edc7a91",
+    "semantic_hash": ""
+  },
+  "public/sw.js": {
+    "mtime": 1796131010.702233,
+    "seen": 1796131036.632212,
+    "ast_hash": "1b8d8944d691f5efbe90cd5ee6fd8e48",
+    "semantic_hash": ""
+  },
+  "scripts/generate_mobile_binaries.py": {
+    "mtime": 1795382553.467219,
+    "seen": 1795382764.516895,
+    "ast_hash": "d41909807ab2d64f10c16700f4827ee0",
+    "semantic_hash": ""
+  },
+  "scripts/generate_pwa_icons.sh": {
+    "mtime": 1794813277.6368127,
+    "seen": 1794813709.423664,
+    "ast_hash": "4081fdd6a350fd73e7daa830742ab080",
+    "semantic_hash": ""
+  },
+  "sw.js": {
+    "mtime": 1796131011.599737,
+    "seen": 1796131036.632242,
+    "ast_hash": "1b8d8944d691f5efbe90cd5ee6fd8e48",
+    "semantic_hash": ""
+  },
+  "tests/messages_api.test.js": {
+    "mtime": 1794813418.3974109,
+    "seen": 1794813709.423691,
+    "ast_hash": "d31499a16137789f5d5f3345ec654ad3",
+    "semantic_hash": ""
+  },
+  "tests/pwa_manifest_sw.test.js": {
+    "mtime": 1795382557.8685365,
+    "seen": 1795382764.516927,
+    "ast_hash": "145e42cb8d63497f9d4ac1724607fdb0",
+    "semantic_hash": ""
+  },
+  "MOBILE_BUILD_GUIDE.md": {
+    "mtime": 1794813458.5653074,
+    "seen": 1794813709.423702,
+    "ast_hash": "129517bf1cbe65480a72e606cdf45ada",
+    "semantic_hash": ""
+  },
+  "public/icons/apple-touch-icon.png": {
+    "mtime": 1794813281.3694558,
+    "seen": 1794813709.423712,
+    "ast_hash": "c15c847390c75fc154703f63f4432172",
+    "semantic_hash": ""
+  },
+  "public/icons/badge-72.png": {
+    "mtime": 1794813281.3903885,
+    "seen": 1794813709.423713,
+    "ast_hash": "c3ce9c7a3b0d5bd7b1d584bfee5df0ff",
+    "semantic_hash": ""
+  },
+  "public/icons/favicon.png": {
+    "mtime": 1794813281.4124181,
+    "seen": 1794813709.4237142,
+    "ast_hash": "ec0b01fc2cacc1f55066a9bb1ef39bbf",
+    "semantic_hash": ""
+  },
+  "public/icons/icon-192.png": {
+    "mtime": 1794813281.3473814,
+    "seen": 1794813709.423715,
+    "ast_hash": "f0e8bb58131ee86f29a716b0507466d7",
+    "semantic_hash": ""
+  },
+  "public/icons/icon-512.png": {
+    "mtime": 1794813281.3211749,
+    "seen": 1794813709.423716,
+    "ast_hash": "efbe47fa922ae14340bc730284490361",
+    "semantic_hash": ""
+  },
+  "public/icons/icon-master.svg": {
+    "mtime": 1794813281.017667,
+    "seen": 1794813709.423717,
+    "ast_hash": "1f51ab27d566532608ef4ab73ecee7cc",
+    "semantic_hash": ""
+  },
+  "scripts/build_300_questions.js": {
+    "mtime": 1794864018.026437,
+    "seen": 1794867400.891604,
+    "ast_hash": "03b0ce19df3c70882d00cd773abc5a57",
+    "semantic_hash": ""
+  },
+  "scripts/questions_add_50.js": {
+    "mtime": 1794864204.851332,
+    "seen": 1794867400.8916118,
+    "ast_hash": "68736b1646b51544b8cc794f3eb9c847",
+    "semantic_hash": ""
+  },
+  "tests/security_and_bugfixes.test.js": {
+    "mtime": 1795382636.7506828,
+    "seen": 1795382764.516932,
+    "ast_hash": "ecd944aa6789ca9d417efca9329e8254",
+    "semantic_hash": ""
+  },
+  "\ud2b8\ub7ec\ube14\uc288\ud305.md": {
+    "mtime": 1795382748.974452,
+    "seen": 1795382764.516947,
+    "ast_hash": "acbb35b05444954988d3a3262aa6ec79",
+    "semantic_hash": ""
+  },
+  "scripts/collectors/ego_snapshot_collector.mjs": {
+    "mtime": 1796130519.1002495,
+    "seen": 1796131036.6322188,
+    "ast_hash": "36229b42d018e44551fb4312e466d448",
+    "semantic_hash": ""
+  },
+  "scripts/collectors/pdf_snapshot_extractor.py": {
+    "mtime": 1796130915.7717094,
+    "seen": 1796131036.6322198,
+    "ast_hash": "a77fb73424af76c50474e48e46147368",
+    "semantic_hash": ""
+  },
+  "scripts/collectors/qnet_public_api.js": {
+    "mtime": 1796130517.376505,
+    "seen": 1796131036.632221,
+    "ast_hash": "e8dbe2dabf0c2ad2f75c2c8ac79f9524",
+    "semantic_hash": ""
+  },
+  "scripts/merge_question_bank.js": {
+    "mtime": 1796130515.6277168,
+    "seen": 1796131036.632226,
+    "ast_hash": "4e3c775b7751e077a5d6e9c345968938",
+    "semantic_hash": ""
+  },
+  "tests/collector_pipeline.test.js": {
+    "mtime": 1796130469.6816127,
+    "seen": 1796131036.632245,
+    "ast_hash": "79782b16c14097f3101beae8b41a9843",
+    "semantic_hash": ""
+  },
+  "tests/snapshot_media_shuffle.test.js": {
+    "mtime": 1796128191.4738002,
+    "seen": 1796131036.632264,
+    "ast_hash": "bfffe2d45e6c1e6dfc9d8ca48a04d95b",
+    "semantic_hash": ""
+  },
+  "tests/snapshot_storage.test.js": {
+    "mtime": 1796123810.908267,
+    "seen": 1796131036.6322649,
+    "ast_hash": "0e3708944908a3a9d5f24f69b3c54143",
+    "semantic_hash": ""
+  },
+  "tests/snapshot_ui_security.test.js": {
+    "mtime": 1796128192.4243872,
+    "seen": 1796131036.632266,
+    "ast_hash": "99220e087e1a48397f65788a55f242e1",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-12-01-haruelec-v4-snapshot-bank-plan.md": {
+    "mtime": 1796122729.759408,
+    "seen": 1796131036.632276,
+    "ast_hash": "ea6c0410ceb1f13e6896259ecea6a317",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/specs/2026-12-01-haruelec-v4-snapshot-bank-design.md": {
+    "mtime": 1796122675.8401186,
+    "seen": 1796131036.632277,
+    "ast_hash": "4fbc2436770b12a1a7f85219202ecac0",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210515/q003_ans.webp": {
+    "mtime": 1796130929.3950806,
+    "seen": 1796131036.632292,
+    "ast_hash": "de2e142d8e1c954b31477414c334b01a",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210515/q003_stem.webp": {
+    "mtime": 1796130929.3790107,
+    "seen": 1796131036.632294,
+    "ast_hash": "d4ac42f574f1fc10164619b4c1b1ac1e",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210515/q004_ans.webp": {
+    "mtime": 1796130929.4251254,
+    "seen": 1796131036.632295,
+    "ast_hash": "d45f702c176680640ab8230f9180589e",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210515/q004_stem.webp": {
+    "mtime": 1796130929.4091744,
+    "seen": 1796131036.6322958,
+    "ast_hash": "0ecfd37157558f0ffbcc2d1d4885c9c5",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210515/q007_ans.webp": {
+    "mtime": 1796130929.4709437,
+    "seen": 1796131036.632297,
+    "ast_hash": "90ba04ff158eed71a30c3e5b21c4de06",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210515/q007_stem.webp": {
+    "mtime": 1796130929.446137,
+    "seen": 1796131036.632298,
+    "ast_hash": "80e9920cbd53f055ae90a884adec4ea7",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210515/q028_ans.webp": {
+    "mtime": 1796130929.5401804,
+    "seen": 1796131036.632299,
+    "ast_hash": "54879c4e7980dafcbfb16e1b6ce68bf6",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210515/q028_stem.webp": {
+    "mtime": 1796130929.5035782,
+    "seen": 1796131036.6323001,
+    "ast_hash": "cba3ea2b8a2af56ab1458b405d761d64",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210515/q036_ans.webp": {
+    "mtime": 1796130929.583055,
+    "seen": 1796131036.632301,
+    "ast_hash": "54e7f1d865590703a6f6dfe2f787d12f",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210515/q036_stem.webp": {
+    "mtime": 1796130929.5601988,
+    "seen": 1796131036.632302,
+    "ast_hash": "c87b927abf5e1110a71c6acf32277599",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210515/q040_ans.webp": {
+    "mtime": 1796130929.6237664,
+    "seen": 1796131036.632303,
+    "ast_hash": "dbcb5559232d21eb0ebd22e9f94ed7f8",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210515/q040_stem.webp": {
+    "mtime": 1796130929.6015198,
+    "seen": 1796131036.6323042,
+    "ast_hash": "66c47887a55f9d47ebe19ded83a0ea0a",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210515/q052_ans.webp": {
+    "mtime": 1796130929.6815252,
+    "seen": 1796131036.632305,
+    "ast_hash": "1588b64a8a53d386904b61b72ebe1ab1",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210515/q052_stem.webp": {
+    "mtime": 1796130929.6515744,
+    "seen": 1796131036.632307,
+    "ast_hash": "945d31dd41669d4252ac2a9ef0cc9cdb",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210515/q061_ans.webp": {
+    "mtime": 1796130929.740496,
+    "seen": 1796131036.632308,
+    "ast_hash": "867c7206f18ddc78c9e5e40505f6de5c",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210515/q061_stem.webp": {
+    "mtime": 1796130929.709515,
+    "seen": 1796131036.632309,
+    "ast_hash": "d6aa243ab3022a6bd9b35b94ac383c50",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210515/q063_ans.webp": {
+    "mtime": 1796130929.7840617,
+    "seen": 1796131036.63231,
+    "ast_hash": "6db5919efc811435b12abfa5336b5e65",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210515/q063_stem.webp": {
+    "mtime": 1796130929.761039,
+    "seen": 1796131036.632311,
+    "ast_hash": "3823b71d5d9d405e24b96acde18316eb",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210515/q065_ans.webp": {
+    "mtime": 1796130929.8139179,
+    "seen": 1796131036.632312,
+    "ast_hash": "d9417d1658b064a77ec16400082a9711",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210515/q065_stem.webp": {
+    "mtime": 1796130929.7977927,
+    "seen": 1796131036.632313,
+    "ast_hash": "0462ad775560cda7bf5c3c31f8285af9",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210515/q097_ans.webp": {
+    "mtime": 1796130929.8713853,
+    "seen": 1796131036.632315,
+    "ast_hash": "0d8160b7a41c46c2d80300ba73b00bb9",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210515/q097_stem.webp": {
+    "mtime": 1796130929.8419948,
+    "seen": 1796131036.6323159,
+    "ast_hash": "3f0951fe7c8f233f0ab49b6ce0d05c70",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210814/q001_ans.webp": {
+    "mtime": 1796130928.5098386,
+    "seen": 1796131036.6323168,
+    "ast_hash": "551be4f6b3b7e7ca49b5b8d99432a203",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210814/q001_exp.webp": {
+    "mtime": 1796130925.2716994,
+    "seen": 1796131036.632318,
+    "ast_hash": "a20fe25834429a63c5ebf40f47cae9c9",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210814/q001_stem.webp": {
+    "mtime": 1796130928.491375,
+    "seen": 1796131036.632319,
+    "ast_hash": "632f975c9751a0651cbbe7df56dee438",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210814/q004_ans.webp": {
+    "mtime": 1796130928.6136646,
+    "seen": 1796131036.63232,
+    "ast_hash": "9c06795d67ae1aa979fc246249efe778",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210814/q004_exp.webp": {
+    "mtime": 1796130925.4243948,
+    "seen": 1796131036.6323211,
+    "ast_hash": "c1c1978bb4dd4ee4d85727ad44743dfa",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210814/q004_stem.webp": {
+    "mtime": 1796130928.5605183,
+    "seen": 1796131036.632322,
+    "ast_hash": "76b5b9aba17a880e2b89378aaec17b60",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210814/q007_ans.webp": {
+    "mtime": 1796130928.687635,
+    "seen": 1796131036.632323,
+    "ast_hash": "2fdb621e43cfacc35942ce0c2d80b771",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210814/q007_stem.webp": {
+    "mtime": 1796130928.647609,
+    "seen": 1796131036.632324,
+    "ast_hash": "769489b3b0950533110de7f87bd54591",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210814/q061_ans.webp": {
+    "mtime": 1796130928.73294,
+    "seen": 1796131036.632326,
+    "ast_hash": "33314ede9745eb89cb18a4688eed72d3",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210814/q061_exp.webp": {
+    "mtime": 1796130927.1977952,
+    "seen": 1796131036.6323268,
+    "ast_hash": "bce33b6d71b2deab50e7a4212e3a1755",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210814/q061_stem.webp": {
+    "mtime": 1796130928.7095115,
+    "seen": 1796131036.632328,
+    "ast_hash": "0768bb2f951758b4a96ce03dc84e1494",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210814/q064_ans.webp": {
+    "mtime": 1796130928.7705574,
+    "seen": 1796131036.632329,
+    "ast_hash": "d628ede582ae0618e0c3b18f09940f90",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210814/q064_exp.webp": {
+    "mtime": 1796130927.263819,
+    "seen": 1796131036.63233,
+    "ast_hash": "6cb72b3adbd2137746071aa17da2b905",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210814/q064_stem.webp": {
+    "mtime": 1796130928.750505,
+    "seen": 1796131036.632331,
+    "ast_hash": "ae3ec03e5c6ceaf5fcb6a165a61c743e",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210814/q065_ans.webp": {
+    "mtime": 1796130928.810695,
+    "seen": 1796131036.632332,
+    "ast_hash": "42037177b1f6025ca3f38803e11d299d",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210814/q065_exp.webp": {
+    "mtime": 1796130927.2944798,
+    "seen": 1796131036.632333,
+    "ast_hash": "8498c726b8be76893dc3c29198b36894",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20210814/q065_stem.webp": {
+    "mtime": 1796130928.7899826,
+    "seen": 1796131036.632334,
+    "ast_hash": "a58ab611ab745155f5d4955eefc44707",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220305/q003_ans.webp": {
+    "mtime": 1796130923.5998194,
+    "seen": 1796131036.6323352,
+    "ast_hash": "287e05e43df94644a04ae314f3bafabf",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220305/q003_stem.webp": {
+    "mtime": 1796130923.566074,
+    "seen": 1796131036.632336,
+    "ast_hash": "26e1919ab37f14a7d83b2eec07e037a9",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220305/q007_ans.webp": {
+    "mtime": 1796130923.64727,
+    "seen": 1796131036.6323369,
+    "ast_hash": "0efa881d7067a133103e36a497f81892",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220305/q007_stem.webp": {
+    "mtime": 1796130923.6216152,
+    "seen": 1796131036.6323378,
+    "ast_hash": "79c3e006f6ac976128bc69bab099769b",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220305/q008_ans.webp": {
+    "mtime": 1796130923.6994762,
+    "seen": 1796131036.632339,
+    "ast_hash": "b99544c7402e3d49038d6cb23a4175c3",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220305/q008_stem.webp": {
+    "mtime": 1796130923.6711323,
+    "seen": 1796131036.632341,
+    "ast_hash": "480c02ac5dcf38ec8bfdacb19c3c1184",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220305/q031_ans.webp": {
+    "mtime": 1796130923.7644544,
+    "seen": 1796131036.632342,
+    "ast_hash": "2b5f04b2a691d6742257f0411afb0def",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220305/q031_stem.webp": {
+    "mtime": 1796130923.730186,
+    "seen": 1796131036.632343,
+    "ast_hash": "75a1fe226e8d76fd5cec8d50c24628cf",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220305/q032_ans.webp": {
+    "mtime": 1796130923.832516,
+    "seen": 1796131036.632344,
+    "ast_hash": "812790125c3bd204c5755e1d8a4db51e",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220305/q032_stem.webp": {
+    "mtime": 1796130923.797845,
+    "seen": 1796131036.6323452,
+    "ast_hash": "a80de0850a9d47d60bdf09d4ad19479f",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220305/q045_ans.webp": {
+    "mtime": 1796130923.9177527,
+    "seen": 1796131036.6323462,
+    "ast_hash": "52e7eda53ff8d951e6b99f234a9be685",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220305/q045_stem.webp": {
+    "mtime": 1796130923.8725817,
+    "seen": 1796131036.6323469,
+    "ast_hash": "2527e0b071747c0ad30363cb44689923",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220305/q046_ans.webp": {
+    "mtime": 1796130923.9628103,
+    "seen": 1796131036.6323478,
+    "ast_hash": "7449e74a0edc858f7418f8d917d1a60d",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220305/q046_stem.webp": {
+    "mtime": 1796130923.938536,
+    "seen": 1796131036.632349,
+    "ast_hash": "279c80c7ec210c019cec07492e16c627",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220305/q051_ans.webp": {
+    "mtime": 1796130923.9909027,
+    "seen": 1796131036.63235,
+    "ast_hash": "1dc9648440ba7f665167a61c27b7022e",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220305/q051_stem.webp": {
+    "mtime": 1796130923.9754791,
+    "seen": 1796131036.632351,
+    "ast_hash": "ecc554a7bfc1d8ad3c534c6e618304f6",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220305/q062_ans.webp": {
+    "mtime": 1796130924.0162637,
+    "seen": 1796131036.632352,
+    "ast_hash": "ae7faa6e4d2e35ffa01ba601652bdb30",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220305/q062_stem.webp": {
+    "mtime": 1796130924.0029418,
+    "seen": 1796131036.632353,
+    "ast_hash": "d927b856f68ade5876cd23cce99f0528",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220305/q063_ans.webp": {
+    "mtime": 1796130924.0740886,
+    "seen": 1796131036.632354,
+    "ast_hash": "55c7b9130589a5dbc69283a0894dad59",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220305/q063_stem.webp": {
+    "mtime": 1796130924.044578,
+    "seen": 1796131036.632355,
+    "ast_hash": "ec9da4e34ec495b6ce1782832fd6a387",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220305/q064_ans.webp": {
+    "mtime": 1796130924.1240606,
+    "seen": 1796131036.6323562,
+    "ast_hash": "69cbd5645c388c480aa593597bfc485d",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220305/q064_stem.webp": {
+    "mtime": 1796130924.0974464,
+    "seen": 1796131036.6323571,
+    "ast_hash": "48627e2c44ae14aebd8f8b58206825a6",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220305/q100_ans.webp": {
+    "mtime": 1796130924.1814485,
+    "seen": 1796131036.6323578,
+    "ast_hash": "7fe32a3d6b3fea6bae08600394dc367b",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220305/q100_stem.webp": {
+    "mtime": 1796130924.151294,
+    "seen": 1796131036.632359,
+    "ast_hash": "32bb14c45a20c6a10ca3ddb317d3fe65",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q003_ans.webp": {
+    "mtime": 1796130922.3168414,
+    "seen": 1796131036.63236,
+    "ast_hash": "a382ce7d2ea2ae920176d3dc178e568c",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q003_exp.webp": {
+    "mtime": 1796130918.8653398,
+    "seen": 1796131036.632361,
+    "ast_hash": "4575725cbcebc24cfbb77e737322843f",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q003_stem.webp": {
+    "mtime": 1796130922.2905965,
+    "seen": 1796131036.632362,
+    "ast_hash": "2f6e72faf50cd234064c32c08772845a",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q004_ans.webp": {
+    "mtime": 1796130922.400225,
+    "seen": 1796131036.632363,
+    "ast_hash": "c41c5bf7ef17718fd58c27c133652d9d",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q004_exp.webp": {
+    "mtime": 1796130918.9189038,
+    "seen": 1796131036.632364,
+    "ast_hash": "3a68f6e4c3c2c204d77570491bd94240",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q004_stem.webp": {
+    "mtime": 1796130922.3566785,
+    "seen": 1796131036.632365,
+    "ast_hash": "7c2fadbb454c87ccc389434fc869a782",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q009_ans.webp": {
+    "mtime": 1796130922.4460006,
+    "seen": 1796131036.6323662,
+    "ast_hash": "c976f41e454915951058b808c3174890",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q009_exp.webp": {
+    "mtime": 1796130919.1365592,
+    "seen": 1796131036.6323671,
+    "ast_hash": "9c9ef275300327c82407ca9ca46698a2",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q009_stem.webp": {
+    "mtime": 1796130922.4211233,
+    "seen": 1796131036.632368,
+    "ast_hash": "eb3b09f74ba65b22b89847461918b2c5",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q031_ans.webp": {
+    "mtime": 1796130922.4802125,
+    "seen": 1796131036.6323688,
+    "ast_hash": "1d87304b54ec8f1155f32f47d8f672fd",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q031_exp.webp": {
+    "mtime": 1796130919.8666666,
+    "seen": 1796131036.63237,
+    "ast_hash": "5c278877cd1beb1605ac0ea8d955dbf2",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q031_stem.webp": {
+    "mtime": 1796130922.4616442,
+    "seen": 1796131036.632371,
+    "ast_hash": "a7c6b7c29d7e50834f759805d2ef6197",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q037_ans.webp": {
+    "mtime": 1796130922.554241,
+    "seen": 1796131036.632372,
+    "ast_hash": "b5f3835380a6bdc1876a3830e66fdd1c",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q037_stem.webp": {
+    "mtime": 1796130922.513791,
+    "seen": 1796131036.632373,
+    "ast_hash": "0cc75974c251a6979fe535cc8bdd8238",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q045_ans.webp": {
+    "mtime": 1796130922.6018884,
+    "seen": 1796131036.632373,
+    "ast_hash": "c0c7d8302f3c30b2b64f72a31f6c870e",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q045_exp.webp": {
+    "mtime": 1796130920.2886345,
+    "seen": 1796131036.632374,
+    "ast_hash": "534f7c600a77895648a25a35d1fe9069",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q045_stem.webp": {
+    "mtime": 1796130922.5759797,
+    "seen": 1796131036.632375,
+    "ast_hash": "5a36ad364b513b31734b5ab5e004499f",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q052_ans.webp": {
+    "mtime": 1796130922.684758,
+    "seen": 1796131036.632376,
+    "ast_hash": "8d6dc830d3e0666d5dae9bdda1087b5d",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q052_exp.webp": {
+    "mtime": 1796130920.5468338,
+    "seen": 1796131036.6323771,
+    "ast_hash": "18b99877c4d7841361f2f6c73ebdb871",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q052_stem.webp": {
+    "mtime": 1796130922.6398158,
+    "seen": 1796131036.632378,
+    "ast_hash": "72878a80ee38d392d1d21935734d5547",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q056_ans.webp": {
+    "mtime": 1796130922.7340345,
+    "seen": 1796131036.6323788,
+    "ast_hash": "5be85f023a6fc11a8dbc1a57b8f7a287",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q056_exp.webp": {
+    "mtime": 1796130920.686836,
+    "seen": 1796131036.63238,
+    "ast_hash": "a090efe987efbc66d93aec3eeb6cee8a",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q056_stem.webp": {
+    "mtime": 1796130922.7071297,
+    "seen": 1796131036.632381,
+    "ast_hash": "030cd0a665871006df15575547ab57e0",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q062_ans.webp": {
+    "mtime": 1796130922.7663627,
+    "seen": 1796131036.632382,
+    "ast_hash": "980d2c3f694a63fbbc3aa02d049ad395",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q062_exp.webp": {
+    "mtime": 1796130920.8896902,
+    "seen": 1796131036.6323829,
+    "ast_hash": "5979a5a28e870bee765fc8585505df0f",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q062_stem.webp": {
+    "mtime": 1796130922.748826,
+    "seen": 1796131036.632384,
+    "ast_hash": "f7ebe86babd3e1253151596306854652",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q063_ans.webp": {
+    "mtime": 1796130922.7961137,
+    "seen": 1796131036.632385,
+    "ast_hash": "594efcb0d8606fa436539150ac25be4a",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q063_exp.webp": {
+    "mtime": 1796130920.922566,
+    "seen": 1796131036.632386,
+    "ast_hash": "06f52cc9f72e5e6b1311763b7e101d18",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q063_stem.webp": {
+    "mtime": 1796130922.7805455,
+    "seen": 1796131036.6323872,
+    "ast_hash": "ef001b7a32b2d3ae809d5dd2f4ddf1c5",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q064_ans.webp": {
+    "mtime": 1796130922.8608124,
+    "seen": 1796131036.632388,
+    "ast_hash": "fd56706bfc5b0b6c02592e7825986b95",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q064_exp.webp": {
+    "mtime": 1796130920.9685733,
+    "seen": 1796131036.632389,
+    "ast_hash": "abea6d54f3d99b87a44f9887c39e79cb",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q064_stem.webp": {
+    "mtime": 1796130922.8278036,
+    "seen": 1796131036.6323898,
+    "ast_hash": "8785c9208b4bfc060e2bdb24944c79c4",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q085_ans.webp": {
+    "mtime": 1796130922.9064207,
+    "seen": 1796131036.632391,
+    "ast_hash": "4aace829a1be97a146e7a1ae00417b65",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q085_exp.webp": {
+    "mtime": 1796130921.8054304,
+    "seen": 1796131036.632392,
+    "ast_hash": "e3162f06977a7d24a37246cde63462cd",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q085_stem.webp": {
+    "mtime": 1796130922.882588,
+    "seen": 1796131036.632393,
+    "ast_hash": "012efa4127e47e5b4fd68a31788f2544",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q094_ans.webp": {
+    "mtime": 1796130922.967609,
+    "seen": 1796131036.632395,
+    "ast_hash": "d919375a00df9d2842d13486db1bfb06",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q094_exp.webp": {
+    "mtime": 1796130922.0879266,
+    "seen": 1796131036.632396,
+    "ast_hash": "cb96cdbd4ff4ce1d80148c228a899a36",
+    "semantic_hash": ""
+  },
+  "public/snapshots/cbt_pdf/_20220424/q094_stem.webp": {
+    "mtime": 1796130922.9357302,
+    "seen": 1796131036.6323972,
+    "ast_hash": "22d7d8260c400f16d63122d4deae8695",
+    "semantic_hash": ""
+  }
+}

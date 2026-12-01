@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const CURRENT_APP_VERSION = "3.3.0";
+  const CURRENT_APP_VERSION = "4.0.0";
 
   // Global HTML Escape Helper (XSS Defense across all dynamic innerHTML sinks)
   function escapeHtml(str) {
@@ -15,6 +15,16 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+
+  // Strict URL Sanitizer (Allow only /snapshots/ or http(s)://)
+  function sanitizeExternalUrl(url) {
+    if (typeof url !== "string") return "";
+    const trimmed = url.trim();
+    if (!trimmed) return "";
+    if (trimmed.startsWith("/snapshots/") && !trimmed.includes("..")) return trimmed;
+    if (/^https?:\/\/[^\s]+$/i.test(trimmed)) return trimmed;
+    return "";
   }
 
   // Rule 15.3: Capture beforeinstallprompt immediately at script load before DOMContentLoaded
@@ -61,20 +71,35 @@
     return shuffled;
   }
 
-  // Dynamic Option Shuffle (Fisher-Yates) to eliminate answer position bias
+  // Dynamic Option Shuffle (Fisher-Yates permutation keeping optionImages synced)
   function shuffleQuestionOptions(q) {
     if (!q || !Array.isArray(q.options) || q.options.length < 2) return q;
-    const originalAnswerText = q.options[q.answer - 1];
-    const shuffled = [...q.options];
-    for (let i = shuffled.length - 1; i > 0; i--) {
+    if (q.media && q.media.shuffleLocked === true) return q;
+
+    const count = q.options.length;
+    const order = Array.from({ length: count }, (_, idx) => idx);
+    for (let i = order.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      [order[i], order[j]] = [order[j], order[i]];
     }
-    const newAnswerIndex = shuffled.indexOf(originalAnswerText) + 1; // 1-based index (1~4)
+
+    const shuffledOptions = order.map(idx => q.options[idx]);
+    const originalZeroIdx = Math.max(0, Math.min(count - 1, (parseInt(q.answer, 10) || 1) - 1));
+    const newAnswerIndex = order.indexOf(originalZeroIdx) + 1;
+
+    let nextMedia = q.media;
+    if (q.media && Array.isArray(q.media.optionImages) && q.media.optionImages.length === count) {
+      nextMedia = {
+        ...q.media,
+        optionImages: order.map(idx => q.media.optionImages[idx])
+      };
+    }
+
     return {
       ...q,
-      options: shuffled,
-      answer: newAnswerIndex
+      options: shuffledOptions,
+      answer: newAnswerIndex,
+      ...(nextMedia ? { media: nextMedia } : {})
     };
   }
 
@@ -158,6 +183,13 @@
     inboxFilter: "all",
     unreadMessagesCount: 0,
     lastSeenMessageId: null,
+
+    // v4.0.0 Snapshot Bank & Lightbox State
+    filterHasImage: false,
+    searchFilterHasImage: false,
+    lightboxImages: [],
+    lightboxIndex: 0,
+    lightboxZoomed: false,
 
     // v3.2.0 Deep-Dive Subject & Chapter Filter State
     selectedSubjectId: 0,
@@ -278,6 +310,28 @@
     get questionYear() { return $("questionYear"); },
     get questionSource() { return $("questionSource"); },
     get questionKecBadge() { return $("questionKecBadge"); },
+    get questionSnapshotBadge() { return $("questionSnapshotBadge"); },
+    get questionOriginBadge() { return $("questionOriginBadge"); },
+    get questionMediaGallery() { return $("questionMediaGallery"); },
+    get optionsSheetGallery() { return $("optionsSheetGallery"); },
+    get answerMediaGallery() { return $("answerMediaGallery"); },
+    get explanationMediaGallery() { return $("explanationMediaGallery"); },
+    get questionSourceAttribution() { return $("questionSourceAttribution"); },
+    get filterHasImageBtn() { return $("filterHasImageBtn"); },
+    get searchFilterHasImageBtn() { return $("searchFilterHasImageBtn"); },
+    get snapshotLightbox() { return $("snapshotLightbox"); },
+    get lightboxImage() { return $("lightboxImage"); },
+    get lightboxCaption() { return $("lightboxCaption"); },
+    get lightboxCounter() { return $("lightboxCounter"); },
+    get lightboxZoomBtn() { return $("lightboxZoomBtn"); },
+    get btnExitLightbox() { return $("btnExitLightbox"); },
+    get lightboxPrevBtn() { return $("lightboxPrevBtn"); },
+    get lightboxNextBtn() { return $("lightboxNextBtn"); },
+    get adminImportBtn() { return $("adminImportBtn"); },
+    get adminImportModal() { return $("adminImportModal"); },
+    get btnCloseAdminImport() { return $("btnCloseAdminImport"); },
+    get btnCancelAdminImport() { return $("btnCancelAdminImport"); },
+    get adminImportForm() { return $("adminImportForm"); },
     get kecDiffCard() { return $("kecDiffCard"); },
     get kecDiffTopic() { return $("kecDiffTopic"); },
     get kecDiffBefore() { return $("kecDiffBefore"); },
@@ -1387,6 +1441,14 @@
         adminAuditBtn.classList.add("hidden");
       }
     }
+    const adminImportBtn = document.getElementById("adminImportBtn");
+    if (adminImportBtn) {
+      if (state.user && state.user.username === "단민러브") {
+        adminImportBtn.classList.remove("hidden");
+      } else {
+        adminImportBtn.classList.add("hidden");
+      }
+    }
 
     if (DOM.userMenu) {
       if (state.user) {
@@ -1687,14 +1749,20 @@
       if (state.selectedChapterId > 0) {
         url += `&chapter=${state.selectedChapterId}`;
       }
+      if (state.filterHasImage) {
+        url += `&has_image=1`;
+      }
 
       const res = await fetch(url);
       const data = await res.json();
       const rawList = data.questions || [];
 
       if (rawList.length === 0) {
-        showToast("선택하신 단원에 해당하는 문제가 없습니다.");
-        if (DOM.questionText) DOM.questionText.textContent = "해당 조건의 문제가 없습니다. 다른 단원을 선택해주세요.";
+        state.questions = [];
+        state.currentIndex = 0;
+        renderQuestion();
+        showToast("선택하신 단원/필터에 해당하는 문제가 없습니다.");
+        if (DOM.questionText) DOM.questionText.textContent = "해당 조건의 문제가 없습니다. 다른 단원 또는 필터를 선택해주세요.";
         return;
       }
 
@@ -1737,23 +1805,27 @@
   // Perform Keyword Search
   async function performSearch(query) {
     const trimmed = (query || "").trim();
-    if (!trimmed) {
-      showToast("검색할 키워드를 입력해주세요.");
+    if (!trimmed && !state.searchFilterHasImage) {
+      showToast("검색할 키워드를 입력하거나 이미지 필터를 선택해주세요.");
       return;
     }
     try {
       const roundBadge = document.getElementById("quizRoundBadge");
       if (roundBadge) roundBadge.classList.add("hidden");
-      if (DOM.searchInfoText) DOM.searchInfoText.textContent = `'${trimmed}' 검색 중...`;
-      const res = await fetch(`/api/questions/search?q=${encodeURIComponent(trimmed)}`);
+      if (DOM.searchInfoText) DOM.searchInfoText.textContent = trimmed ? `'${trimmed}' 검색 중...` : "🖼️ 스냅샷 이미지 문항 검색 중...";
+      const searchUrl = `/api/questions/search?q=${encodeURIComponent(trimmed)}${state.searchFilterHasImage ? "&has_image=1" : ""}`;
+      const res = await fetch(searchUrl);
       const data = await res.json();
       const results = data.questions || [];
       if (results.length === 0) {
-        if (DOM.searchInfoText) DOM.searchInfoText.textContent = `'${trimmed}'에 대한 검색 결과가 없습니다. 다른 검색어를 시도해 보세요.`;
+        state.questions = [];
+        state.currentIndex = 0;
+        renderQuestion();
+        if (DOM.searchInfoText) DOM.searchInfoText.textContent = `'${trimmed || "이미지 문항"}'에 대한 검색 결과가 없습니다. 다른 검색어를 시도해 보세요.`;
         showToast("검색 결과가 없습니다.");
         return;
       }
-      if (DOM.searchInfoText) DOM.searchInfoText.textContent = `'${trimmed}' 검색 완료: 총 ${results.length}개의 관련 문제가 발견되었습니다.`;
+      if (DOM.searchInfoText) DOM.searchInfoText.textContent = `'${trimmed || "이미지·도면 전체"}' 검색 완료: 총 ${results.length}개의 관련 문제가 발견되었습니다.`;
       state.questions = results.map(q => shuffleQuestionOptions(q));
       state.currentIndex = 0;
       state.userAnswers = {};
@@ -1947,11 +2019,131 @@
     return false;
   }
 
+  const ORIGIN_LABELS = {
+    cbt_web: "국내 웹 CBT",
+    cbt_pdf: "기출 PDF",
+    community: "커뮤니티 해설",
+    public_api: "공공 API",
+    curated: "핵심 기출"
+  };
+
+  function normalizeImageList(input) {
+    if (!input) return [];
+    const arr = Array.isArray(input) ? input : [input];
+    return arr
+      .filter(item => item && typeof item === "object" && sanitizeExternalUrl(item.url))
+      .map(item => ({
+        url: sanitizeExternalUrl(item.url),
+        alt: String(item.alt || "전기기사 스냅샷 이미지"),
+        caption: String(item.caption || "")
+      }));
+  }
+
+  function renderMediaGallery(containerEl, rawImages, opts = {}) {
+    if (!containerEl) return;
+    const images = normalizeImageList(rawImages);
+    containerEl.replaceChildren();
+    if (images.length === 0) {
+      containerEl.classList.add("hidden");
+      return;
+    }
+
+    containerEl.classList.remove("hidden");
+    images.forEach((imgObj, idx) => {
+      const figure = document.createElement("figure");
+      figure.className = "snapshot-figure";
+
+      const img = document.createElement("img");
+      img.className = "snapshot-img";
+      img.src = imgObj.url;
+      img.alt = imgObj.alt;
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.addEventListener("error", () => {
+        figure.classList.add("snapshot-broken");
+      });
+      img.addEventListener("click", () => {
+        openSnapshotLightbox(images, idx);
+      });
+
+      const zoomHint = document.createElement("button");
+      zoomHint.type = "button";
+      zoomHint.className = "snapshot-zoom-chip";
+      zoomHint.textContent = "🔍 크게 보기";
+      zoomHint.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openSnapshotLightbox(images, idx);
+      });
+
+      figure.appendChild(img);
+      figure.appendChild(zoomHint);
+
+      const capText = imgObj.caption || opts.defaultCaption || "";
+      if (capText) {
+        const cap = document.createElement("figcaption");
+        cap.className = "snapshot-caption";
+        cap.textContent = capText;
+        figure.appendChild(cap);
+      }
+
+      containerEl.appendChild(figure);
+    });
+  }
+
+  function updateLightboxView() {
+    const imgs = state.lightboxImages || [];
+    if (imgs.length === 0 || !DOM.lightboxImage) return;
+    const current = imgs[state.lightboxIndex] || imgs[0];
+    DOM.lightboxImage.src = current.url;
+    DOM.lightboxImage.alt = current.alt || "스냅샷 이미지";
+    DOM.lightboxImage.classList.toggle("zoomed", Boolean(state.lightboxZoomed));
+    if (DOM.lightboxZoomBtn) {
+      DOM.lightboxZoomBtn.textContent = state.lightboxZoomed ? "🔍 원래 크기" : "🔍 2배 확대";
+    }
+    if (DOM.lightboxCounter) {
+      DOM.lightboxCounter.textContent = `${state.lightboxIndex + 1} / ${imgs.length}`;
+    }
+    if (DOM.lightboxCaption) {
+      DOM.lightboxCaption.textContent = current.caption || current.alt || "스냅샷 확대 보기";
+    }
+    if (DOM.lightboxPrevBtn) DOM.lightboxPrevBtn.classList.toggle("hidden", imgs.length <= 1);
+    if (DOM.lightboxNextBtn) DOM.lightboxNextBtn.classList.toggle("hidden", imgs.length <= 1);
+  }
+
+  function openSnapshotLightbox(images, startIndex = 0) {
+    const valid = normalizeImageList(images);
+    if (valid.length === 0 || !DOM.snapshotLightbox) return;
+    state.lightboxImages = valid;
+    state.lightboxIndex = Math.max(0, Math.min(valid.length - 1, startIndex));
+    state.lightboxZoomed = false;
+    updateLightboxView();
+    DOM.snapshotLightbox.classList.remove("hidden");
+    if (typeof document !== "undefined" && document.body) {
+      document.body.classList.add("zen-fullscreen");
+    }
+  }
+
+  function closeSnapshotLightbox() {
+    if (DOM.snapshotLightbox) DOM.snapshotLightbox.classList.add("hidden");
+    if (typeof document !== "undefined" && document.body) {
+      document.body.classList.remove("zen-fullscreen");
+    }
+    state.lightboxZoomed = false;
+  }
+
   // Render Current Question
   function renderQuestion() {
     if (!state.questions || state.questions.length === 0) {
       if (DOM.questionText) DOM.questionText.textContent = "표시할 문제가 없습니다.";
       if (DOM.optionsList) DOM.optionsList.replaceChildren();
+      if (DOM.questionMediaGallery) { DOM.questionMediaGallery.replaceChildren(); DOM.questionMediaGallery.classList.add("hidden"); }
+      if (DOM.optionsSheetGallery) { DOM.optionsSheetGallery.replaceChildren(); DOM.optionsSheetGallery.classList.add("hidden"); }
+      if (DOM.answerMediaGallery) { DOM.answerMediaGallery.replaceChildren(); DOM.answerMediaGallery.classList.add("hidden"); }
+      if (DOM.explanationMediaGallery) { DOM.explanationMediaGallery.replaceChildren(); DOM.explanationMediaGallery.classList.add("hidden"); }
+      if (DOM.explanationBox) DOM.explanationBox.classList.add("hidden");
+      if (DOM.questionSnapshotBadge) DOM.questionSnapshotBadge.classList.add("hidden");
+      if (DOM.questionOriginBadge) DOM.questionOriginBadge.classList.add("hidden");
+      if (DOM.questionSourceAttribution) DOM.questionSourceAttribution.classList.add("hidden");
       return;
     }
 
@@ -1979,6 +2171,31 @@
       }
     }
 
+    // Snapshot & Origin Badges
+    const media = q.media && typeof q.media === "object" ? q.media : null;
+    const hasAnyMedia = Boolean(
+      q.has_image ||
+      (media && (
+        (Array.isArray(media.questionImages) && media.questionImages.length > 0) ||
+        (Array.isArray(media.optionImages) && media.optionImages.some(Boolean)) ||
+        media.optionsSheetImage ||
+        media.answerImage ||
+        (Array.isArray(media.explanationImages) && media.explanationImages.length > 0)
+      ))
+    );
+    if (DOM.questionSnapshotBadge) {
+      DOM.questionSnapshotBadge.classList.toggle("hidden", !hasAnyMedia);
+    }
+    if (DOM.questionOriginBadge) {
+      const originKey = (q.source_meta && q.source_meta.origin_type) || "";
+      if (originKey && ORIGIN_LABELS[originKey]) {
+        DOM.questionOriginBadge.textContent = ORIGIN_LABELS[originKey];
+        DOM.questionOriginBadge.classList.remove("hidden");
+      } else {
+        DOM.questionOriginBadge.classList.add("hidden");
+      }
+    }
+
     // Bookmark star icon
     const isBookmarked = state.bookmarks.has(q.id);
     if (DOM.bookmarkBtn) {
@@ -1986,11 +2203,12 @@
       DOM.bookmarkBtn.classList.toggle("active", isBookmarked);
     }
 
-    // Question body
+    // Question body & question snapshot gallery
     if (DOM.questionText) {
       DOM.questionText.textContent = q.question;
       renderMath(DOM.questionText);
     }
+    renderMediaGallery(DOM.questionMediaGallery, media ? media.questionImages : null, { defaultCaption: "문제 그림/회로도 스냅샷" });
 
     // Options (Built with textContent to safely render < / > math inequalities and prevent XSS)
     if (DOM.optionsList) {
@@ -2017,11 +2235,40 @@
         const numSpan = document.createElement("span");
         numSpan.className = "option-num";
         numSpan.textContent = String(optNum);
+        const bodyWrap = document.createElement("div");
+        bodyWrap.className = "option-body-wrap";
         const textSpan = document.createElement("span");
         textSpan.className = "option-text";
         textSpan.textContent = optText;
+        bodyWrap.appendChild(textSpan);
+
+        const optImgRaw = media && Array.isArray(media.optionImages) ? media.optionImages[idx] : null;
+        const optImgUrl = optImgRaw && sanitizeExternalUrl(optImgRaw.url);
+        if (optImgUrl) {
+          const thumbWrap = document.createElement("div");
+          thumbWrap.className = "option-thumb-wrap";
+          const thumbImg = document.createElement("img");
+          thumbImg.className = "option-thumb-img";
+          thumbImg.src = optImgUrl;
+          thumbImg.alt = String(optImgRaw.alt || `보기 ${optNum} 이미지`);
+          thumbImg.loading = "lazy";
+          thumbImg.decoding = "async";
+          const zoomBtn = document.createElement("button");
+          zoomBtn.type = "button";
+          zoomBtn.className = "option-zoom-btn";
+          zoomBtn.textContent = "🔍";
+          zoomBtn.title = "보기 이미지 확대";
+          zoomBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openSnapshotLightbox([{ url: optImgUrl, alt: thumbImg.alt, caption: `보기 ${optNum} 스냅샷` }], 0);
+          });
+          thumbWrap.appendChild(thumbImg);
+          thumbWrap.appendChild(zoomBtn);
+          bodyWrap.appendChild(thumbWrap);
+        }
+
         optEl.appendChild(numSpan);
-        optEl.appendChild(textSpan);
+        optEl.appendChild(bodyWrap);
 
         if (!isAnswered) {
           optEl.addEventListener("click", () => handleSelectOption(q, optNum, optEl));
@@ -2036,6 +2283,8 @@
         apply5050ToCurrentOptions(state.activeItem5050Indices);
       }
     }
+
+    renderMediaGallery(DOM.optionsSheetGallery, media ? media.optionsSheetImage : null, { defaultCaption: "통합 보기 스냅샷" });
 
     // Explanation Box
     const answeredOption = state.userAnswers[q.id];
@@ -2055,6 +2304,32 @@
         }
       }
 
+      renderMediaGallery(DOM.answerMediaGallery, media ? media.answerImage : null, { defaultCaption: "정답 도해 스냅샷" });
+      renderMediaGallery(DOM.explanationMediaGallery, media ? media.explanationImages : null, { defaultCaption: "해설 스냅샷" });
+
+      if (DOM.questionSourceAttribution) {
+        DOM.questionSourceAttribution.replaceChildren();
+        const sm = q.source_meta;
+        if (sm && sm.source_name) {
+          DOM.questionSourceAttribution.classList.remove("hidden");
+          const labelSpan = document.createElement("span");
+          labelSpan.textContent = `📌 출처: ${sm.source_name}`;
+          DOM.questionSourceAttribution.appendChild(labelSpan);
+          const safeSourceUrl = sanitizeExternalUrl(sm.source_url);
+          if (safeSourceUrl && /^https?:\/\//i.test(safeSourceUrl)) {
+            const link = document.createElement("a");
+            link.href = safeSourceUrl;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "원문 보기 ↗";
+            link.className = "source-link";
+            DOM.questionSourceAttribution.appendChild(link);
+          }
+        } else {
+          DOM.questionSourceAttribution.classList.add("hidden");
+        }
+      }
+
       if (DOM.explanationBox) {
         DOM.explanationBox.classList.remove("hidden");
         renderMath(DOM.explanationContent);
@@ -2062,6 +2337,9 @@
     } else {
       if (DOM.explanationBox) DOM.explanationBox.classList.add("hidden");
       if (DOM.kecDiffCard) DOM.kecDiffCard.classList.add("hidden");
+      if (DOM.answerMediaGallery) DOM.answerMediaGallery.classList.add("hidden");
+      if (DOM.explanationMediaGallery) DOM.explanationMediaGallery.classList.add("hidden");
+      if (DOM.questionSourceAttribution) DOM.questionSourceAttribution.classList.add("hidden");
     }
 
     // Navigation buttons
@@ -3515,6 +3793,176 @@
       });
     }
 
+    // v4.0.0 Snapshot Filter, Lightbox & Admin Import Modal
+    if (DOM.filterHasImageBtn) {
+      DOM.filterHasImageBtn.addEventListener("click", () => {
+        state.filterHasImage = !state.filterHasImage;
+        DOM.filterHasImageBtn.classList.toggle("active", state.filterHasImage);
+        DOM.filterHasImageBtn.setAttribute("aria-pressed", state.filterHasImage ? "true" : "false");
+        loadPracticeQuestions();
+      });
+    }
+    if (DOM.searchFilterHasImageBtn) {
+      DOM.searchFilterHasImageBtn.addEventListener("click", () => {
+        state.searchFilterHasImage = !state.searchFilterHasImage;
+        DOM.searchFilterHasImageBtn.classList.toggle("active", state.searchFilterHasImage);
+        DOM.searchFilterHasImageBtn.setAttribute("aria-pressed", state.searchFilterHasImage ? "true" : "false");
+        performSearch(DOM.searchInput ? DOM.searchInput.value : "");
+      });
+    }
+    if (DOM.btnExitLightbox) {
+      DOM.btnExitLightbox.addEventListener("click", closeSnapshotLightbox);
+    }
+    if (DOM.lightboxZoomBtn) {
+      DOM.lightboxZoomBtn.addEventListener("click", () => {
+        state.lightboxZoomed = !state.lightboxZoomed;
+        updateLightboxView();
+      });
+    }
+    if (DOM.lightboxPrevBtn) {
+      DOM.lightboxPrevBtn.addEventListener("click", () => {
+        if (state.lightboxImages.length > 1) {
+          state.lightboxIndex = (state.lightboxIndex - 1 + state.lightboxImages.length) % state.lightboxImages.length;
+          state.lightboxZoomed = false;
+          updateLightboxView();
+        }
+      });
+    }
+    if (DOM.lightboxNextBtn) {
+      DOM.lightboxNextBtn.addEventListener("click", () => {
+        if (state.lightboxImages.length > 1) {
+          state.lightboxIndex = (state.lightboxIndex + 1) % state.lightboxImages.length;
+          state.lightboxZoomed = false;
+          updateLightboxView();
+        }
+      });
+    }
+    if (DOM.snapshotLightbox) {
+      DOM.snapshotLightbox.addEventListener("click", (e) => {
+        if (e.target === DOM.snapshotLightbox || e.target.id === "lightboxStage") {
+          closeSnapshotLightbox();
+        }
+      });
+    }
+    if (typeof document !== "undefined") {
+      document.addEventListener("keydown", (e) => {
+        const lightboxOpen = DOM.snapshotLightbox && !DOM.snapshotLightbox.classList.contains("hidden");
+        if (e.key === "Escape" && lightboxOpen) {
+          closeSnapshotLightbox();
+          return;
+        }
+        if (lightboxOpen && e.key === "ArrowLeft" && DOM.lightboxPrevBtn && !DOM.lightboxPrevBtn.classList.contains("hidden")) {
+          DOM.lightboxPrevBtn.click();
+        } else if (lightboxOpen && e.key === "ArrowRight" && DOM.lightboxNextBtn && !DOM.lightboxNextBtn.classList.contains("hidden")) {
+          DOM.lightboxNextBtn.click();
+        } else if (e.altKey && (e.key === "f" || e.key === "F")) {
+          e.preventDefault();
+          if (lightboxOpen) {
+            closeSnapshotLightbox();
+          } else {
+            const q = state.questions && state.questions[state.currentIndex];
+            const isAnswered = q && state.userAnswers[q.id] !== undefined;
+            const imgs = q && q.media ? [
+              ...(q.media.questionImages || []),
+              ...((q.media.optionImages || []).filter(Boolean)),
+              ...(q.media.optionsSheetImage ? [q.media.optionsSheetImage] : []),
+              ...(isAnswered && q.media.answerImage ? [q.media.answerImage] : []),
+              ...(isAnswered ? (q.media.explanationImages || []) : [])
+            ] : [];
+            if (imgs.length > 0) openSnapshotLightbox(imgs, 0);
+          }
+        }
+      });
+    }
+    if (DOM.adminImportBtn && DOM.adminImportModal) {
+      DOM.adminImportBtn.addEventListener("click", () => DOM.adminImportModal.classList.remove("hidden"));
+    }
+    const closeAdminImport = () => { if (DOM.adminImportModal) DOM.adminImportModal.classList.add("hidden"); };
+    if (DOM.btnCloseAdminImport) DOM.btnCloseAdminImport.addEventListener("click", closeAdminImport);
+    if (DOM.btnCancelAdminImport) DOM.btnCancelAdminImport.addEventListener("click", closeAdminImport);
+    if (DOM.adminImportForm) {
+      DOM.adminImportForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!state.user || !state.user.token) return;
+        const statusEl = $("adminImportStatus");
+        const setMsg = (msg, isErr) => {
+          if (!statusEl) return;
+          statusEl.textContent = msg;
+          statusEl.className = `auth-msg ${isErr ? "error" : "success"}`;
+          statusEl.classList.remove("hidden");
+        };
+        try {
+          const subjectId = parseInt($("importSubjectSelect").value, 10);
+          const subSubjectEl = $("importSubSubjectSelect");
+          const subSubject = subjectId === 4 && subSubjectEl ? subSubjectEl.value : undefined;
+          const qText = ($("importQuestionText").value || "").trim();
+          const opts = ($("importOptionsText").value || "").split("\n").map(s => s.trim()).filter(Boolean);
+          const ans = parseInt($("importAnswerSelect").value, 10);
+          const originType = $("importOriginSelect").value;
+          const expText = ($("importExplanationText").value || "").trim();
+          if (opts.length !== 4) {
+            setMsg("보기는 줄바꿈으로 정확히 4개를 입력해야 합니다.", true);
+            return;
+          }
+          let uploadedUrl = null;
+          const fileInput = $("importSnapshotFile");
+          if (fileInput && fileInput.files && fileInput.files[0]) {
+            const file = fileInput.files[0];
+            const b64 = await new Promise((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onload = () => resolve(String(reader.result || ""));
+              reader.onerror = reject;
+              reader.readAsDataURL(file);
+            });
+            const upRes = await fetch("/api/admin/snapshots/upload", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${state.user.token}`
+              },
+              body: JSON.stringify({ subdir: "admin", filename: file.name, dataBase64: b64 })
+            });
+            const upData = await upRes.json();
+            if (!upRes.ok || !upData.success) {
+              setMsg(upData.error || "스냅샷 업로드 실패", true);
+              return;
+            }
+            uploadedUrl = upData.url;
+          }
+          const payload = {
+            questions: [{
+              subject_id: subjectId,
+              ...(subSubject ? { sub_subject: subSubject } : {}),
+              question: qText,
+              options: opts,
+              answer: ans,
+              explanation: expText,
+              source_meta: { origin_type: originType, source_name: "관리자 직접 등록" },
+              media: uploadedUrl ? { questionImages: [{ url: uploadedUrl, alt: "문제 스냅샷" }] } : undefined
+            }]
+          };
+          const impRes = await fetch("/api/admin/questions/import", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${state.user.token}`
+            },
+            body: JSON.stringify(payload)
+          });
+          const impData = await impRes.json();
+          if (!impRes.ok || !impData.success) {
+            setMsg(impData.error || "문항 등록 실패", true);
+            return;
+          }
+          setMsg(`등록 완료! (신규 ${impData.added}건 / 전체 ${impData.total}제)`, false);
+          DOM.adminImportForm.reset();
+          showToast(`🖼️ 스냅샷 문제 등록 완료! (전체 ${impData.total}제)`);
+        } catch (err) {
+          setMsg("등록 중 오류가 발생했습니다.", true);
+        }
+      });
+    }
+
     // 5 Mobile Lifecycle Watchers & Multitasking Persistence
     if (typeof document !== "undefined") {
       document.addEventListener("visibilitychange", () => {
@@ -3604,6 +4052,10 @@
     module.exports = {
       CURRENT_APP_VERSION,
       escapeHtml,
+      sanitizeExternalUrl,
+      renderMediaGallery,
+      openSnapshotLightbox,
+      closeSnapshotLightbox,
       mergeServerUserIntoState,
       getKSTDateString,
       shuffleQuestionOptions,

@@ -21,6 +21,10 @@ const PUSH_SUBS_FILE = path.join(DATA_DIR, "push_subscriptions.json");
 const VAPID_FILE = path.join(DATA_DIR, "vapid_keys.json");
 const RELEASES_DIR = path.resolve(__dirname, "releases");
 const QUESTIONS_FILE = path.join(__dirname, "data", "questions.json");
+const CUSTOM_QUESTIONS_FILE = path.join(DATA_DIR, "questions_custom.json");
+const CUSTOM_SNAPSHOTS_DIR = path.resolve(DATA_DIR, "snapshots");
+const PUBLIC_SNAPSHOTS_DIR = path.resolve(PUBLIC_DIR, "snapshots");
+const ALLOWED_SNAPSHOT_EXTS = new Set([".webp", ".png", ".jpg", ".jpeg"]);
 const VERSION_FILE = path.join(__dirname, "version.json");
 
 // Security headers applied to all HTTP responses
@@ -166,15 +170,162 @@ if (DATA_DIR === PERSISTENT_DIR) {
   }
 }
 
-// Load questions bank
+// Load questions bank (base seed + persistent custom imports)
 let QUESTIONS = [];
-try {
-  if (fs.existsSync(QUESTIONS_FILE)) {
-    QUESTIONS = JSON.parse(fs.readFileSync(QUESTIONS_FILE, "utf8"));
-  }
-} catch (e) {
-  console.error("Failed to load questions.json:", e);
+let SEED_QUESTION_IDS = new Set();
+
+function hasQuestionMedia(q) {
+  if (!q || typeof q !== "object") return false;
+  if (q.has_image === true) return true;
+  const m = q.media;
+  if (!m || typeof m !== "object") return false;
+  return Boolean(
+    (Array.isArray(m.questionImages) && m.questionImages.length > 0) ||
+    (Array.isArray(m.optionImages) && m.optionImages.some(Boolean)) ||
+    m.optionsSheetImage ||
+    m.answerImage ||
+    (Array.isArray(m.explanationImages) && m.explanationImages.length > 0)
+  );
 }
+
+function loadQuestions() {
+  const mergedMap = new Map();
+  const seedIds = new Set();
+  const loadList = (filePath, isSeed = false) => {
+    try {
+      if (fs.existsSync(filePath)) {
+        const list = JSON.parse(fs.readFileSync(filePath, "utf8"));
+        if (Array.isArray(list)) {
+          for (const item of list) {
+            if (item && Number.isInteger(item.id)) {
+              if (isSeed) seedIds.add(item.id);
+              const normalized = { ...item, has_image: hasQuestionMedia(item) };
+              mergedMap.set(item.id, normalized);
+            }
+          }
+        }
+      }
+    } catch (e) {
+      console.error(`Failed to load questions from ${filePath}:`, e);
+    }
+  };
+  loadList(QUESTIONS_FILE, true);
+  SEED_QUESTION_IDS = seedIds;
+  loadList(CUSTOM_QUESTIONS_FILE, false);
+  QUESTIONS = Array.from(mergedMap.values()).sort((a, b) => a.id - b.id);
+  return QUESTIONS;
+}
+
+function resolveSnapshotPath(relPath) {
+  if (!relPath || typeof relPath !== "string") return null;
+  let decoded;
+  try {
+    decoded = decodeURIComponent(relPath);
+  } catch (e) {
+    return null;
+  }
+  const cleanRel = decoded.replace(/^\/+/, "");
+  if (!cleanRel || cleanRel.includes("\0") || cleanRel.split(/[\\/]/).includes("..")) {
+    return null;
+  }
+  const ext = path.extname(cleanRel).toLowerCase();
+  if (!ALLOWED_SNAPSHOT_EXTS.has(ext)) {
+    return null;
+  }
+  for (const baseDir of [CUSTOM_SNAPSHOTS_DIR, PUBLIC_SNAPSHOTS_DIR]) {
+    const candidate = path.resolve(baseDir, cleanRel);
+    if (!candidate.startsWith(baseDir + path.sep)) continue;
+    try {
+      if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+        return candidate;
+      }
+    } catch (e) {}
+  }
+  return null;
+}
+
+const MAX_ADMIN_UPLOAD_BYTES = 6 * 1024 * 1024;
+const ALLOWED_ORIGIN_TYPES = new Set(["curated", "public_api", "community", "cbt_web", "cbt_pdf"]);
+const SUBJECT_NAMES_MAP = {
+  1: "전기자기학",
+  2: "전력공학",
+  3: "전기기기",
+  4: "회로이론 및 제어공학",
+  5: "전기설비기술기준",
+  6: "실기 전기설비설계 및 관리"
+};
+
+function detectImageFormat(buf) {
+  if (!Buffer.isBuffer(buf) || buf.length < 12) return null;
+  // RIFF....WEBP
+  if (
+    buf.subarray(0, 4).toString("ascii") === "RIFF" &&
+    buf.subarray(8, 12).toString("ascii") === "WEBP"
+  ) {
+    return "webp";
+  }
+  // PNG: 89 50 4E 47 0D 0A 1A 0A
+  if (
+    buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47 &&
+    buf[4] === 0x0d && buf[5] === 0x0a && buf[6] === 0x1a && buf[7] === 0x0a
+  ) {
+    return "png";
+  }
+  // JPEG: FF D8 FF
+  if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) {
+    return "jpeg";
+  }
+  return null;
+}
+
+function computeDedupeHash(questionText) {
+  const normalized = String(questionText || "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+  return crypto.createHash("sha256").update(normalized).digest("hex");
+}
+
+function isSafeMediaUrl(url) {
+  if (typeof url !== "string") return false;
+  const trimmed = url.trim();
+  if (trimmed.startsWith("/snapshots/") && !trimmed.includes("..")) return true;
+  return /^https?:\/\/[^\s]+$/i.test(trimmed);
+}
+
+function validateImportedQuestion(q) {
+  if (!q || typeof q !== "object") return "문항 객체 형식이 올바르지 않습니다.";
+  const sid = parseInt(q.subject_id, 10);
+  if (!(sid >= 1 && sid <= 6)) return "subject_id는 1~6 사이여야 합니다.";
+  if (typeof q.question !== "string" || q.question.trim().length < 4) return "question 본문이 너무 짧습니다.";
+  if (!Array.isArray(q.options) || q.options.length !== 4 || q.options.some(o => typeof o !== "string" || !o.trim())) {
+    return "options는 비어 있지 않은 4개 보기 배열이어야 합니다.";
+  }
+  const ans = parseInt(q.answer, 10);
+  if (!(ans >= 1 && ans <= 4)) return "answer는 1~4 사이여야 합니다.";
+  if (q.source_meta && typeof q.source_meta === "object") {
+    if (q.source_meta.origin_type && !ALLOWED_ORIGIN_TYPES.has(q.source_meta.origin_type)) {
+      return `허용되지 않는 origin_type: ${q.source_meta.origin_type}`;
+    }
+    if (q.source_meta.source_url && !/^https?:\/\/[^\s]+$/i.test(String(q.source_meta.source_url).trim())) {
+      return "source_url은 http:// 또는 https:// 형식이어야 합니다.";
+    }
+  }
+  if (q.media && typeof q.media === "object") {
+    const urls = [];
+    if (Array.isArray(q.media.questionImages)) q.media.questionImages.forEach(img => img && urls.push(img.url));
+    if (Array.isArray(q.media.optionImages)) q.media.optionImages.forEach(img => img && urls.push(img.url));
+    if (q.media.optionsSheetImage && q.media.optionsSheetImage.url) urls.push(q.media.optionsSheetImage.url);
+    if (q.media.answerImage && q.media.answerImage.url) urls.push(q.media.answerImage.url);
+    if (Array.isArray(q.media.explanationImages)) q.media.explanationImages.forEach(img => img && urls.push(img.url));
+    for (const u of urls) {
+      if (!isSafeMediaUrl(u)) return `허용되지 않는 미디어 URL: ${u}`;
+    }
+  }
+  return null;
+}
+
+loadQuestions();
 
 // In-memory / JSON Database helper with mtime caching & atomic writes
 let dbCache = { mtimeMs: -1, data: null };
@@ -679,6 +830,19 @@ function getQNetSchedule(currentKST = getKSTDateString()) {
     };
   }
 
+  let qnetSyncCache = null;
+  for (const cacheCandidate of [
+    path.join(DATA_DIR, "qnet_schedule_cache.json"),
+    path.join(__dirname, "data", "qnet_schedule_cache.json")
+  ]) {
+    try {
+      if (fs.existsSync(cacheCandidate)) {
+        qnetSyncCache = JSON.parse(fs.readFileSync(cacheCandidate, "utf8"));
+        break;
+      }
+    } catch (e) {}
+  }
+
   return {
     kstDate: currentKST,
     nextWritten,
@@ -686,7 +850,8 @@ function getQNetSchedule(currentKST = getKSTDateString()) {
     schedules: evaluatedSchedules,
     official_source: "한국산업인력공단 Q-Net 국가기술자격 시험일정 (종목코드: 1150 전기기사)",
     qnet_url: "https://www.q-net.or.kr/crf005.do?id=crf00505&gSite=Q&gId=&jmCd=1150",
-    kec_url: "https://www.kea.kr"
+    kec_url: "https://www.kea.kr",
+    ...(qnetSyncCache ? { apiSyncInfo: { updatedAt: qnetSyncCache.updatedAt, liveSynced: Boolean(qnetSyncCache.liveSynced) } } : {})
   };
 }
 
@@ -733,6 +898,8 @@ const MIME_TYPES = {
   ".webmanifest": "application/manifest+json; charset=utf-8",
   ".png": "image/png",
   ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
   ".svg": "image/svg+xml",
   ".ico": "image/x-icon",
   ".md": "text/markdown; charset=utf-8",
@@ -753,7 +920,8 @@ function parseJSONBody(req, maxBytes = MAX_JSON_BODY_BYTES) {
       totalBytes += chunk.length;
       if (totalBytes > maxBytes) {
         aborted = true;
-        const err = new Error("요청 본문이 허용 용량(1MB)을 초과했습니다.");
+        const mbLabel = Math.max(1, Math.round(maxBytes / (1024 * 1024)));
+        const err = new Error(`요청 본문이 허용 용량(${mbLabel}MB)을 초과했습니다.`);
         err.statusCode = 413;
         req.destroy();
         reject(err);
@@ -911,15 +1079,41 @@ function createServerHandler() {
         });
       }
 
-      // 3. Practice Questions (Supports subject, sub_subject, chapter, and count filters)
+      // 2-5. Question Bank Sources & Snapshot Summary API (v4.0.0)
+      if (pathname === "/api/questions/sources" && (req.method === "GET" || req.method === "HEAD")) {
+        const byOrigin = {};
+        let withImages = 0;
+        for (const q of QUESTIONS) {
+          if (hasQuestionMedia(q)) withImages++;
+          const origin = (q.source_meta && q.source_meta.origin_type) ? q.source_meta.origin_type : "curated";
+          byOrigin[origin] = (byOrigin[origin] || 0) + 1;
+        }
+        return sendJSON(res, 200, {
+          success: true,
+          total: QUESTIONS.length,
+          withImages,
+          byOrigin
+        });
+      }
+
+      // 3. Practice Questions (Supports subject, sub_subject, chapter, has_image, origin_type, and count filters)
       if (pathname === "/api/questions/practice" && req.method === "GET") {
         const subjectId = parseInt(parsedUrl.searchParams.get("subject") || "0", 10);
         const subSubject = (parsedUrl.searchParams.get("sub_subject") || "").trim();
         const chapterParam = (parsedUrl.searchParams.get("chapter") || "").trim();
         const count = parseInt(parsedUrl.searchParams.get("count") || "10", 10);
         const examTrack = (parsedUrl.searchParams.get("track") || "").trim();
+        const hasImageParam = (parsedUrl.searchParams.get("has_image") || "").trim();
+        const originType = (parsedUrl.searchParams.get("origin_type") || "").trim();
 
         let pool = QUESTIONS;
+
+        if (hasImageParam === "1" || hasImageParam === "true") {
+          pool = pool.filter(q => hasQuestionMedia(q));
+        }
+        if (originType) {
+          pool = pool.filter(q => ((q.source_meta && q.source_meta.origin_type) || "curated") === originType);
+        }
 
         // 1) Subject filter (1~6)
         if (subjectId >= 1 && subjectId <= 6) {
@@ -971,13 +1165,18 @@ function createServerHandler() {
         });
       }
 
-      // 3-2. Question Search (Keyword Search across question, explanation, source, KEC topics)
+      // 3-2. Question Search (Keyword Search across question, explanation, source, KEC topics, plus has_image/origin_type)
       if (pathname === "/api/questions/search" && req.method === "GET") {
         const qParam = (parsedUrl.searchParams.get("q") || "").trim().toLowerCase();
-        if (!qParam) {
+        const hasImageParam = (parsedUrl.searchParams.get("has_image") || "").trim();
+        const originType = (parsedUrl.searchParams.get("origin_type") || "").trim();
+        if (!qParam && hasImageParam !== "1" && hasImageParam !== "true" && !originType) {
           return sendJSON(res, 200, { query: "", total: 0, questions: [] });
         }
         const matched = QUESTIONS.filter(q => {
+          if ((hasImageParam === "1" || hasImageParam === "true") && !hasQuestionMedia(q)) return false;
+          if (originType && ((q.source_meta && q.source_meta.origin_type) || "curated") !== originType) return false;
+          if (!qParam) return true;
           const inQuestion = (q.question || "").toLowerCase().includes(qParam);
           const inExp = (q.explanation || "").toLowerCase().includes(qParam);
           const inSource = (q.official_source || "").toLowerCase().includes(qParam);
@@ -1364,6 +1563,177 @@ function createServerHandler() {
         return;
       }
 
+      // 9-1. Admin Snapshot Upload (단민러브 RBAC + Magic-byte validation)
+      if (pathname === "/api/admin/snapshots/upload" && req.method === "POST") {
+        const db = loadDB();
+        const auth = authenticate(req, db);
+        if (!auth || auth.username !== "단민러브") {
+          return sendJSON(res, 403, { success: false, error: "관리자('단민러브') 권한이 필요합니다." });
+        }
+        try {
+          const body = await parseJSONBody(req, MAX_ADMIN_UPLOAD_BYTES);
+          const rawB64 = String(body.dataBase64 || "").replace(/^data:image\/[a-zA-Z0-9.+-]+;base64,/, "").trim();
+          if (!rawB64) {
+            return sendJSON(res, 400, { success: false, error: "이미지 데이터(dataBase64)가 필요합니다." });
+          }
+          const buf = Buffer.from(rawB64, "base64");
+          const detected = detectImageFormat(buf);
+          if (!detected) {
+            return sendJSON(res, 400, { success: false, error: "유효한 이미지(WebP/PNG/JPEG)가 아닙니다." });
+          }
+          const rawSubdir = String(body.subdir || "custom").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40) || "custom";
+          const rawBase = path.basename(String(body.filename || `snap_${Date.now()}.${detected}`));
+          const strippedStem = rawBase.replace(/\.[^.]+$/, "").replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 64);
+          const needsUniqueSuffix = !strippedStem || /^[_.-]+$/.test(strippedStem);
+          const cleanStem = needsUniqueSuffix
+            ? `snap_${Date.now()}_${crypto.randomBytes(3).toString("hex")}`
+            : strippedStem;
+          const finalExt = detected === "jpeg" ? ".jpg" : `.${detected}`;
+          let finalFile = `${cleanStem}${finalExt}`;
+          const targetDir = path.resolve(CUSTOM_SNAPSHOTS_DIR, rawSubdir);
+          if (!targetDir.startsWith(CUSTOM_SNAPSHOTS_DIR + path.sep)) {
+            return sendJSON(res, 403, { success: false, error: "허용되지 않는 저장 경로입니다." });
+          }
+          if (!fs.existsSync(targetDir)) fs.mkdirSync(targetDir, { recursive: true });
+          let targetPath = path.resolve(targetDir, finalFile);
+          if (fs.existsSync(targetPath) && !body.overwrite) {
+            finalFile = `${cleanStem}_${Date.now()}_${crypto.randomBytes(2).toString("hex")}${finalExt}`;
+            targetPath = path.resolve(targetDir, finalFile);
+          }
+          if (!targetPath.startsWith(targetDir + path.sep)) {
+            return sendJSON(res, 403, { success: false, error: "허용되지 않는 파일명입니다." });
+          }
+          const tmpPath = `${targetPath}.tmp.${process.pid}`;
+          fs.writeFileSync(tmpPath, buf);
+          fs.renameSync(tmpPath, targetPath);
+
+          const urlPath = `/snapshots/${rawSubdir}/${finalFile}`;
+          recordAccessLog(auth.username, "SNAPSHOT_UPLOAD", clientIp, userAgent, { url: urlPath, bytes: buf.length });
+          return sendJSON(res, 200, {
+            success: true,
+            url: urlPath,
+            filename: finalFile,
+            format: detected,
+            bytes: buf.length
+          });
+        } catch (e) {
+          return sendJSON(res, e.statusCode || 400, { success: false, error: e.message });
+        }
+      }
+
+      // 9-2. Admin Question Bank Import (단민러브 RBAC + Schema & Dedupe Gate)
+      if (pathname === "/api/admin/questions/import" && req.method === "POST") {
+        const db = loadDB();
+        const auth = authenticate(req, db);
+        if (!auth || auth.username !== "단민러브") {
+          return sendJSON(res, 403, { success: false, error: "관리자('단민러브') 권한이 필요합니다." });
+        }
+        try {
+          const body = await parseJSONBody(req, MAX_ADMIN_UPLOAD_BYTES);
+          const incoming = Array.isArray(body.questions) ? body.questions : [];
+          if (incoming.length === 0 || incoming.length > 500) {
+            return sendJSON(res, 400, { success: false, error: "questions 배열은 1~500문항이어야 합니다." });
+          }
+
+          let existingCustom = [];
+          try {
+            if (fs.existsSync(CUSTOM_QUESTIONS_FILE)) {
+              const parsed = JSON.parse(fs.readFileSync(CUSTOM_QUESTIONS_FILE, "utf8"));
+              if (Array.isArray(parsed)) existingCustom = parsed;
+            }
+          } catch (e) {}
+
+          const customById = new Map(existingCustom.filter(x => x && Number.isInteger(x.id)).map(x => [x.id, x]));
+          const knownHashes = new Map();
+          let maxId = 300;
+          for (const q of QUESTIONS) {
+            if (q.id > maxId) maxId = q.id;
+            const h = q.dedupe_hash || computeDedupeHash(q.question);
+            knownHashes.set(h, q.id);
+          }
+
+          let added = 0;
+          let updated = 0;
+          let skipped = 0;
+          const nowIso = new Date(Date.now() + 9 * 3600 * 1000).toISOString().replace("Z", "+09:00");
+
+          for (const rawItem of incoming) {
+            const errMsg = validateImportedQuestion(rawItem);
+            if (errMsg) {
+              return sendJSON(res, 400, { success: false, error: errMsg });
+            }
+            const sid = parseInt(rawItem.subject_id, 10);
+            const hash = rawItem.dedupe_hash || computeDedupeHash(rawItem.question);
+            const rawReqId = Number.isInteger(rawItem.id) && rawItem.id > 0 ? rawItem.id : null;
+            const requestedId = (rawReqId && !SEED_QUESTION_IDS.has(rawReqId)) ? rawReqId : null;
+
+            const existingIdForHash = knownHashes.get(hash);
+            if (existingIdForHash && (!requestedId || existingIdForHash !== requestedId)) {
+              skipped++;
+              continue;
+            }
+
+            const finalId = requestedId || ++maxId;
+            if (finalId > maxId) maxId = finalId;
+
+            const normalizedSubSubject = sid === 4
+              ? (["회로이론", "제어공학"].includes(rawItem.sub_subject) ? rawItem.sub_subject : "회로이론")
+              : (rawItem.sub_subject || SUBJECT_NAMES_MAP[sid]);
+            const normalizedExplanation = (typeof rawItem.explanation === "string" && rawItem.explanation.trim())
+              ? rawItem.explanation.trim()
+              : `【공식 출처】 ${rawItem.official_source || "국내 전기기사 기출"}\n【상세 풀이】 정답은 ${parseInt(rawItem.answer, 10)}번입니다. 첨부된 스냅샷을 참고하세요.\n【오답 분석】 나머지 보기는 조건·단위가 다릅니다.`;
+
+            const normalized = {
+              ...rawItem,
+              id: finalId,
+              subject_id: sid,
+              subject: rawItem.subject || SUBJECT_NAMES_MAP[sid],
+              sub_subject: normalizedSubSubject,
+              chapter_id: Number.isInteger(rawItem.chapter_id) && rawItem.chapter_id > 0 ? rawItem.chapter_id : 1,
+              chapter_name: rawItem.chapter_name || "제1장 핵심 기출",
+              exam_track: sid === 6 ? "practical" : (rawItem.exam_track === "practical" ? "practical" : "written"),
+              level: Number.isInteger(rawItem.level) && rawItem.level >= 1 && rawItem.level <= 5 ? rawItem.level : 3,
+              level_name: rawItem.level_name || LEVEL_NAMES[rawItem.level] || "실전/응용",
+              answer: parseInt(rawItem.answer, 10),
+              explanation: normalizedExplanation,
+              hint: rawItem.hint || "핵심 공식 및 전기설비기준을 확인하세요.",
+              official_source: rawItem.official_source || "국내 전기기사 기출·커뮤니티",
+              year: rawItem.year || "기출 스냅샷",
+              dedupe_hash: hash,
+              source_meta: {
+                origin_type: (rawItem.source_meta && rawItem.source_meta.origin_type) || "community",
+                source_name: (rawItem.source_meta && rawItem.source_meta.source_name) || "국내 전기기사 문제은행",
+                source_url: (rawItem.source_meta && rawItem.source_meta.source_url) || "",
+                captured_at: (rawItem.source_meta && rawItem.source_meta.captured_at) || nowIso
+              },
+              has_image: hasQuestionMedia(rawItem)
+            };
+
+            if (customById.has(finalId)) {
+              updated++;
+            } else {
+              added++;
+            }
+            customById.set(finalId, normalized);
+            knownHashes.set(hash, finalId);
+          }
+
+          atomicWriteJSON(CUSTOM_QUESTIONS_FILE, Array.from(customById.values()));
+          loadQuestions();
+          recordAccessLog(auth.username, "QUESTION_IMPORT", clientIp, userAgent, { added, updated, skipped, total: QUESTIONS.length });
+
+          return sendJSON(res, 200, {
+            success: true,
+            added,
+            updated,
+            skipped,
+            total: QUESTIONS.length
+          });
+        } catch (e) {
+          return sendJSON(res, e.statusCode || 400, { success: false, error: e.message });
+        }
+      }
+
       // 10. App Version & Mobile Auto-Update Check (Zero-blocking cached)
       if (pathname === "/api/version" && (req.method === "GET" || req.method === "HEAD")) {
         const verData = getVersionInfo();
@@ -1686,6 +2056,44 @@ function createServerHandler() {
         fs.createReadStream(swPath).pipe(res);
         return;
       }
+    }
+
+    // Snapshot Image Serving (Dual path: DATA_DIR/snapshots -> PUBLIC_DIR/snapshots)
+    if (pathname.startsWith("/snapshots/")) {
+      const relPath = pathname.substring("/snapshots/".length);
+      let decodedRel = "";
+      try {
+        decodedRel = decodeURIComponent(relPath).replace(/^\/+/, "");
+      } catch (e) {
+        res.writeHead(403, SECURITY_HEADERS);
+        res.end("Forbidden");
+        return;
+      }
+      const ext = path.extname(decodedRel).toLowerCase();
+      if (!decodedRel || decodedRel.includes("\0") || decodedRel.split(/[\\/]/).includes("..") || !ALLOWED_SNAPSHOT_EXTS.has(ext)) {
+        res.writeHead(403, SECURITY_HEADERS);
+        res.end("Forbidden");
+        return;
+      }
+      const resolvedSnapshot = resolveSnapshotPath(relPath);
+      if (!resolvedSnapshot) {
+        res.writeHead(404, { ...SECURITY_HEADERS, "Content-Type": "text/plain; charset=utf-8" });
+        res.end("Snapshot Not Found");
+        return;
+      }
+      const snapStat = fs.statSync(resolvedSnapshot);
+      res.writeHead(200, {
+        ...SECURITY_HEADERS,
+        "Content-Type": MIME_TYPES[ext] || "application/octet-stream",
+        "Content-Length": snapStat.size,
+        "Cache-Control": "public, max-age=604800"
+      });
+      if (req.method === "HEAD") {
+        res.end();
+        return;
+      }
+      fs.createReadStream(resolvedSnapshot).pipe(res);
+      return;
     }
 
     // Block direct access to sensitive internal paths & dotfiles (403 Forbidden)

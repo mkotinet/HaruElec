@@ -5,6 +5,10 @@ data/access_logs.json
 data/messages.json
 data/push_subscriptions.json
 data/vapid_keys.json
+data/questions_custom.json
+data/snapshots/
+data/staging/
+data/qnet_schedule_cache.json
 .env
 npm-debug.log*
 yarn-debug.log*

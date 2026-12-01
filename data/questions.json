@@ -7177,5 +7177,2371 @@
     "sub_subject": "실기 전기설비설계 및 관리",
     "chapter_id": 5,
     "chapter_name": "제5장 KEC 실기 계산 및 규정"
+  },
+  {
+    "subject_id": 1,
+    "subject": "전기자기학",
+    "sub_subject": "전기자기학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2022년 2회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2022년 2회 기출 3번)",
+    "hint": "전기자기학 핵심 공식을 적용하세요.",
+    "question": "[2022년 2회 기출 3번] 진공 중에 무한 평면도체와 d(m)만큼 떨어진 곳에 선전하밀 도 λ(C/m)의 무한 직선도체가 평행하게 놓여 있는 경우 직 선 도체의 단위 길이당 받는 힘은 몇 N/m 인가?",
+    "options": [
+      "스냅샷 보기 ①",
+      "스냅샷 보기 ②",
+      "스냅샷 보기 ③",
+      "스냅샷 보기 ④"
+    ],
+    "answer": 3,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2022년 2회 기출 3번\n【상세 풀이】 F=QE\nE=선전하밀도 람다[C/m] / 2파이•입실론제로•(2d)\nF=선전하밀도 람다[C/m]x(선전하밀도 람다[C/m] / 2파이•입실\n론제로•(2d))\n[해설작성자 : 취뽀하자]\n【오답 분석】 정답은 3번(스냅샷 보기 ③)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "1d4cb85502fc5b067623429fa72a0771fff432fd6ca1775157dc889415f3913e",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2022년 2회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.497+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220424/q003_stem.webp",
+          "alt": "2022년 2회 기출 3번 문제 및 그림 스냅샷",
+          "caption": "2022년 2회 기출 3번 원문 스냅샷 (d4b1491025)",
+          "width": 571,
+          "height": 281
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20220424/q003_ans.webp",
+        "alt": "2022년 2회 기출 3번 교사용 정답 스냅샷",
+        "caption": "2022년 2회 기출 3번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 281
+      },
+      "shuffleLocked": true
+    },
+    "id": 301
+  },
+  {
+    "subject_id": 1,
+    "subject": "전기자기학",
+    "sub_subject": "전기자기학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2022년 2회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2022년 2회 기출 4번)",
+    "hint": "전기자기학 핵심 공식을 적용하세요.",
+    "question": "[2022년 2회 기출 4번] 평행 극판 사이에 유전율이 각각 ε1, ε2 인 유전체를 그림과 같이 채우고, 극판 사이에 일정한 전압을 걸었을 때 두 유전 체 사이에 작용하는 힘은? (단, ε1 ＞ ε2)",
+    "options": [
+      "ⓐ의 방향",
+      "ⓑ의 방향",
+      "ⓒ의 방향",
+      "ⓓ의 방향"
+    ],
+    "answer": 2,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2022년 2회 기출 4번\n【상세 풀이】 큰 쪽에서 작은 쪽으로 향함\n문제에선 ε1 ＞ ε2 이니 b 방향으로 향하게 됩니다.\n[해설작성자 : 용산철도고 현자]\n【오답 분석】 정답은 2번(ⓑ의 방향)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "38cdf9dd377e0d835b8f5e49c382a36028f28ac2a4cb2482494e8ba14e2a37d5",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2022년 2회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.498+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220424/q004_stem.webp",
+          "alt": "2022년 2회 기출 4번 문제 및 그림 스냅샷",
+          "caption": "2022년 2회 기출 4번 원문 스냅샷 (8c4ef18d9d)",
+          "width": 571,
+          "height": 430
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20220424/q004_ans.webp",
+        "alt": "2022년 2회 기출 4번 교사용 정답 스냅샷",
+        "caption": "2022년 2회 기출 4번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 430
+      },
+      "explanationImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220424/q004_exp.webp",
+          "alt": "2022년 2회 기출 4번 커뮤니티 해설집 스냅샷",
+          "caption": "2022년 2회 기출 4번 해설집 스냅샷",
+          "width": 571,
+          "height": 126
+        }
+      ],
+      "shuffleLocked": true
+    },
+    "id": 302
+  },
+  {
+    "subject_id": 1,
+    "subject": "전기자기학",
+    "sub_subject": "전기자기학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2022년 2회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2022년 2회 기출 9번)",
+    "hint": "전기자기학 핵심 공식을 적용하세요.",
+    "question": "[2022년 2회 기출 9번] 투자율이 μ(H/m), 단면적이 S(m2), 길이가 l(m)인 자성체에 권선을 N회 감아서 I(A)의 전류를 흘렸을 때 이 자성체의 단 면적 S(m2)를 통과하는 자속(Wb)은?",
+    "options": [
+      "스냅샷 보기 ①",
+      "스냅샷 보기 ②",
+      "스냅샷 보기 ③",
+      "스냅샷 보기 ④"
+    ],
+    "answer": 4,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2022년 2회 기출 9번\n【상세 풀이】 L=uSN^2/l 이고 자속=LI/N 이므로\n자속=uSNI/l 가 된다.\n[해설작성자 : 짱구탐정]\nLI=N파이\n파이=LI[A]/N\nL=uSN^2/l\n파이=(uSN^2/l[m])I[A]/N=uSN^2I[A]/l[m]N=uSNI[A]/l[m]\n[해설작성자 : TT]\n【오답 분석】 정답은 4번(스냅샷 보기 ④)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "15f957aacfc6c2c90cac0d1ac915aa8d2adef1482dab71fa6768defcf8924786",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2022년 2회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.498+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220424/q009_stem.webp",
+          "alt": "2022년 2회 기출 9번 문제 및 그림 스냅샷",
+          "caption": "2022년 2회 기출 9번 원문 스냅샷 (5e8625a11d)",
+          "width": 571,
+          "height": 271
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20220424/q009_ans.webp",
+        "alt": "2022년 2회 기출 9번 교사용 정답 스냅샷",
+        "caption": "2022년 2회 기출 9번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 271
+      },
+      "explanationImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220424/q009_exp.webp",
+          "alt": "2022년 2회 기출 9번 커뮤니티 해설집 스냅샷",
+          "caption": "2022년 2회 기출 9번 해설집 스냅샷",
+          "width": 571,
+          "height": 298
+        }
+      ],
+      "shuffleLocked": true
+    },
+    "id": 303
+  },
+  {
+    "subject_id": 2,
+    "subject": "전력공학",
+    "sub_subject": "전력공학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2022년 2회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2022년 2회 기출 37번)",
+    "hint": "전력공학 핵심 공식을 적용하세요.",
+    "question": "[2022년 2회 기출 37번] 그림과 같이 지지점 A, B, C에는 고저차가 없으며, 경간 AB와 BC 사이에 전선이 가설되어 그 이도가 각각 12cm 이 다. 지지점 B에서 전선이 떨어져 전선의 이도가 D로 되었다 면 D의 길이(cm)는? (단, 지지점 B는 A와 C의 중점이며 지 지점 B에서 전선이 떨어지기 전, 후의 길이는 같다.)",
+    "options": [
+      "17",
+      "24",
+      "30",
+      "36"
+    ],
+    "answer": 2,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2022년 2회 기출 37번\n【상세 풀이】 D=WS^2/8T\n0.12=WS^2/8T\n0,12*8T=WS^2\nS^2=0.96TW\nS=루트0.96TW\nD=(W*2*(루트\n0.96T/W)^2)/8T=(W*2*(0.96T/W))/8T=1.92TW/8TW=1.92/8=0.\n24[m]=24[cm]\n[해설작성자 : TT]\nS^2=0.96T/W\nS=루트0.96T/W\n[해설작성자 : TT]\nS가 두배 되면 2S^2가 아니라 (2S)^2 가 되야 합니다\n차라리 괄호 안 조건 이용해서 전선 길이 L = S + 8D^2/3S 이\n므로\n기존 전선길이 2L1 = 2(S + 8D1^2/3S) = 나중 전선길이 L2 = \n2S + 8D2^2/(2*3S)\n대충 짜라락 약분하면\nD2=2D1=2*12=24cm\n이 풀이가 더 맞을거 같습니다\n【오답 분석】 정답은 2번(24)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "9237992215f64f172522bb39a9e8a779e120a86c97bb20e7cb2e205fc265e40e",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2022년 2회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.498+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220424/q037_stem.webp",
+          "alt": "2022년 2회 기출 37번 문제 및 그림 스냅샷",
+          "caption": "2022년 2회 기출 37번 원문 스냅샷 (bf1c0af0e5)",
+          "width": 571,
+          "height": 397
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20220424/q037_ans.webp",
+        "alt": "2022년 2회 기출 37번 교사용 정답 스냅샷",
+        "caption": "2022년 2회 기출 37번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 397
+      },
+      "shuffleLocked": true
+    },
+    "id": 304
+  },
+  {
+    "subject_id": 3,
+    "subject": "전기기기",
+    "sub_subject": "전기기기",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2022년 2회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2022년 2회 기출 45번)",
+    "hint": "전기기기 핵심 공식을 적용하세요.",
+    "question": "[2022년 2회 기출 45번] 슬립 st에서 최대 토크를 발생하는 3상 유도전동기에 2차측 한상의 저항을 r2라 하면 최대 토크로 기동하기 위한 2차측 한 상에 외부로부터 가해 주어야 할 저항(Ω)은?",
+    "options": [
+      "스냅샷 보기 ①",
+      "스냅샷 보기 ②",
+      "스냅샷 보기 ③",
+      "스냅샷 보기 ④"
+    ],
+    "answer": 1,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2022년 2회 기출 45번\n【상세 풀이】 유도전동기에 외부로부터 가해 주어야 할 저항을 찾으므로 비례\n추이를 이용한다.\n비례추이 식은 아래와 같다.\n(2차 권선의 저항)/(최대 토크시 슬립)=(2차 권선의 저항+2차 외\n부회로 저항)/(기동시 슬립)\n기동시 슬립=1이고 문제에서 2차 권선의 저항=r_2, 최대 토크시 \n슬립=S_t임이 주어졌으므로\nr_2/S_t=r_2+(2차 외부회로 저항)\n따라서 (2차 외부회로 저항)=r_2(1/S_t-1)={(1-S_t)/S_t}r_2\n\n본 해설집은 최강 자격증 기출문제 전자문제집 CBT 해설달기 프로젝트에 의해서 만들어진 자료입니다. 해설을 제공해 주신 모든 분들께 감사 드립니다.\n전기기사               ◐2022년 04월 24일 필기 기출문제 및 해설집◑\n전자문제집 CBT\n: www.comcbt.com\n기출문제 해설은 최강 자격증 기출문제 전자문제집 CBT : www.comcbt.com 통해서 실시간으로 변경됩니다.\n[해설작성자 : 곧시험]\n【오답 분석】 정답은 1번(스냅샷 보기 ①)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "6ff516094f266d2b3deed4daa80dc7ed4f8b6930a536873b1b6cd73ffbaff254",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2022년 2회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.498+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220424/q045_stem.webp",
+          "alt": "2022년 2회 기출 45번 문제 및 그림 스냅샷",
+          "caption": "2022년 2회 기출 45번 원문 스냅샷 (2149946d6b)",
+          "width": 571,
+          "height": 285
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20220424/q045_ans.webp",
+        "alt": "2022년 2회 기출 45번 교사용 정답 스냅샷",
+        "caption": "2022년 2회 기출 45번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 285
+      },
+      "explanationImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220424/q045_exp.webp",
+          "alt": "2022년 2회 기출 45번 커뮤니티 해설집 스냅샷",
+          "caption": "2022년 2회 기출 45번 해설집 스냅샷",
+          "width": 571,
+          "height": 298
+        }
+      ],
+      "shuffleLocked": true
+    },
+    "id": 305
+  },
+  {
+    "subject_id": 3,
+    "subject": "전기기기",
+    "sub_subject": "전기기기",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2022년 2회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2022년 2회 기출 52번)",
+    "hint": "전기기기 핵심 공식을 적용하세요.",
+    "question": "[2022년 2회 기출 52번] 권수비가 a인 단상변압기 3대가 있다. 이것을 1차에 △, 2 차에 Y로 결선하여 3상 교류 평형회로에 접속할 때 2차측의 단자전압을 V(V), 전류를 I(A)라고 하면 1차측의 단자전압 및 선전류는 얼마인가? (단, 변압기의 저항, 누설리액턴스, 여자전류는 무시한다.)",
+    "options": [
+      "스냅샷 보기 ①",
+      "스냅샷 보기 ②",
+      "스냅샷 보기 ③",
+      "스냅샷 보기 ④"
+    ],
+    "answer": 1,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2022년 2회 기출 52번\n【상세 풀이】 권수비 a= N1/N2\nV1= a*V2\nI1= I2/a\nZ1= Z2* a^2\n[해설작성자 : ㅇㅇ]\n위 문제에서 2차측 단자 전압은 Y결선 변압기의 \"선간\" 전압을 \n의미함\nY결선에서 2차측 상전압 Vp = Vl/√3 이며 권선비 a = V1/V2 = \nI2/I1 에서\nV1 = aV2 = aV2p = aV/√3\n마찬가지로 권수비에 의해 I1 = I2/a 에서 이 때 I1은 1차측 델\n타 결선의 상전류이므로\n선전류는 I/a*√3\n[해설작성자 : 일렉트릭 마스터]\n- a(권수비) = N1/N2 = V1/V2 = I2/I1\n- Y결선시 : √3 * 상전압 = 선간전압, 상전류 = 선전류\n- △결선시 : 상전압 = 선간전압, √3 * 상전류 = 선전류\n풀이\n- △결선 1차 전압(선간전압) = Y결선 1차 전압(상전압)  ▶ √3 \n* V1 (상전압) = V2(선간전압) ▶ V1  = aV2 / √3  \n- △결선 1차 전류(선전류) = Y결선 1차 전류 ▶ I1 (선전류) = \n√3 * I2 (상전류) / a  \n[해설작성자 : 따고싶다 or 어디든 빌런]\n【오답 분석】 정답은 1번(스냅샷 보기 ①)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "678009ef5f829d5878520bce7961c729809873da14c784d200018e97298d78b6",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2022년 2회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.498+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220424/q052_stem.webp",
+          "alt": "2022년 2회 기출 52번 문제 및 그림 스냅샷",
+          "caption": "2022년 2회 기출 52번 원문 스냅샷 (98f1951609)",
+          "width": 571,
+          "height": 502
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20220424/q052_ans.webp",
+        "alt": "2022년 2회 기출 52번 교사용 정답 스냅샷",
+        "caption": "2022년 2회 기출 52번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 502
+      },
+      "shuffleLocked": true
+    },
+    "id": 306
+  },
+  {
+    "subject_id": 3,
+    "subject": "전기기기",
+    "sub_subject": "전기기기",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2022년 2회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2022년 2회 기출 56번)",
+    "hint": "전기기기 핵심 공식을 적용하세요.",
+    "question": "[2022년 2회 기출 56번] 동기발전기에서 무부하 정격전압일 때의 여자전류를 Ifo, 정 격부하 정격전압일 때의 여자전류를 If1, 3상 단락 정격전류 에 대한 여자전류를 Ifs라 하면 정격속도에서의 단락비 K는?",
+    "options": [
+      "스냅샷 보기 ①",
+      "스냅샷 보기 ②",
+      "스냅샷 보기 ③",
+      "스냅샷 보기 ④"
+    ],
+    "answer": 2,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2022년 2회 기출 56번\n【상세 풀이】 단락비k =  무부하/단락 \n[해설작성자 : 노답인생백수마스터 ]\n무부하 여자 전류 Ifs / 정격부하 여자전류 Ifo = 단락비 K\n[해설작성자 : 성중]\n            무부하정격전압을유기시키는데필요한계자전류\n단락비 = ----------------------------------------\n         3상단락시정격전류와같은단락전류를흘리는데필요한계\n자전류\n그래서 답은 2번\n[해설작성자 : 쏘림]\n【오답 분석】 정답은 2번(스냅샷 보기 ②)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "f0760433207faf77744ee0424a37bf3d5a4ad5e296dca61bebbd584cb72eee99",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2022년 2회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.498+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220424/q056_stem.webp",
+          "alt": "2022년 2회 기출 56번 문제 및 그림 스냅샷",
+          "caption": "2022년 2회 기출 56번 원문 스냅샷 (b6b6aee490)",
+          "width": 571,
+          "height": 292
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20220424/q056_ans.webp",
+        "alt": "2022년 2회 기출 56번 교사용 정답 스냅샷",
+        "caption": "2022년 2회 기출 56번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 292
+      },
+      "explanationImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220424/q056_exp.webp",
+          "alt": "2022년 2회 기출 56번 커뮤니티 해설집 스냅샷",
+          "caption": "2022년 2회 기출 56번 해설집 스냅샷",
+          "width": 571,
+          "height": 384
+        }
+      ],
+      "shuffleLocked": true
+    },
+    "id": 307
+  },
+  {
+    "subject_id": 4,
+    "subject": "회로이론 및 제어공학",
+    "sub_subject": "제어공학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2022년 2회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2022년 2회 기출 62번)",
+    "hint": "제어공학 핵심 공식을 적용하세요.",
+    "question": "[2022년 2회 기출 62번] 전달함수가 과 같은 제 어시스템에서 ω = 0.1 rad/s 일 때의 이득(dB)과 위상각(°) 은 약 얼마인가?",
+    "options": [
+      "40dB, -90°",
+      "-40dB, 90°",
+      "40dB, -180°",
+      "-40dB, -180"
+    ],
+    "answer": 1,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2022년 2회 기출 62번\n【상세 풀이】 주파수가 10일때까지 크기는 40이고 위상은 -90도 이유는 보드\n선도를 그리면 나옴\n[해설작성자 : ㅇㅇ]\n해설추가\n이득g=20log(G(jw))\n위상각 <g(jw)\ns에 jw=j0.1을 대입하여 계산\n[해설작성자 : ㅇㅇㅇ]\n이득(dB) = 20log[G(jW)] ▶ 20log[ 1 / 0.1s( 0.01s + 1 ) ] \n▶ 20log[ 1 / 0.1jw( 0.01jw + 1 ) ] ▶\n20log[ 1 / 0.01j( 0.001j + 1 ) ] ▶ 20log[ 1 / 0.01j + \n0.00001 ] ▶ 20log[ 1 / ( √0.01^2 + √0.00001^2 ) ] ▶ \n20log10^2\n= 40(dB)\n위상θ) G(jw) = [ 1 / 0.01j + 0.00001 ] ▶ 1 / 0.01j ▶ -j( \n1 / 0.01 ) ▶ -j = -90˚\n[해설작성자 : 따고싶다 or 어디든 빌런]\n복소수의 크기 계산에서 +- 여부는 중요하지 않아서 괜찮은 거 \n같습니다\n10^-5 은 매우 작은 수라 무시하고 계산하면 두번째 해설작성\n자님과 같은 답이 나옵니다\n[해설작성자 : 으아아아]\n【오답 분석】 정답은 1번(40dB, -90°)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "6d9c08004de4f8b2bac59e211639e699226a18dd8e6d2c64974664636c9a3203",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2022년 2회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.498+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220424/q062_stem.webp",
+          "alt": "2022년 2회 기출 62번 문제 및 그림 스냅샷",
+          "caption": "2022년 2회 기출 62번 원문 스냅샷 (a048f0d9cf)",
+          "width": 571,
+          "height": 198
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20220424/q062_ans.webp",
+        "alt": "2022년 2회 기출 62번 교사용 정답 스냅샷",
+        "caption": "2022년 2회 기출 62번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 198
+      },
+      "explanationImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220424/q062_exp.webp",
+          "alt": "2022년 2회 기출 62번 커뮤니티 해설집 스냅샷",
+          "caption": "2022년 2회 기출 62번 해설집 스냅샷",
+          "width": 571,
+          "height": 409
+        }
+      ],
+      "shuffleLocked": true
+    },
+    "id": 308
+  },
+  {
+    "subject_id": 4,
+    "subject": "회로이론 및 제어공학",
+    "sub_subject": "제어공학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2022년 2회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2022년 2회 기출 63번)",
+    "hint": "제어공학 핵심 공식을 적용하세요.",
+    "question": "[2022년 2회 기출 63번] 다음의 논리식과 등가인 것은?",
+    "options": [
+      "Y = A",
+      "Y = B",
+      "스냅샷 보기 ③",
+      "스냅샷 보기 ④"
+    ],
+    "answer": 2,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2022년 2회 기출 63번\n【상세 풀이】 A'+A , B'+B 는 1이라는것만 알고있으면 쉽습니당\n[해설작성자 : 김형진]\n덧셈 분배법칙으로 역산해서 (AA')+B 로 묶어주면 0+B = B가 \n남습니다\n[해설작성자 : 잠은 충분히]\nA'A+AB+A'B+BB = B(A+A'+B) = B(1+B) = B\n[해설작성자 : 김성호]\n【오답 분석】 정답은 2번(Y = B)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "b83ccbcb00a51dfc0bfea06e5785be0f0bc5f1c972c1718c9c96750004681c84",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2022년 2회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.498+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220424/q063_stem.webp",
+          "alt": "2022년 2회 기출 63번 문제 및 그림 스냅샷",
+          "caption": "2022년 2회 기출 63번 원문 스냅샷 (5c9d3df5c0)",
+          "width": 571,
+          "height": 212
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20220424/q063_ans.webp",
+        "alt": "2022년 2회 기출 63번 교사용 정답 스냅샷",
+        "caption": "2022년 2회 기출 63번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 212
+      },
+      "explanationImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220424/q063_exp.webp",
+          "alt": "2022년 2회 기출 63번 커뮤니티 해설집 스냅샷",
+          "caption": "2022년 2회 기출 63번 해설집 스냅샷",
+          "width": 571,
+          "height": 298
+        }
+      ],
+      "shuffleLocked": true
+    },
+    "id": 309
+  },
+  {
+    "subject_id": 4,
+    "subject": "회로이론 및 제어공학",
+    "sub_subject": "제어공학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2022년 2회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2022년 2회 기출 64번)",
+    "hint": "제어공학 핵심 공식을 적용하세요.",
+    "question": "[2022년 2회 기출 64번] 다음의 개루프 전달함수에 대한 근궤적이 실수축에서 이탈 하게 되는 분리점은 약 얼마인가? ① -0.93 ② -5.74 ③ -6.0 ④ -1.33 65. 의 역 z 변환은?",
+    "options": [
+      "t·e-at",
+      "at·e-at",
+      "1+e-at",
+      "1-e-at"
+    ],
+    "answer": 4,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2022년 2회 기출 64번\n【상세 풀이】 분리점(이탈점) = dK/ds = 0\nK > 0에 대하여 실수축상의 구간은 0 ~ -3 , -8 ~ 무한대\n풀이\nF(s) = s(s+3)(s+8) + K = 0\nK = -s(s+3)(s+8)\nK = -s^3 - 11s^2 - 24s\ndK/ds = -3s^2 - 22s - 24\n근의 공식을 사용하여 근을 찾으면\n-4/3 , -6이다..\n실수축 상에 있는 수는 -4/3 이므로 위 개루프 전달함수의 분리\n점은 -4/3\n[해설작성자 : 블루아카이브 아리스]\n4과목 : 회로이론 및 제어공학\n\n본 해설집은 최강 자격증 기출문제 전자문제집 CBT 해설달기 프로젝트에 의해서 만들어진 자료입니다. 해설을 제공해 주신 모든 분들께 감사 드립니다.\n전기기사               ◐2022년 04월 24일 필기 기출문제 및 해설집◑\n전자문제집 CBT\n: www.comcbt.com\n기출문제 해설은 최강 자격증 기출문제 전자문제집 CBT : www.comcbt.com 통해서 실시간으로 변경됩니다.\n분기점을 구하기 위해선 먼저 특정방정식을 구해야합니다..식을 \n풀어보면 S^3+11S^2+24S+K=0 입니다.\n이 식을 미분을 해야하는데 미분 후엔 3S^2+22S+24=0이 됩니\n다.\n근의 공식으로 S의 근을 구하면 -1.33 or -6.33 입니다.\n여기서 극점과 영점의 합은 3개입니다..따라서 범위가 0~-3, \n-8~(-무한대) 사이에 있게 됩니다..-1.33만이 0~-3 사이에 존\n재하고 -6.33은 어느 쪽에도 속하지 않으므로 답은 -1.33입니\n다.\n[해설작성자 : 버터스]\nF(s) = s(s+3)(s+8) + K = 0 ▶ K = -s^3 - 11s^2 - 24s ▶ \n미분)dK/ds = -3s^2 - 22s - 24 ▶\n{ 22±√[( -22 )^2 - 4( 3 * 24 ) ] / 2 * -3 \n【오답 분석】 정답은 4번(1-e-at)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "bd6e8f77c924d18a524fbd252cfddd0650adc0263004823c4caed5604b67fdb8",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2022년 2회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.498+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220424/q064_stem.webp",
+          "alt": "2022년 2회 기출 64번 문제 및 그림 스냅샷",
+          "caption": "2022년 2회 기출 64번 원문 스냅샷 (eb090738de)",
+          "width": 571,
+          "height": 410
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20220424/q064_ans.webp",
+        "alt": "2022년 2회 기출 64번 교사용 정답 스냅샷",
+        "caption": "2022년 2회 기출 64번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 410
+      },
+      "explanationImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220424/q064_exp.webp",
+          "alt": "2022년 2회 기출 64번 커뮤니티 해설집 스냅샷",
+          "caption": "2022년 2회 기출 64번 해설집 스냅샷",
+          "width": 571,
+          "height": 384
+        }
+      ],
+      "shuffleLocked": true
+    },
+    "id": 310
+  },
+  {
+    "subject_id": 5,
+    "subject": "전기설비기술기준",
+    "sub_subject": "전기설비기술기준",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2022년 2회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2022년 2회 기출 85번)",
+    "hint": "전기설비기술기준 핵심 공식을 적용하세요.",
+    "question": "[2022년 2회 기출 85번] 통신상의 유도 장해방지 시설에 대한 설명이다. 다음 ( )에 들어갈 내용으로 옳은 것은?",
+    "options": [
+      "정전작용",
+      "유도작용",
+      "가열작용",
+      "산화작용"
+    ],
+    "answer": 2,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2022년 2회 기출 85번\n【상세 풀이】 KEC 461.7 통신상의 유도 장해방지 시설\n교류식 전기철도용 전차선로는 기설 가공약전류 전선로에 대하\n여 유도작용에 의한 통신상의 장해가 생기지 않도록 시설하여야 \n한다.\n[해설작성자 : 송전팔라딘]\n【오답 분석】 정답은 2번(유도작용)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "5cfb6bfd351196f9d1e0cc332e52b20571da3cf0075493359e38b36e219ef29d",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2022년 2회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.498+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220424/q085_stem.webp",
+          "alt": "2022년 2회 기출 85번 문제 및 그림 스냅샷",
+          "caption": "2022년 2회 기출 85번 원문 스냅샷 (f5bf388c42)",
+          "width": 571,
+          "height": 255
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20220424/q085_ans.webp",
+        "alt": "2022년 2회 기출 85번 교사용 정답 스냅샷",
+        "caption": "2022년 2회 기출 85번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 255
+      },
+      "explanationImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220424/q085_exp.webp",
+          "alt": "2022년 2회 기출 85번 커뮤니티 해설집 스냅샷",
+          "caption": "2022년 2회 기출 85번 해설집 스냅샷",
+          "width": 571,
+          "height": 81
+        }
+      ],
+      "shuffleLocked": true
+    },
+    "id": 311
+  },
+  {
+    "subject_id": 5,
+    "subject": "전기설비기술기준",
+    "sub_subject": "전기설비기술기준",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2022년 2회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2022년 2회 기출 94번)",
+    "hint": "전기설비기술기준 핵심 공식을 적용하세요.",
+    "question": "[2022년 2회 기출 94번] 가요전선관 및 부속품의 시설에 대한 내용이다. 다음 ( )에 들어갈 내용으로 옳은 것은?",
+    "options": [
+      "0.75",
+      "1.5",
+      "2.5",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2022년 2회 기출 94번\n【상세 풀이】 가요 전선관은 2.5mm^2 이상 , 제어용이면 1.5\n[해설작성자 : 수도공고갤러리 갤주]\n【오답 분석】 정답은 3번(2.5)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "afcefeb210a4242716108a458928d934198a29f415f636aa45484deadfb381cc",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2022년 2회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.498+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220424/q094_stem.webp",
+          "alt": "2022년 2회 기출 94번 문제 및 그림 스냅샷",
+          "caption": "2022년 2회 기출 94번 원문 스냅샷 (b45fab7346)",
+          "width": 571,
+          "height": 345
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20220424/q094_ans.webp",
+        "alt": "2022년 2회 기출 94번 교사용 정답 스냅샷",
+        "caption": "2022년 2회 기출 94번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 345
+      },
+      "explanationImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220424/q094_exp.webp",
+          "alt": "2022년 2회 기출 94번 커뮤니티 해설집 스냅샷",
+          "caption": "2022년 2회 기출 94번 해설집 스냅샷",
+          "width": 571,
+          "height": 97
+        }
+      ],
+      "shuffleLocked": true
+    },
+    "id": 312
+  },
+  {
+    "subject_id": 1,
+    "subject": "전기자기학",
+    "sub_subject": "전기자기학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2022년 1회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2022년 1회 기출 3번)",
+    "hint": "전기자기학 핵심 공식을 적용하세요.",
+    "question": "[2022년 1회 기출 3번] 유전율이 ε = 2ε0이고 투자율이 μ0인 비도전성 유전체에서 전자파의 전계의 세기가 V/m 일 때, 자계의 세기 H(A/m)는? (단, 는 단위벡터이다.)",
+    "options": [
+      "스냅샷 보기 ①",
+      "스냅샷 보기 ②",
+      "스냅샷 보기 ③",
+      "스냅샷 보기 ④"
+    ],
+    "answer": 1,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2022년 1회 기출 3번\n【상세 풀이】 정답은 1번(스냅샷 보기 ①)입니다. 첨부된 문제 원문 및 정답 스냅샷의 회로도·수식 조건을 대조하여 확인하세요.\n【오답 분석】 정답은 1번(스냅샷 보기 ①)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "488d8cd839001b587fdf2ee2c24f1a4bded420f35229f1876246605732ac9353",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2022년 1회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.498+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220305/q003_stem.webp",
+          "alt": "2022년 1회 기출 3번 문제 및 그림 스냅샷",
+          "caption": "2022년 1회 기출 3번 원문 스냅샷 (c79ed2a513)",
+          "width": 571,
+          "height": 383
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20220305/q003_ans.webp",
+        "alt": "2022년 1회 기출 3번 교사용 정답 스냅샷",
+        "caption": "2022년 1회 기출 3번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 383
+      },
+      "shuffleLocked": true
+    },
+    "id": 313
+  },
+  {
+    "subject_id": 1,
+    "subject": "전기자기학",
+    "sub_subject": "전기자기학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2022년 1회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2022년 1회 기출 8번)",
+    "hint": "전기자기학 핵심 공식을 적용하세요.",
+    "question": "[2022년 1회 기출 8번] z축 상에 놓인 길이가 긴 직선 도체에 10A의 전류가 +z 방 향으로 흐르고 있다. 이 도체의 주위의 자속밀도가 Wb/m2 일 때 도체가 받는 단위 길이당 힘 (N/m)은? (단, 는 단위벡터이다.)",
+    "options": [
+      "스냅샷 보기 ①",
+      "스냅샷 보기 ②",
+      "스냅샷 보기 ③",
+      "스냅샷 보기 ④"
+    ],
+    "answer": 4,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2022년 1회 기출 8번\n【상세 풀이】 정답은 4번(스냅샷 보기 ④)입니다. 첨부된 문제 원문 및 정답 스냅샷의 회로도·수식 조건을 대조하여 확인하세요.\n【오답 분석】 정답은 4번(스냅샷 보기 ④)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "8be23dc2842cf71d970ed4fb11c66674ce5775ba7990dfb9425e72a752a7c1a1",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2022년 1회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.498+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220305/q008_stem.webp",
+          "alt": "2022년 1회 기출 8번 문제 및 그림 스냅샷",
+          "caption": "2022년 1회 기출 8번 원문 스냅샷 (62c38ebdf4)",
+          "width": 571,
+          "height": 268
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20220305/q008_ans.webp",
+        "alt": "2022년 1회 기출 8번 교사용 정답 스냅샷",
+        "caption": "2022년 1회 기출 8번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 268
+      },
+      "shuffleLocked": true
+    },
+    "id": 314
+  },
+  {
+    "subject_id": 1,
+    "subject": "전기자기학",
+    "sub_subject": "전기자기학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2022년 1회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2022년 1회 기출 10번)",
+    "hint": "전기자기학 핵심 공식을 적용하세요.",
+    "question": "[2022년 1회 기출 10번] 투자율이 μ(H/m), 자계의 세기가 H(AT/m), 자속밀도가 B(Wb/m2)인 곳에서의 자계 에너지 밀도(J/m3)는?",
+    "options": [
+      "스냅샷 보기 ①",
+      "스냅샷 보기 ②",
+      "스냅샷 보기 ③",
+      "스냅샷 보기 ④"
+    ],
+    "answer": 1,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2022년 1회 기출 10번\n【상세 풀이】 정답은 1번(스냅샷 보기 ①)입니다. 첨부된 문제 원문 및 정답 스냅샷의 회로도·수식 조건을 대조하여 확인하세요.\n【오답 분석】 정답은 1번(스냅샷 보기 ①)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "77472cb973f845c29da732137c0d1de98bb3c55b4e45799328153f4c7afe2ada",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2022년 1회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.498+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220305/q010_stem.webp",
+          "alt": "2022년 1회 기출 10번 문제 및 그림 스냅샷",
+          "caption": "2022년 1회 기출 10번 원문 스냅샷 (73098a1605)",
+          "width": 571,
+          "height": 241
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20220305/q010_ans.webp",
+        "alt": "2022년 1회 기출 10번 교사용 정답 스냅샷",
+        "caption": "2022년 1회 기출 10번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 241
+      },
+      "shuffleLocked": true
+    },
+    "id": 315
+  },
+  {
+    "subject_id": 2,
+    "subject": "전력공학",
+    "sub_subject": "전력공학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2022년 1회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2022년 1회 기출 31번)",
+    "hint": "전력공학 핵심 공식을 적용하세요.",
+    "question": "[2022년 1회 기출 31번] 3상 1회선 송전선을 정삼각형으로 배치한 3상 선로의 자기 인덕턴스를 구하는 식은? (단, D는 전선의 선간거리(m), r은 전선의 반지름(m)이다.)",
+    "options": [
+      "스냅샷 보기 ①",
+      "스냅샷 보기 ②",
+      "스냅샷 보기 ③",
+      "스냅샷 보기 ④"
+    ],
+    "answer": 3,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2022년 1회 기출 31번\n【상세 풀이】 정답은 3번(스냅샷 보기 ③)입니다. 첨부된 문제 원문 및 정답 스냅샷의 회로도·수식 조건을 대조하여 확인하세요.\n【오답 분석】 정답은 3번(스냅샷 보기 ③)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "73cfa90182a6e2882185b451ebce6d9f838814b51c22175fe70feefb19f58bf6",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2022년 1회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.498+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220305/q031_stem.webp",
+          "alt": "2022년 1회 기출 31번 문제 및 그림 스냅샷",
+          "caption": "2022년 1회 기출 31번 원문 스냅샷 (1ff674c427)",
+          "width": 571,
+          "height": 438
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20220305/q031_ans.webp",
+        "alt": "2022년 1회 기출 31번 교사용 정답 스냅샷",
+        "caption": "2022년 1회 기출 31번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 438
+      },
+      "shuffleLocked": true
+    },
+    "id": 316
+  },
+  {
+    "subject_id": 2,
+    "subject": "전력공학",
+    "sub_subject": "전력공학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2022년 1회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2022년 1회 기출 32번)",
+    "hint": "전력공학 핵심 공식을 적용하세요.",
+    "question": "[2022년 1회 기출 32번] 불평형 부하에서 역률(%)은?",
+    "options": [
+      "스냅샷 보기 ①",
+      "스냅샷 보기 ②",
+      "스냅샷 보기 ③",
+      "스냅샷 보기 ④"
+    ],
+    "answer": 4,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2022년 1회 기출 32번\n【상세 풀이】 정답은 4번(스냅샷 보기 ④)입니다. 첨부된 문제 원문 및 정답 스냅샷의 회로도·수식 조건을 대조하여 확인하세요.\n【오답 분석】 정답은 4번(스냅샷 보기 ④)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "030317b625c57ff385a2dbb8f79a8c7f420bad0fadf481393d471d3be8a9935a",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2022년 1회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.498+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220305/q032_stem.webp",
+          "alt": "2022년 1회 기출 32번 문제 및 그림 스냅샷",
+          "caption": "2022년 1회 기출 32번 원문 스냅샷 (7566d4ece2)",
+          "width": 571,
+          "height": 375
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20220305/q032_ans.webp",
+        "alt": "2022년 1회 기출 32번 교사용 정답 스냅샷",
+        "caption": "2022년 1회 기출 32번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 375
+      },
+      "shuffleLocked": true
+    },
+    "id": 317
+  },
+  {
+    "subject_id": 3,
+    "subject": "전기기기",
+    "sub_subject": "전기기기",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2022년 1회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2022년 1회 기출 45번)",
+    "hint": "전기기기 핵심 공식을 적용하세요.",
+    "question": "[2022년 1회 기출 45번] 3상 동기발전기에서 그림과 같이 1상의 권선을 서로 똑같은 2조로 나누어 그 1조의 권선전압을 E(V), 각 권선의 전류를 I(A)라 하고 지그재그 Y형(Zigzag Star)으로 결선하는 경우 선간전압(V), 선전류(A) 및 피상전력(VA)은?",
+    "options": [
+      "3E, I, √3×3E×I=5.2EI",
+      "√3E, 2I, √3×√3E×2I=6EI",
+      "E, 2√3I, √3×E×2√3I=6EI",
+      "√3E, √3I, √3×√3E×√3I=5.2EI"
+    ],
+    "answer": 1,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2022년 1회 기출 45번\n【상세 풀이】 정답은 1번(3E, I, √3×3E×I=5.2EI)입니다. 첨부된 문제 원문 및 정답 스냅샷의 회로도·수식 조건을 대조하여 확인하세요.\n【오답 분석】 정답은 1번(3E, I, √3×3E×I=5.2EI)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "c66af99814b00ef802ef694561d5f198b4df6814729350084cc40c6f6d3b6e89",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2022년 1회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.498+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220305/q045_stem.webp",
+          "alt": "2022년 1회 기출 45번 문제 및 그림 스냅샷",
+          "caption": "2022년 1회 기출 45번 원문 스냅샷 (dc2fb3fbdc)",
+          "width": 571,
+          "height": 620
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20220305/q045_ans.webp",
+        "alt": "2022년 1회 기출 45번 교사용 정답 스냅샷",
+        "caption": "2022년 1회 기출 45번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 620
+      },
+      "shuffleLocked": true
+    },
+    "id": 318
+  },
+  {
+    "subject_id": 3,
+    "subject": "전기기기",
+    "sub_subject": "전기기기",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2022년 1회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2022년 1회 기출 46번)",
+    "hint": "전기기기 핵심 공식을 적용하세요.",
+    "question": "[2022년 1회 기출 46번] 비돌극형 동기발전기 한 상의 단자전압을 V, 유도기전력을 E, 동기리액턴스를 Xs, 부하각이 δ이고, 전기자저항을 무시 할 때 한 상의 최대출력(W)은?",
+    "options": [
+      "스냅샷 보기 ①",
+      "스냅샷 보기 ②",
+      "스냅샷 보기 ③",
+      "스냅샷 보기 ④"
+    ],
+    "answer": 1,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2022년 1회 기출 46번\n【상세 풀이】 정답은 1번(스냅샷 보기 ①)입니다. 첨부된 문제 원문 및 정답 스냅샷의 회로도·수식 조건을 대조하여 확인하세요.\n【오답 분석】 정답은 1번(스냅샷 보기 ①)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "aa04675b2ebcd8bf40cbb10a129041271f7a28895605de45e6850c089895e3fe",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2022년 1회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.498+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220305/q046_stem.webp",
+          "alt": "2022년 1회 기출 46번 문제 및 그림 스냅샷",
+          "caption": "2022년 1회 기출 46번 원문 스냅샷 (7c35417fb7)",
+          "width": 571,
+          "height": 282
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20220305/q046_ans.webp",
+        "alt": "2022년 1회 기출 46번 교사용 정답 스냅샷",
+        "caption": "2022년 1회 기출 46번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 282
+      },
+      "shuffleLocked": true
+    },
+    "id": 319
+  },
+  {
+    "subject_id": 3,
+    "subject": "전기기기",
+    "sub_subject": "전기기기",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2022년 1회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2022년 1회 기출 52번)",
+    "hint": "전기기기 핵심 공식을 적용하세요.",
+    "question": "[2022년 1회 기출 52번] 유도전동기 1극의 자속을 , 2차 유효전류 I2cosθ2, 토 크 τ의 관계로 옳은 것은?",
+    "options": [
+      "스냅샷 보기 ①",
+      "스냅샷 보기 ②",
+      "스냅샷 보기 ③",
+      "스냅샷 보기 ④"
+    ],
+    "answer": 1,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2022년 1회 기출 52번\n【상세 풀이】 정답은 1번(스냅샷 보기 ①)입니다. 첨부된 문제 원문 및 정답 스냅샷의 회로도·수식 조건을 대조하여 확인하세요.\n【오답 분석】 정답은 1번(스냅샷 보기 ①)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "4f7322c9eae9054d77dacd9e49a4e341b70640ee3eecb11373ebb53665f7fa26",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2022년 1회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.498+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220305/q052_stem.webp",
+          "alt": "2022년 1회 기출 52번 문제 및 그림 스냅샷",
+          "caption": "2022년 1회 기출 52번 원문 스냅샷 (94bf43908f)",
+          "width": 571,
+          "height": 228
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20220305/q052_ans.webp",
+        "alt": "2022년 1회 기출 52번 교사용 정답 스냅샷",
+        "caption": "2022년 1회 기출 52번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 228
+      },
+      "shuffleLocked": true
+    },
+    "id": 320
+  },
+  {
+    "subject_id": 4,
+    "subject": "회로이론 및 제어공학",
+    "sub_subject": "제어공학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2022년 1회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2022년 1회 기출 63번)",
+    "hint": "제어공학 핵심 공식을 적용하세요.",
+    "question": "[2022년 1회 기출 63번] 그림의 신호흐름선도에서 전달함수 는?",
+    "options": [
+      "스냅샷 보기 ①",
+      "스냅샷 보기 ②",
+      "스냅샷 보기 ③",
+      "스냅샷 보기 ④"
+    ],
+    "answer": 4,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2022년 1회 기출 63번\n【상세 풀이】 정답은 4번(스냅샷 보기 ④)입니다. 첨부된 문제 원문 및 정답 스냅샷의 회로도·수식 조건을 대조하여 확인하세요.\n【오답 분석】 정답은 4번(스냅샷 보기 ④)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "0a2f9fd0c7662dc9a09d6bce90a80e2f4f99a6e5a46c0d7ea799081a3eec1c2e",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2022년 1회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.499+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220305/q063_stem.webp",
+          "alt": "2022년 1회 기출 63번 문제 및 그림 스냅샷",
+          "caption": "2022년 1회 기출 63번 원문 스냅샷 (af787e9ef1)",
+          "width": 571,
+          "height": 432
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20220305/q063_ans.webp",
+        "alt": "2022년 1회 기출 63번 교사용 정답 스냅샷",
+        "caption": "2022년 1회 기출 63번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 432
+      },
+      "shuffleLocked": true
+    },
+    "id": 321
+  },
+  {
+    "subject_id": 4,
+    "subject": "회로이론 및 제어공학",
+    "sub_subject": "제어공학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2022년 1회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2022년 1회 기출 64번)",
+    "hint": "제어공학 핵심 공식을 적용하세요.",
+    "question": "[2022년 1회 기출 64번] 그림과 같은 블록선도의 제어시스템에 단위계단 함수가 입 력되었을 때 정상상태 오차가 0.01이 되는 a의 값은?",
+    "options": [
+      "0.2",
+      "0.6",
+      "0.8",
+      "1.0"
+    ],
+    "answer": 1,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2022년 1회 기출 64번\n【상세 풀이】 정답은 1번(0.2)입니다. 첨부된 문제 원문 및 정답 스냅샷의 회로도·수식 조건을 대조하여 확인하세요.\n【오답 분석】 정답은 1번(0.2)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "70083a3e1a07eff0c92cc4f4bee69fd4437fe588c15f979ccbe478adf55e09c3",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2022년 1회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.499+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220305/q064_stem.webp",
+          "alt": "2022년 1회 기출 64번 문제 및 그림 스냅샷",
+          "caption": "2022년 1회 기출 64번 원문 스냅샷 (d5f3313349)",
+          "width": 571,
+          "height": 315
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20220305/q064_ans.webp",
+        "alt": "2022년 1회 기출 64번 교사용 정답 스냅샷",
+        "caption": "2022년 1회 기출 64번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 315
+      },
+      "shuffleLocked": true
+    },
+    "id": 322
+  },
+  {
+    "subject_id": 4,
+    "subject": "회로이론 및 제어공학",
+    "sub_subject": "제어공학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2022년 1회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2022년 1회 기출 65번)",
+    "hint": "제어공학 핵심 공식을 적용하세요.",
+    "question": "[2022년 1회 기출 65번] 그림과 같은 보드선도의 이득선도를 갖는 제어시스템의 전 달함수는?(문제 오류로 가답안 발표시 2번으로 발표되었지 만 확정답안 발표시 모두 정답처리 되었습니다. 여기서는 가답안인 2번을 누르면 정답 처리 됩니다.)",
+    "options": [
+      "스냅샷 보기 ①",
+      "스냅샷 보기 ②",
+      "스냅샷 보기 ③",
+      "스냅샷 보기 ④"
+    ],
+    "answer": 2,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2022년 1회 기출 65번\n【상세 풀이】 정답은 2번(스냅샷 보기 ②)입니다. 첨부된 문제 원문 및 정답 스냅샷의 회로도·수식 조건을 대조하여 확인하세요.\n【오답 분석】 정답은 2번(스냅샷 보기 ②)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "d5e8f55e366c815d21c05699e72bd2f195bcef052351d8854c25ad750b3c13db",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2022년 1회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.499+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220305/q065_stem.webp",
+          "alt": "2022년 1회 기출 65번 문제 및 그림 스냅샷",
+          "caption": "2022년 1회 기출 65번 원문 스냅샷 (57a8e9a2fc)",
+          "width": 571,
+          "height": 855
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20220305/q065_ans.webp",
+        "alt": "2022년 1회 기출 65번 교사용 정답 스냅샷",
+        "caption": "2022년 1회 기출 65번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 855
+      },
+      "shuffleLocked": true
+    },
+    "id": 323
+  },
+  {
+    "subject_id": 5,
+    "subject": "전기설비기술기준",
+    "sub_subject": "전기설비기술기준",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2022년 1회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2022년 1회 기출 100번)",
+    "hint": "전기설비기술기준 핵심 공식을 적용하세요.",
+    "question": "[2022년 1회 기출 100번] 전기저장장치를 전용건물에 시설하는 경우에 대한 설명이 ③ 다음 ( )에 들어갈 내용으로 옳은 것은?",
+    "options": [
+      "㉠ 3, ㉡ 1",
+      "㉠ 2, ㉡ 1.5",
+      "㉠ 1, ㉡ 2",
+      "㉠ 1.5, ㉡ 3"
+    ],
+    "answer": 3,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2022년 1회 기출 100번\n【상세 풀이】 정답은 3번(㉠ 1, ㉡ 2)입니다. 첨부된 문제 원문 및 정답 스냅샷의 회로도·수식 조건을 대조하여 확인하세요.\n【오답 분석】 정답은 3번(㉠ 1, ㉡ 2)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "ccdbbb171cc12d58410994a5d1b9c1edddb620b151f01e7b4ff58f3c96dc410f",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2022년 1회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.499+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20220305/q100_stem.webp",
+          "alt": "2022년 1회 기출 100번 문제 및 그림 스냅샷",
+          "caption": "2022년 1회 기출 100번 원문 스냅샷 (5cc89f2c53)",
+          "width": 571,
+          "height": 349
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20220305/q100_ans.webp",
+        "alt": "2022년 1회 기출 100번 교사용 정답 스냅샷",
+        "caption": "2022년 1회 기출 100번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 349
+      },
+      "shuffleLocked": true
+    },
+    "id": 324
+  },
+  {
+    "subject_id": 1,
+    "subject": "전기자기학",
+    "sub_subject": "전기자기학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2021년 3회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2021년 3회 기출 1번)",
+    "hint": "전기자기학 핵심 공식을 적용하세요.",
+    "question": "[2021년 3회 기출 1번] 자기 인덕턴스가 각각 L1, L2인 두 코일의 상호 인덕턴스가 M일 때 결합 계수는?",
+    "options": [
+      "스냅샷 보기 ①",
+      "스냅샷 보기 ②",
+      "스냅샷 보기 ③",
+      "스냅샷 보기 ④"
+    ],
+    "answer": 3,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2021년 3회 기출 1번\n【상세 풀이】 M=Kroot(L1L2)이기 때문에 결합계수 K는 M/root(L1L2)가 됨\n[해설작성자 : 걍합격시켜줘]\n【오답 분석】 정답은 3번(스냅샷 보기 ③)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "c7c706c299620f630a960ff6a72d978155c1ba1df613605ba2c7de347d512cb1",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2021년 3회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.499+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20210814/q001_stem.webp",
+          "alt": "2021년 3회 기출 1번 문제 및 그림 스냅샷",
+          "caption": "2021년 3회 기출 1번 원문 스냅샷 (64677a7e01)",
+          "width": 571,
+          "height": 238
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20210814/q001_ans.webp",
+        "alt": "2021년 3회 기출 1번 교사용 정답 스냅샷",
+        "caption": "2021년 3회 기출 1번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 238
+      },
+      "explanationImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20210814/q001_exp.webp",
+          "alt": "2021년 3회 기출 1번 커뮤니티 해설집 스냅샷",
+          "caption": "2021년 3회 기출 1번 해설집 스냅샷",
+          "width": 571,
+          "height": 96
+        }
+      ],
+      "shuffleLocked": true
+    },
+    "id": 325
+  },
+  {
+    "subject_id": 1,
+    "subject": "전기자기학",
+    "sub_subject": "전기자기학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2021년 3회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2021년 3회 기출 4번)",
+    "hint": "전기자기학 핵심 공식을 적용하세요.",
+    "question": "[2021년 3회 기출 4번] 그림과 같이 공기 중 2개의 동심 구도체에서 내구(A)에만 전하 Q를 주고 외구(B)를 접지하였을 때 내구(A)의 전위 는?",
+    "options": [
+      "스냅샷 보기 ①",
+      "스냅샷 보기 ②",
+      "스냅샷 보기 ③",
+      "0"
+    ],
+    "answer": 2,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2021년 3회 기출 4번\n【상세 풀이】 전하Q를 A에만 적용 시켰고, B는 접지 되어있기 때문에 전위 \n차가 동일하여 0V로 이해하고 풀면 될 것 같습니다..\n[해설작성자 : 합격하고싶어요]\n2번의 경우 A도체에 +Q, B도체에 -Q 로 대전된 경우 입니다..\n위의 문제인 경우 1번이 맞습니다\n[해설작성자 : 공부하기싫다]\n1과목 : 전기자기학\n\n본 해설집은 최강 자격증 기출문제 전자문제집 CBT 해설달기 프로젝트에 의해서 만들어진 자료입니다. 해설을 제공해 주신 모든 분들께 감사 드립니다.\n전기기사               ◐2021년 08월 14일 필기 기출문제 및 해설집◑\n전자문제집 CBT\n: www.comcbt.com\n기출문제 해설은 최강 자격증 기출문제 전자문제집 CBT : www.comcbt.com 통해서 실시간으로 변경됩니다.\nB가 접지되어있기 때문에 c->b에서 영전위입니다.\n따라서 b에서 a로 전위를 구하려면 a에서 b까지 E를 적분하면 \n되기 때문에\n정답은 2번이 맞습니다.\n[해설작성자 : 공부싫다]\n동심 구도체 A의 전위 Va=Qa/4pi*e0*a + Qb/4pi*e0*b + \nQc/4pi*e0*c\nQa=Q, Qb=-Q, Qc=0 이므로 Va=Q/4*pi*e0*a + \n(-Q/4*pi*e0*b)\n2번이 정답\n[해설작성자 : comcbt.com 이용자]\n【오답 분석】 정답은 2번(스냅샷 보기 ②)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "996bfa63f7925bdb92cb5a100e365fccc909e448324eec51c716c4ebe39cce79",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2021년 3회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.499+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20210814/q004_stem.webp",
+          "alt": "2021년 3회 기출 4번 문제 및 그림 스냅샷",
+          "caption": "2021년 3회 기출 4번 원문 스냅샷 (a27684dc8d)",
+          "width": 571,
+          "height": 626
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20210814/q004_ans.webp",
+        "alt": "2021년 3회 기출 4번 교사용 정답 스냅샷",
+        "caption": "2021년 3회 기출 4번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 626
+      },
+      "explanationImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20210814/q004_exp.webp",
+          "alt": "2021년 3회 기출 4번 커뮤니티 해설집 스냅샷",
+          "caption": "2021년 3회 기출 4번 해설집 스냅샷",
+          "width": 571,
+          "height": 241
+        }
+      ],
+      "shuffleLocked": true
+    },
+    "id": 326
+  },
+  {
+    "subject_id": 1,
+    "subject": "전기자기학",
+    "sub_subject": "전기자기학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2021년 3회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2021년 3회 기출 7번)",
+    "hint": "전기자기학 핵심 공식을 적용하세요.",
+    "question": "[2021년 3회 기출 7번] 그림과 같이 극판의 면적이 S(m2)인 평행판 커패시터에 유 전율이 각각 ε1=4, ε2=2인 유전체를 채우고 a, b 양단에 V(V)의 전압을 인가했을 때 ε1, ε2인 유전체 내부의 전계의 세기 E1과 E2의 관계식은? (단, σ(C/m2)는 면전하밀도이 다.)",
+    "options": [
+      "E1=2E2",
+      "E1=4E2",
+      "2E1=E2",
+      "E1=E2"
+    ],
+    "answer": 3,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2021년 3회 기출 7번\n【상세 풀이】 D1cosx1=D2cosx2, cosx1=cosx2일 때 D1=D2이므로 \n4E1=2E2, 2E1=E2로 볼 수 있음\n[해설작성자 : 걍합격시켜줭]\nV = Q/C = (Q * d) / (epsilon * S)\n전계의 세기는 유전율의 크기에 반비례한다.\n[해설작성자 : 택]\n【오답 분석】 정답은 3번(2E1=E2)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "efcea890b9f8520dbefe231485490b4b24b78e373a7313b454c565e037aa4dfd",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2021년 3회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.499+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20210814/q007_stem.webp",
+          "alt": "2021년 3회 기출 7번 문제 및 그림 스냅샷",
+          "caption": "2021년 3회 기출 7번 원문 스냅샷 (b4906b3e23)",
+          "width": 571,
+          "height": 477
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20210814/q007_ans.webp",
+        "alt": "2021년 3회 기출 7번 교사용 정답 스냅샷",
+        "caption": "2021년 3회 기출 7번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 477
+      },
+      "shuffleLocked": true
+    },
+    "id": 327
+  },
+  {
+    "subject_id": 4,
+    "subject": "회로이론 및 제어공학",
+    "sub_subject": "제어공학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2021년 3회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2021년 3회 기출 61번)",
+    "hint": "제어공학 핵심 공식을 적용하세요.",
+    "question": "[2021년 3회 기출 61번] 그림의 제어시스템이 안정하기 위한 K의 범위는?",
+    "options": [
+      "0＜K＜3",
+      "0＜K＜4",
+      "0＜K＜5",
+      "0＜K＜6"
+    ],
+    "answer": 1,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2021년 3회 기출 61번\n【상세 풀이】 전달함수를 구하면 2K/s(s+1)(s+2)+2K 인데\ns(s+1)(s+2)+2K의 루드수열에 의한 안정판별로 구하면 0<K,\n1  2\n3  2K\n(6-2K/6)>0\n따라서 1번\n[해설작성자 : 오늘할일민쿸저나하기]\n2k / s(s+1)(s+2) ▶ s(s+1)(s+2)+2K ▶ s^3 + 3s^2 + 2s + \n2K ▶\n안정판별 ▶ 6 - 2K / 3 = 0 ▶ 6 - 2K = 0 ▶ 6 = 2K ▶ 3 \n= K  \n[ 1  2 ]\n[ 3  2k ]\n[해설작성자 : 따고싶다 or 어디든 빌런]\n【오답 분석】 정답은 1번(0＜K＜3)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "5edfb081f7077a29c8e080d5909b43afc8e8e7e2e0c55699720c5f4e30feab0a",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2021년 3회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.499+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20210814/q061_stem.webp",
+          "alt": "2021년 3회 기출 61번 문제 및 그림 스냅샷",
+          "caption": "2021년 3회 기출 61번 원문 스냅샷 (cca2ddbcc7)",
+          "width": 571,
+          "height": 279
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20210814/q061_ans.webp",
+        "alt": "2021년 3회 기출 61번 교사용 정답 스냅샷",
+        "caption": "2021년 3회 기출 61번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 279
+      },
+      "explanationImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20210814/q061_exp.webp",
+          "alt": "2021년 3회 기출 61번 커뮤니티 해설집 스냅샷",
+          "caption": "2021년 3회 기출 61번 해설집 스냅샷",
+          "width": 571,
+          "height": 471
+        }
+      ],
+      "shuffleLocked": true
+    },
+    "id": 328
+  },
+  {
+    "subject_id": 4,
+    "subject": "회로이론 및 제어공학",
+    "sub_subject": "제어공학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2021년 3회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2021년 3회 기출 64번)",
+    "hint": "제어공학 핵심 공식을 적용하세요.",
+    "question": "[2021년 3회 기출 64번] 개루프 전달함수가 다음과 같은 제어시스템의 근궤적이 jω (허수)축과 교차할 때 K는 얼마인가?",
+    "options": [
+      "30",
+      "48",
+      "84",
+      "180"
+    ],
+    "answer": 3,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2021년 3회 기출 64번\n【상세 풀이】 근궤적의 허축과 교차점\n루스법에 의한 임계안정 조건\n특성방정식 F(s) = 1 + G(s)H(s) = S^3 + 7S^2 + 12S + K 를 \n루스법\n---------------------\nS^3    1    12\nS^2    7    K\nS^1    A1    A2\nS^0    B1    B2\n---------------------\nA1 = (84 - K) / 7 = 0\n84-K = 0\nK = 84\n[해설작성자 : 심심풀이킹콩]\n【오답 분석】 정답은 3번(84)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "9687fd72ff04c22f84f8d669dc2396de55f734113f9654cc382b14e1c321f043",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2021년 3회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.499+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20210814/q064_stem.webp",
+          "alt": "2021년 3회 기출 64번 문제 및 그림 스냅샷",
+          "caption": "2021년 3회 기출 64번 원문 스냅샷 (0939af6af5)",
+          "width": 571,
+          "height": 235
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20210814/q064_ans.webp",
+        "alt": "2021년 3회 기출 64번 교사용 정답 스냅샷",
+        "caption": "2021년 3회 기출 64번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 235
+      },
+      "explanationImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20210814/q064_exp.webp",
+          "alt": "2021년 3회 기출 64번 커뮤니티 해설집 스냅샷",
+          "caption": "2021년 3회 기출 64번 해설집 스냅샷",
+          "width": 571,
+          "height": 357
+        }
+      ],
+      "shuffleLocked": true
+    },
+    "id": 329
+  },
+  {
+    "subject_id": 4,
+    "subject": "회로이론 및 제어공학",
+    "sub_subject": "제어공학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2021년 3회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2021년 3회 기출 65번)",
+    "hint": "제어공학 핵심 공식을 적용하세요.",
+    "question": "[2021년 3회 기출 65번] 그림과 같은 신호흐름선도에서 C(s)/R(s) 는?",
+    "options": [
+      "-6/38",
+      "6/38",
+      "-6/41",
+      "6/41"
+    ],
+    "answer": 1,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2021년 3회 기출 65번\n【상세 풀이】 신호흐름 선도\n         2*3\n------------------\n  1 - 2*3*4 - 3*5\n[해설작성자 : 충남대학교 제어 랩실]\n【오답 분석】 정답은 1번(-6/38)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "bfbb9c9bd0baf7d1ea7b2a678c8dce59562c81731191c7d5c1495a555d1a5938",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2021년 3회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.499+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20210814/q065_stem.webp",
+          "alt": "2021년 3회 기출 65번 문제 및 그림 스냅샷",
+          "caption": "2021년 3회 기출 65번 원문 스냅샷 (f02f5c7513)",
+          "width": 571,
+          "height": 289
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20210814/q065_ans.webp",
+        "alt": "2021년 3회 기출 65번 교사용 정답 스냅샷",
+        "caption": "2021년 3회 기출 65번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 289
+      },
+      "explanationImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20210814/q065_exp.webp",
+          "alt": "2021년 3회 기출 65번 커뮤니티 해설집 스냅샷",
+          "caption": "2021년 3회 기출 65번 해설집 스냅샷",
+          "width": 571,
+          "height": 241
+        }
+      ],
+      "shuffleLocked": true
+    },
+    "id": 330
+  },
+  {
+    "subject_id": 1,
+    "subject": "전기자기학",
+    "sub_subject": "전기자기학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2021년 2회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2021년 2회 기출 4번)",
+    "hint": "전기자기학 핵심 공식을 적용하세요.",
+    "question": "[2021년 2회 기출 4번] 전계 (V/m)에서 점(3,5)m를 통과하는 전기력선의 방정식은? (단, 는 단위벡터이다.)",
+    "options": [
+      "x2+y2=12",
+      "y2-x2=12",
+      "x2+y2=16",
+      "y2-x2=16"
+    ],
+    "answer": 4,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2021년 2회 기출 4번\n【상세 풀이】 정답은 4번(y2-x2=16)입니다. 첨부된 문제 원문 및 정답 스냅샷의 회로도·수식 조건을 대조하여 확인하세요.\n【오답 분석】 정답은 4번(y2-x2=16)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "fb2f3af1b331614e7666e4dc29eadd3a160c67f501ddf91ec6804b5357509d6e",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2021년 2회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.499+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20210515/q004_stem.webp",
+          "alt": "2021년 2회 기출 4번 문제 및 그림 스냅샷",
+          "caption": "2021년 2회 기출 4번 원문 스냅샷 (45ed4e7d84)",
+          "width": 571,
+          "height": 203
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20210515/q004_ans.webp",
+        "alt": "2021년 2회 기출 4번 교사용 정답 스냅샷",
+        "caption": "2021년 2회 기출 4번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 203
+      },
+      "shuffleLocked": true
+    },
+    "id": 331
+  },
+  {
+    "subject_id": 1,
+    "subject": "전기자기학",
+    "sub_subject": "전기자기학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2021년 2회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2021년 2회 기출 7번)",
+    "hint": "전기자기학 핵심 공식을 적용하세요.",
+    "question": "[2021년 2회 기출 7번] 전계 E(V/m)가 두 유전체의 경계면에 평행으로 작용하는 경우 경계면에 단위면적당 작용하는 힘의 크기는 몇 N/m2 인가? (단, ɛ1, ɛ2는 각 유전체의 유전율이다.)",
+    "options": [
+      "f=E2(ɛ1-ɛ2)",
+      "스냅샷 보기 ②",
+      "스냅샷 보기 ③",
+      "스냅샷 보기 ④"
+    ],
+    "answer": 3,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2021년 2회 기출 7번\n【상세 풀이】 정답은 3번(스냅샷 보기 ③)입니다. 첨부된 문제 원문 및 정답 스냅샷의 회로도·수식 조건을 대조하여 확인하세요.\n【오답 분석】 정답은 3번(스냅샷 보기 ③)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "64737a95ad4196a9889f89d22d09fd572907e2bd829699df1e914e781e47e19f",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2021년 2회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.499+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20210515/q007_stem.webp",
+          "alt": "2021년 2회 기출 7번 문제 및 그림 스냅샷",
+          "caption": "2021년 2회 기출 7번 원문 스냅샷 (e1a1cda87c)",
+          "width": 571,
+          "height": 237
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20210515/q007_ans.webp",
+        "alt": "2021년 2회 기출 7번 교사용 정답 스냅샷",
+        "caption": "2021년 2회 기출 7번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 237
+      },
+      "shuffleLocked": true
+    },
+    "id": 332
+  },
+  {
+    "subject_id": 1,
+    "subject": "전기자기학",
+    "sub_subject": "전기자기학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2021년 2회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2021년 2회 기출 14번)",
+    "hint": "전기자기학 핵심 공식을 적용하세요.",
+    "question": "[2021년 2회 기출 14번] 전계 (V/m) 의 평 면 전자파가 있다. 진공 중에서 자계의 실효값은 몇 A/m 인가?",
+    "options": [
+      "스냅샷 보기 ①",
+      "스냅샷 보기 ②",
+      "스냅샷 보기 ③",
+      "스냅샷 보기 ④"
+    ],
+    "answer": 3,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2021년 2회 기출 14번\n【상세 풀이】 정답은 3번(스냅샷 보기 ③)입니다. 첨부된 문제 원문 및 정답 스냅샷의 회로도·수식 조건을 대조하여 확인하세요.\n【오답 분석】 정답은 3번(스냅샷 보기 ③)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "cef8df520bfb7b96891dbceb7d487bf4ef5fdd9cc4311aafd664641342176622",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2021년 2회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.499+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20210515/q014_stem.webp",
+          "alt": "2021년 2회 기출 14번 문제 및 그림 스냅샷",
+          "caption": "2021년 2회 기출 14번 원문 스냅샷 (3ab9d1b0ee)",
+          "width": 571,
+          "height": 302
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20210515/q014_ans.webp",
+        "alt": "2021년 2회 기출 14번 교사용 정답 스냅샷",
+        "caption": "2021년 2회 기출 14번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 302
+      },
+      "shuffleLocked": true
+    },
+    "id": 333
+  },
+  {
+    "subject_id": 2,
+    "subject": "전력공학",
+    "sub_subject": "전력공학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2021년 2회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2021년 2회 기출 28번)",
+    "hint": "전력공학 핵심 공식을 적용하세요.",
+    "question": "[2021년 2회 기출 28번] 그림과 같은 송전계통에서 S점에 3상 단락사고가 발생했 을 때 단락전류(A)는 약 얼마인가? (단, 선로의 길이와 리 액턴스는 각각 50㎞, 0.6Ω/㎞이다.)",
+    "options": [
+      "224",
+      "324",
+      "454",
+      "554"
+    ],
+    "answer": 4,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2021년 2회 기출 28번\n【상세 풀이】 정답은 4번(554)입니다. 첨부된 문제 원문 및 정답 스냅샷의 회로도·수식 조건을 대조하여 확인하세요.\n【오답 분석】 정답은 4번(554)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "7ad2b79e5ce4a8012f0213424e79ceb841f37a2d7a76bc3919a5d3cc1f594d55",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2021년 2회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.499+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20210515/q028_stem.webp",
+          "alt": "2021년 2회 기출 28번 문제 및 그림 스냅샷",
+          "caption": "2021년 2회 기출 28번 원문 스냅샷 (6e0431aeb9)",
+          "width": 571,
+          "height": 410
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20210515/q028_ans.webp",
+        "alt": "2021년 2회 기출 28번 교사용 정답 스냅샷",
+        "caption": "2021년 2회 기출 28번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 410
+      },
+      "shuffleLocked": true
+    },
+    "id": 334
+  },
+  {
+    "subject_id": 2,
+    "subject": "전력공학",
+    "sub_subject": "전력공학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2021년 2회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2021년 2회 기출 36번)",
+    "hint": "전력공학 핵심 공식을 적용하세요.",
+    "question": "[2021년 2회 기출 36번] 송전단 전압을 Vs, 수전단 전압을 Vr, 선로의 리액턴스를 X 라 할 때, 정상 시의 최대 송전전력의 개략적인 값은?",
+    "options": [
+      "스냅샷 보기 ①",
+      "스냅샷 보기 ②",
+      "스냅샷 보기 ③",
+      "스냅샷 보기 ④"
+    ],
+    "answer": 4,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2021년 2회 기출 36번\n【상세 풀이】 정답은 4번(스냅샷 보기 ④)입니다. 첨부된 문제 원문 및 정답 스냅샷의 회로도·수식 조건을 대조하여 확인하세요.\n【오답 분석】 정답은 4번(스냅샷 보기 ④)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "91fb84513288e5f3b95c2b109ec435278abd96d5118708b73b270867ab573294",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2021년 2회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.499+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20210515/q036_stem.webp",
+          "alt": "2021년 2회 기출 36번 문제 및 그림 스냅샷",
+          "caption": "2021년 2회 기출 36번 원문 스냅샷 (8d4e6bdef2)",
+          "width": 571,
+          "height": 260
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20210515/q036_ans.webp",
+        "alt": "2021년 2회 기출 36번 교사용 정답 스냅샷",
+        "caption": "2021년 2회 기출 36번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 260
+      },
+      "shuffleLocked": true
+    },
+    "id": 335
+  },
+  {
+    "subject_id": 3,
+    "subject": "전기기기",
+    "sub_subject": "전기기기",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2021년 2회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2021년 2회 기출 52번)",
+    "hint": "전기기기 핵심 공식을 적용하세요.",
+    "question": "[2021년 2회 기출 52번] 동기발전기에서 동기속도와 극수와의 관계를 옳게 표시한 것은? (단, N:동기속도, P:극수이다.)",
+    "options": [
+      "스냅샷 보기 ①",
+      "스냅샷 보기 ②",
+      "스냅샷 보기 ③",
+      "스냅샷 보기 ④"
+    ],
+    "answer": 2,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2021년 2회 기출 52번\n【상세 풀이】 정답은 2번(스냅샷 보기 ②)입니다. 첨부된 문제 원문 및 정답 스냅샷의 회로도·수식 조건을 대조하여 확인하세요.\n【오답 분석】 정답은 2번(스냅샷 보기 ②)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "4b7eff18a6cba078c0ceba7fd9fa93a4214a9f3fc2a34330ad85ba413a5f4ce2",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2021년 2회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.499+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20210515/q052_stem.webp",
+          "alt": "2021년 2회 기출 52번 문제 및 그림 스냅샷",
+          "caption": "2021년 2회 기출 52번 원문 스냅샷 (60caf2606c)",
+          "width": 571,
+          "height": 423
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20210515/q052_ans.webp",
+        "alt": "2021년 2회 기출 52번 교사용 정답 스냅샷",
+        "caption": "2021년 2회 기출 52번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 423
+      },
+      "shuffleLocked": true
+    },
+    "id": 336
+  },
+  {
+    "subject_id": 4,
+    "subject": "회로이론 및 제어공학",
+    "sub_subject": "제어공학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2021년 2회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2021년 2회 기출 61번)",
+    "hint": "제어공학 핵심 공식을 적용하세요.",
+    "question": "[2021년 2회 기출 61번] 그림의 블록선도와 같이 표현되는 제어시스템에서 A=1, B=1일 때, 블록선도의 출력 C는 약 얼마인가?",
+    "options": [
+      "0.22",
+      "0.33",
+      "1.22",
+      "3.1"
+    ],
+    "answer": 2,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2021년 2회 기출 61번\n【상세 풀이】 정답은 2번(0.33)입니다. 첨부된 문제 원문 및 정답 스냅샷의 회로도·수식 조건을 대조하여 확인하세요.\n【오답 분석】 정답은 2번(0.33)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "7d040fbae836f07b675711f7ca010678bea2446a0b30055390d7c63b767f182a",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2021년 2회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.499+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20210515/q061_stem.webp",
+          "alt": "2021년 2회 기출 61번 문제 및 그림 스냅샷",
+          "caption": "2021년 2회 기출 61번 원문 스냅샷 (e21060f348)",
+          "width": 571,
+          "height": 419
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20210515/q061_ans.webp",
+        "alt": "2021년 2회 기출 61번 교사용 정답 스냅샷",
+        "caption": "2021년 2회 기출 61번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 419
+      },
+      "shuffleLocked": true
+    },
+    "id": 337
+  },
+  {
+    "subject_id": 4,
+    "subject": "회로이론 및 제어공학",
+    "sub_subject": "제어공학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2021년 2회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2021년 2회 기출 63번)",
+    "hint": "제어공학 핵심 공식을 적용하세요.",
+    "question": "[2021년 2회 기출 63번] 다음과 같은 상태방정식으로 표현되는 제어시스템의 특성 방정식의 근(s1, s2)은?",
+    "options": [
+      "1, -3",
+      "-1, -2",
+      "-2, -3",
+      "-1, -3"
+    ],
+    "answer": 2,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2021년 2회 기출 63번\n【상세 풀이】 정답은 2번(-1, -2)입니다. 첨부된 문제 원문 및 정답 스냅샷의 회로도·수식 조건을 대조하여 확인하세요.\n【오답 분석】 정답은 2번(-1, -2)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "df7788339b6f2d9f95bbcef53fb57a3fcdeebd7a50eb963be88bdbc26b298a1f",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2021년 2회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.499+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20210515/q063_stem.webp",
+          "alt": "2021년 2회 기출 63번 문제 및 그림 스냅샷",
+          "caption": "2021년 2회 기출 63번 원문 스냅샷 (1a0ea1fc86)",
+          "width": 571,
+          "height": 286
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20210515/q063_ans.webp",
+        "alt": "2021년 2회 기출 63번 교사용 정답 스냅샷",
+        "caption": "2021년 2회 기출 63번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 286
+      },
+      "shuffleLocked": true
+    },
+    "id": 338
+  },
+  {
+    "subject_id": 4,
+    "subject": "회로이론 및 제어공학",
+    "sub_subject": "제어공학",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2021년 2회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2021년 2회 기출 66번)",
+    "hint": "제어공학 핵심 공식을 적용하세요.",
+    "question": "[2021년 2회 기출 66번] 전달함수가 인 제어시스템의 과도 응답 특성은?",
+    "options": [
+      "무제동",
+      "부족제동",
+      "임계제동",
+      "과제동"
+    ],
+    "answer": 4,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2021년 2회 기출 66번\n【상세 풀이】 정답은 4번(과제동)입니다. 첨부된 문제 원문 및 정답 스냅샷의 회로도·수식 조건을 대조하여 확인하세요.\n【오답 분석】 정답은 4번(과제동)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "fa0b7935ad201f781ce98ce37fc159fdbe655e71427a4bc651775b2600f26c57",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2021년 2회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.499+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20210515/q066_stem.webp",
+          "alt": "2021년 2회 기출 66번 문제 및 그림 스냅샷",
+          "caption": "2021년 2회 기출 66번 원문 스냅샷 (dbe8b5a21b)",
+          "width": 571,
+          "height": 193
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20210515/q066_ans.webp",
+        "alt": "2021년 2회 기출 66번 교사용 정답 스냅샷",
+        "caption": "2021년 2회 기출 66번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 193
+      },
+      "shuffleLocked": true
+    },
+    "id": 339
+  },
+  {
+    "subject_id": 5,
+    "subject": "전기설비기술기준",
+    "sub_subject": "전기설비기술기준",
+    "chapter_id": 1,
+    "chapter_name": "제1장 기출 도해",
+    "exam_track": "written",
+    "level": 3,
+    "level_name": "실전/응용",
+    "year": "2021년 2회 기출",
+    "official_source": "한국산업인력공단 전기기사 (2021년 2회 기출 97번)",
+    "hint": "전기설비기술기준 핵심 공식을 적용하세요.",
+    "question": "[2021년 2회 기출 97번] 다음 ( )에 들어갈 내용으로 옳은 것은?",
+    "options": [
+      "㉠ 아래, ㉡ 0,5",
+      "㉠ 아래, ㉡ 1",
+      "㉠ 위, ㉡ 0.5",
+      "㉠ 위, ㉡ 1"
+    ],
+    "answer": 3,
+    "explanation": "【공식 출처】 한국산업인력공단 전기기사 2021년 2회 기출 97번\n【상세 풀이】 정답은 3번(㉠ 위, ㉡ 0.5)입니다. 첨부된 문제 원문 및 정답 스냅샷의 회로도·수식 조건을 대조하여 확인하세요.\n【오답 분석】 정답은 3번(㉠ 위, ㉡ 0.5)이며, 나머지 보기는 계수·단위·조건이 다릅니다.",
+    "has_image": true,
+    "dedupe_hash": "7fbbdb6ab6d55bcc8f9ee3392edf49b96363ea0eb475e64b38fac83616fb7e13",
+    "source_meta": {
+      "origin_type": "cbt_pdf",
+      "source_name": "전자문제집 CBT (2021년 2회 기출)",
+      "source_url": "https://www.comcbt.com/xe/kt",
+      "captured_at": "2026-12-01T22:30:32.499+09:00"
+    },
+    "media": {
+      "questionImages": [
+        {
+          "url": "/snapshots/cbt_pdf/_20210515/q097_stem.webp",
+          "alt": "2021년 2회 기출 97번 문제 및 그림 스냅샷",
+          "caption": "2021년 2회 기출 97번 원문 스냅샷 (48da8ef6de)",
+          "width": 571,
+          "height": 322
+        }
+      ],
+      "optionImages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "answerImage": {
+        "url": "/snapshots/cbt_pdf/_20210515/q097_ans.webp",
+        "alt": "2021년 2회 기출 97번 교사용 정답 스냅샷",
+        "caption": "2021년 2회 기출 97번 정답 표시(교사용) 스냅샷",
+        "width": 571,
+        "height": 322
+      },
+      "shuffleLocked": true
+    },
+    "id": 340
   }
 ]

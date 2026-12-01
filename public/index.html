@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="app-version" content="3.3.0">
+  <meta name="app-version" content="4.0.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>⚡ 하루전기 (Haru Elec) - 전기기사 필기 & 실기 10문제 CBT</title>
   <meta name="description" content="매일 10문제로 완성하는 전기기사 필기 & 실기 CBT 문제은행, KEC 해설 및 수험생 응원 메시지">
@@ -31,7 +31,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- App Stylesheet -->
-  <link rel="stylesheet" href="/css/style.css?v=3.3.0">
+  <link rel="stylesheet" href="/css/style.css?v=4.0.0">
 </head>
 <body>
   <!-- Header (Mobile Responsive & Zero-Overflow Layout) -->
@@ -90,6 +90,9 @@
 
         <button class="btn btn-sub-chip chip-admin hidden" id="adminAuditBtn" type="button">
           🛡️ 감사 로그
+        </button>
+        <button class="btn btn-sub-chip chip-admin hidden" id="adminImportBtn" type="button">
+          🖼️ 스냅샷 등록
         </button>
       </div>
     </div>
@@ -237,6 +240,12 @@
           <button class="chapter-chip active" data-chapter="0" type="button">전체 장 (All)</button>
         </div>
       </div>
+
+      <!-- Snapshot Image Filter Toggle -->
+      <div class="snapshot-filter-row">
+        <span class="sub-filter-label">🖼️ 문항 유형:</span>
+        <button class="sub-chip" id="filterHasImageBtn" type="button" aria-pressed="false">🖼️ 이미지·도면 포함만</button>
+      </div>
     </div>
 
     <!-- Wrong Notes Subject & Chapter Filter (for Wrong Mode) -->
@@ -262,7 +271,10 @@
         <input type="text" id="searchInput" class="search-input" placeholder="키워드 검색 (예: KEC, 인덕턴스, 누전차단기, 쿨롱, 접지...)">
         <button class="btn btn-primary" id="searchSubmitBtn">검색</button>
       </div>
-      <div class="search-info-text" id="searchInfoText">전체 300제 문제은행 및 KEC 규정 검색어를 입력하세요.</div>
+      <div class="snapshot-filter-row" style="margin-top: 8px; padding-top: 8px;">
+        <button class="sub-chip" id="searchFilterHasImageBtn" type="button" aria-pressed="false">🖼️ 이미지·도면 포함만</button>
+      </div>
+      <div class="search-info-text" id="searchInfoText">전체 문제은행(텍스트·스냅샷 342제) 및 KEC 규정 검색어를 입력하세요.</div>
     </div>
 
     <!-- Quiz Session View -->
@@ -349,15 +361,19 @@
           <span class="year-badge" id="questionYear">2022년 1회 기출</span>
           <span class="source-badge" id="questionSource">Q-Net 출제기준</span>
           <span class="kec-badge hidden" id="questionKecBadge">🔥 KEC 최신 개정</span>
+          <span class="snapshot-badge hidden" id="questionSnapshotBadge">🖼️ 스냅샷</span>
+          <span class="origin-badge hidden" id="questionOriginBadge">국내 기출</span>
         </div>
         <div class="question-body" id="questionText">
           문제를 불러오는 중입니다...
         </div>
+        <div class="media-gallery hidden" id="questionMediaGallery"></div>
 
         <!-- Multiple Choice Options -->
         <div class="options-list" id="optionsList">
           <!-- Dynamically populated -->
         </div>
+        <div class="media-gallery hidden" id="optionsSheetGallery"></div>
 
         <!-- Explanation Card (Shown after answering) -->
         <div class="explanation-box glass hidden" id="explanationBox">
@@ -385,9 +401,12 @@
             </div>
           </div>
 
+          <div class="media-gallery hidden" id="answerMediaGallery"></div>
           <div class="exp-content" id="explanationContent">
             <!-- Rendered with KaTeX math -->
           </div>
+          <div class="media-gallery hidden" id="explanationMediaGallery"></div>
+          <div class="source-attribution hidden" id="questionSourceAttribution"></div>
         </div>
       </article>
 
@@ -912,7 +931,7 @@
     <div class="modal-card glass" style="max-width: 480px; width: 92%;">
       <div class="modal-header">
         <div style="display: flex; flex-direction: column; gap: 6px;">
-          <span class="whatsnew-version-badge" id="whatsNewVersionBadge">🚀 v3.3.0 업데이트</span>
+          <span class="whatsnew-version-badge" id="whatsNewVersionBadge">🚀 v4.0.0 업데이트</span>
           <h3 style="margin: 0;">새로운 기능 & 개선 안내</h3>
         </div>
         <button class="btn-close" id="btnCloseWhatsNew" type="button" aria-label="업데이트 안내 닫기">✕</button>
@@ -928,10 +947,102 @@
     </div>
   </div>
 
+  <!-- Snapshot Zen Lightbox (100vw x 100vh Fullscreen Zoom Viewer - Rule 19) -->
+  <div class="snapshot-lightbox hidden" id="snapshotLightbox" role="dialog" aria-modal="true" aria-label="스냅샷 확대 보기">
+    <div class="lightbox-topbar">
+      <div class="lightbox-meta">
+        <span id="lightboxCounter" class="lightbox-counter">1 / 1</span>
+        <span id="lightboxCaption" class="lightbox-caption">회로도 스냅샷</span>
+      </div>
+      <div class="lightbox-controls">
+        <button type="button" class="btn btn-outline-sm lightbox-ctrl-btn" id="lightboxZoomBtn">🔍 2배 확대</button>
+        <button type="button" class="btn btn-outline-sm lightbox-ctrl-btn" id="btnExitLightbox">⤢ 닫기 (ESC)</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightboxStage">
+      <button type="button" class="lightbox-nav-btn lightbox-prev hidden" id="lightboxPrevBtn" aria-label="이전 스냅샷">◀</button>
+      <img id="lightboxImage" class="lightbox-img" src="" alt="스냅샷 확대 이미지">
+      <button type="button" class="lightbox-nav-btn lightbox-next hidden" id="lightboxNextBtn" aria-label="다음 스냅샷">▶</button>
+    </div>
+  </div>
+
+  <!-- Admin Snapshot Question Import Modal (Only for '단민러브', Rule 17 Zero-Cut) -->
+  <div class="modal-overlay hidden" id="adminImportModal">
+    <div class="modal-card glass" style="max-width: 560px; width: 92%;">
+      <div class="modal-header">
+        <h3 style="display: flex; align-items: center; gap: 8px;">
+          <span>🖼️</span> 스냅샷 문제 등록 (관리자)
+        </h3>
+        <button class="btn-close" id="btnCloseAdminImport" type="button" aria-label="닫기">✕</button>
+      </div>
+      <form id="adminImportForm" class="modal-body" style="display: flex; flex-direction: column; gap: 10px;">
+        <div class="form-group">
+          <label for="importSubjectSelect">과목 선택</label>
+          <select id="importSubjectSelect" class="form-input">
+            <option value="1">1. 전기자기학</option>
+            <option value="2">2. 전력공학</option>
+            <option value="3">3. 전기기기</option>
+            <option value="4" selected>4. 회로이론 및 제어공학</option>
+            <option value="5">5. 전기설비기술기준</option>
+            <option value="6">6. 실기 전기설비설계 및 관리</option>
+          </select>
+        </div>
+        <div class="form-group" id="importSubSubjectGroup">
+          <label for="importSubSubjectSelect">4과목 세부 구분</label>
+          <select id="importSubSubjectSelect" class="form-input">
+            <option value="회로이론">회로이론</option>
+            <option value="제어공학">제어공학</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="importSnapshotFile">문제/회로도 스냅샷 이미지 (WebP/PNG/JPG)</label>
+          <input type="file" id="importSnapshotFile" accept="image/webp,image/png,image/jpeg" class="form-input">
+        </div>
+        <div class="form-group">
+          <label for="importQuestionText">문제 본문</label>
+          <textarea id="importQuestionText" rows="3" class="form-input" placeholder="문제 텍스트를 입력하세요" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="importOptionsText">보기 4개 (줄바꿈으로 구분)</label>
+          <textarea id="importOptionsText" rows="4" class="form-input" placeholder="보기 1&#10;보기 2&#10;보기 3&#10;보기 4" required></textarea>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <div class="form-group">
+            <label for="importAnswerSelect">정답 번호</label>
+            <select id="importAnswerSelect" class="form-input">
+              <option value="1">① 1번</option>
+              <option value="2">② 2번</option>
+              <option value="3">③ 3번</option>
+              <option value="4">④ 4번</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="importOriginSelect">출처 구분</label>
+            <select id="importOriginSelect" class="form-input">
+              <option value="cbt_web">국내 웹 CBT</option>
+              <option value="cbt_pdf">기출 PDF 스냅샷</option>
+              <option value="community">커뮤니티 해설</option>
+              <option value="curated">자체 검수</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="importExplanationText">해설 (【공식 출처】/【상세 풀이】/【오답 분석】)</label>
+          <textarea id="importExplanationText" rows="3" class="form-input" placeholder="상세 풀이와 공식을 입력하세요" required></textarea>
+        </div>
+        <div id="adminImportStatus" class="auth-msg hidden"></div>
+        <div class="modal-actions-sticky" style="display: flex; gap: 8px;">
+          <button type="button" class="btn btn-secondary" id="btnCancelAdminImport" style="flex: 1;">취소</button>
+          <button type="submit" class="btn btn-primary" id="btnSubmitAdminImport" style="flex: 2;">스냅샷 업로드 & 등록</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div class="toast hidden" id="appToast">알림 메시지</div>
 
   <!-- App Script -->
-  <script src="/js/app.js?v=3.3.0"></script>
+  <script src="/js/app.js?v=4.0.0"></script>
 </body>
 </html>
