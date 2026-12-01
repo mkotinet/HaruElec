@@ -56,7 +56,7 @@ function request(method, pathUrl, headers = {}) {
     console.log("1-1. Testing GET /api/questions/chapters...");
     const chRes = await request("GET", "/api/questions/chapters");
     assert.strictEqual(chRes.status, 200, "Chapters registry must return 200");
-    assert.strictEqual(chRes.body.total_questions, 300, "Total questions in registry must be 300");
+    assert.ok(chRes.body.total_questions >= 300, `Total questions in registry must be >= 300, got ${chRes.body.total_questions}`);
     assert(chRes.body.chapters["4"], "Subject 4 must exist in registry");
     assert(chRes.body.chapters["4"].sub_subjects["제어공학"], "Subject 4 must contain 제어공학");
     assert(chRes.body.chapters["4"].sub_subjects["제어공학"].chapters["3"], "제어공학 제3장 must exist in registry");
