@@ -57,6 +57,10 @@ async function runTests() {
   fs.mkdirSync(pubTestDir, { recursive: true });
   fs.writeFileSync(pubTestFile, VALID_WEBP);
 
+  const customQuestionsPath = path.join(__dirname, "..", "data", "questions_custom.json");
+  const customSnapshotsDir = path.join(__dirname, "..", "data", "snapshots", "_test_upload");
+  const prevCustomQuestions = fs.existsSync(customQuestionsPath) ? fs.readFileSync(customQuestionsPath, "utf8") : null;
+
   const server = await startServer(TEST_PORT);
   try {
     // 1. Serve WebP from public/snapshots with image/webp MIME and security headers
@@ -92,11 +96,130 @@ async function runTests() {
       assert.strictEqual(q.has_image, true, "has_image=1 filter must only return has_image === true items");
     });
 
-    console.log("✅ Snapshot Storage & Dual Serving Part 1 passed!");
+    // --- Part 2: Admin Snapshot Upload & Question Import ---
+    // 6. Unauthenticated and non-admin upload -> 403
+    const unauthUp = await request("POST", "/api/admin/snapshots/upload", {
+      filename: "_test_upload/fail.webp",
+      dataBase64: VALID_WEBP.toString("base64")
+    });
+    assert.strictEqual(unauthUp.status, 403, `Expected 403 for unauth upload, got ${unauthUp.status}`);
+
+    const normalUser = `snap_user_${Date.now()}`;
+    const regUser = await request("POST", "/api/auth/register", {
+      username: normalUser,
+      password: "user_pass_123!",
+      nickname: "일반수험생"
+    });
+    assert.strictEqual(regUser.status, 200);
+    const nonAdminUp = await request("POST", "/api/admin/snapshots/upload", {
+      filename: "_test_upload/fail2.webp",
+      dataBase64: VALID_WEBP.toString("base64")
+    }, { Authorization: `Bearer ${regUser.data.token}` });
+    assert.strictEqual(nonAdminUp.status, 403, `Expected 403 for non-admin upload, got ${nonAdminUp.status}`);
+
+    // Obtain admin ('단민러브') token
+    let adminToken;
+    const adminReg = await request("POST", "/api/auth/register", {
+      username: "단민러브",
+      password: "admin_password123!",
+      nickname: "단민러브 관리자"
+    });
+    if (adminReg.status === 200) {
+      adminToken = adminReg.data.token;
+    } else {
+      const adminLogin = await request("POST", "/api/auth/login", {
+        username: "단민러브",
+        password: "admin_password123!"
+      });
+      adminToken = adminLogin.data.token;
+    }
+    assert.ok(adminToken, "Admin token required for Task 2 tests");
+
+    // 7. Reject spoofed HTML/SVG bytes claiming .webp
+    const fakeBytes = Buffer.from("<svg onload=alert(1)></svg>", "utf8").toString("base64");
+    const spoofRes = await request("POST", "/api/admin/snapshots/upload", {
+      subdir: "_test_upload",
+      filename: "spoof.webp",
+      dataBase64: fakeBytes
+    }, { Authorization: `Bearer ${adminToken}` });
+    assert.strictEqual(spoofRes.status, 400, `Expected 400 for spoofed image bytes, got ${spoofRes.status}`);
+
+    // 8. Valid WebP upload & GET retrieval from DATA_DIR/snapshots
+    const validUp = await request("POST", "/api/admin/snapshots/upload", {
+      subdir: "_test_upload",
+      filename: "circuit_test.webp",
+      dataBase64: VALID_WEBP.toString("base64")
+    }, { Authorization: `Bearer ${adminToken}` });
+    assert.strictEqual(validUp.status, 200, `Expected 200 for valid admin WebP upload, got ${validUp.status}`);
+    assert.strictEqual(validUp.data.success, true);
+    assert.strictEqual(validUp.data.url, "/snapshots/_test_upload/circuit_test.webp");
+
+    const fetchUploaded = await request("GET", validUp.data.url);
+    assert.strictEqual(fetchUploaded.status, 200);
+    assert.strictEqual(fetchUploaded.headers["content-type"], "image/webp");
+    assert.ok(Buffer.compare(fetchUploaded.buf, VALID_WEBP) === 0);
+
+    // 9. Admin question import & deduplication
+    const sampleQuestion = {
+      id: 99001,
+      subject_id: 4,
+      subject: "회로이론 및 제어공학",
+      sub_subject: "회로이론",
+      chapter_id: 2,
+      chapter_name: "제2장 교류회로 및 페이저",
+      exam_track: "written",
+      level: 3,
+      level_name: "실전/응용",
+      year: "2024년 1회 기출",
+      official_source: "한국산업인력공단 회로이론 출제기준",
+      question: "다음 그림과 같은 RLC 직렬 공진회로 스냅샷 테스트 문항의 공진 임피던스[Ω]는?",
+      options: ["10 Ω", "20 Ω", "30 Ω", "40 Ω"],
+      answer: 1,
+      hint: "공진 시 리액턴스 상쇄",
+      explanation: "【공식 출처】 회로이론\n【상세 풀이】 공진 시 $Z = R = 10\\Omega$ 입니다.\n【오답 분석】 ① [정답] 10 Ω",
+      source_meta: {
+        origin_type: "cbt_web",
+        source_name: "전자문제집 CBT",
+        source_url: "https://www.comcbt.com/xe/kt"
+      },
+      media: {
+        questionImages: [{ url: validUp.data.url, alt: "RLC 회로도" }],
+        optionImages: [null, null, null, null],
+        explanationImages: [{ url: validUp.data.url, alt: "임피던스 도해" }]
+      }
+    };
+
+    const impRes1 = await request("POST", "/api/admin/questions/import", {
+      questions: [sampleQuestion]
+    }, { Authorization: `Bearer ${adminToken}` });
+    assert.strictEqual(impRes1.status, 200, `Expected 200 for import, got ${impRes1.status}: ${impRes1.raw}`);
+    assert.strictEqual(impRes1.data.success, true);
+    assert.strictEqual(impRes1.data.added, 1);
+
+    const byIdsRes = await request("POST", "/api/questions/by-ids", { ids: [99001] });
+    assert.strictEqual(byIdsRes.status, 200);
+    assert.strictEqual(byIdsRes.data.questions.length, 1);
+    assert.strictEqual(byIdsRes.data.questions[0].has_image, true);
+
+    // Duplicate import with same dedupe_hash (different ID) must not duplicate
+    const dupQuestion = { ...sampleQuestion, id: 99002 };
+    const impRes2 = await request("POST", "/api/admin/questions/import", {
+      questions: [dupQuestion]
+    }, { Authorization: `Bearer ${adminToken}` });
+    assert.strictEqual(impRes2.status, 200);
+    assert.strictEqual(impRes2.data.added, 0, "Duplicate dedupe_hash must not add a second question");
+
+    console.log("✅ Snapshot Storage, Admin Upload & Question Import tests passed!");
   } finally {
     server.close();
     try {
       fs.rmSync(pubTestDir, { recursive: true, force: true });
+      fs.rmSync(customSnapshotsDir, { recursive: true, force: true });
+      if (prevCustomQuestions === null) {
+        if (fs.existsSync(customQuestionsPath)) fs.unlinkSync(customQuestionsPath);
+      } else {
+        fs.writeFileSync(customQuestionsPath, prevCustomQuestions, "utf8");
+      }
     } catch (e) {}
   }
 }
