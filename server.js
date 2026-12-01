@@ -21,6 +21,10 @@ const PUSH_SUBS_FILE = path.join(DATA_DIR, "push_subscriptions.json");
 const VAPID_FILE = path.join(DATA_DIR, "vapid_keys.json");
 const RELEASES_DIR = path.resolve(__dirname, "releases");
 const QUESTIONS_FILE = path.join(__dirname, "data", "questions.json");
+const CUSTOM_QUESTIONS_FILE = path.join(DATA_DIR, "questions_custom.json");
+const CUSTOM_SNAPSHOTS_DIR = path.resolve(DATA_DIR, "snapshots");
+const PUBLIC_SNAPSHOTS_DIR = path.resolve(PUBLIC_DIR, "snapshots");
+const ALLOWED_SNAPSHOT_EXTS = new Set([".webp", ".png", ".jpg", ".jpeg"]);
 const VERSION_FILE = path.join(__dirname, "version.json");
 
 // Security headers applied to all HTTP responses
@@ -166,15 +170,77 @@ if (DATA_DIR === PERSISTENT_DIR) {
   }
 }
 
-// Load questions bank
+// Load questions bank (base seed + persistent custom imports)
 let QUESTIONS = [];
-try {
-  if (fs.existsSync(QUESTIONS_FILE)) {
-    QUESTIONS = JSON.parse(fs.readFileSync(QUESTIONS_FILE, "utf8"));
-  }
-} catch (e) {
-  console.error("Failed to load questions.json:", e);
+
+function hasQuestionMedia(q) {
+  if (!q || typeof q !== "object") return false;
+  if (q.has_image === true) return true;
+  const m = q.media;
+  if (!m || typeof m !== "object") return false;
+  return Boolean(
+    (Array.isArray(m.questionImages) && m.questionImages.length > 0) ||
+    (Array.isArray(m.optionImages) && m.optionImages.some(Boolean)) ||
+    m.optionsSheetImage ||
+    m.answerImage ||
+    (Array.isArray(m.explanationImages) && m.explanationImages.length > 0)
+  );
 }
+
+function loadQuestions() {
+  const mergedMap = new Map();
+  const loadList = (filePath) => {
+    try {
+      if (fs.existsSync(filePath)) {
+        const list = JSON.parse(fs.readFileSync(filePath, "utf8"));
+        if (Array.isArray(list)) {
+          for (const item of list) {
+            if (item && Number.isInteger(item.id)) {
+              const normalized = { ...item, has_image: hasQuestionMedia(item) };
+              mergedMap.set(item.id, normalized);
+            }
+          }
+        }
+      }
+    } catch (e) {
+      console.error(`Failed to load questions from ${filePath}:`, e);
+    }
+  };
+  loadList(QUESTIONS_FILE);
+  loadList(CUSTOM_QUESTIONS_FILE);
+  QUESTIONS = Array.from(mergedMap.values()).sort((a, b) => a.id - b.id);
+  return QUESTIONS;
+}
+
+function resolveSnapshotPath(relPath) {
+  if (!relPath || typeof relPath !== "string") return null;
+  let decoded;
+  try {
+    decoded = decodeURIComponent(relPath);
+  } catch (e) {
+    return null;
+  }
+  const cleanRel = decoded.replace(/^\/+/, "");
+  if (!cleanRel || cleanRel.includes("\0") || cleanRel.split(/[\\/]/).includes("..")) {
+    return null;
+  }
+  const ext = path.extname(cleanRel).toLowerCase();
+  if (!ALLOWED_SNAPSHOT_EXTS.has(ext)) {
+    return null;
+  }
+  for (const baseDir of [CUSTOM_SNAPSHOTS_DIR, PUBLIC_SNAPSHOTS_DIR]) {
+    const candidate = path.resolve(baseDir, cleanRel);
+    if (!candidate.startsWith(baseDir + path.sep)) continue;
+    try {
+      if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+        return candidate;
+      }
+    } catch (e) {}
+  }
+  return null;
+}
+
+loadQuestions();
 
 // In-memory / JSON Database helper with mtime caching & atomic writes
 let dbCache = { mtimeMs: -1, data: null };
@@ -733,6 +799,8 @@ const MIME_TYPES = {
   ".webmanifest": "application/manifest+json; charset=utf-8",
   ".png": "image/png",
   ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
   ".svg": "image/svg+xml",
   ".ico": "image/x-icon",
   ".md": "text/markdown; charset=utf-8",
@@ -911,15 +979,41 @@ function createServerHandler() {
         });
       }
 
-      // 3. Practice Questions (Supports subject, sub_subject, chapter, and count filters)
+      // 2-5. Question Bank Sources & Snapshot Summary API (v4.0.0)
+      if (pathname === "/api/questions/sources" && (req.method === "GET" || req.method === "HEAD")) {
+        const byOrigin = {};
+        let withImages = 0;
+        for (const q of QUESTIONS) {
+          if (hasQuestionMedia(q)) withImages++;
+          const origin = (q.source_meta && q.source_meta.origin_type) ? q.source_meta.origin_type : "curated";
+          byOrigin[origin] = (byOrigin[origin] || 0) + 1;
+        }
+        return sendJSON(res, 200, {
+          success: true,
+          total: QUESTIONS.length,
+          withImages,
+          byOrigin
+        });
+      }
+
+      // 3. Practice Questions (Supports subject, sub_subject, chapter, has_image, origin_type, and count filters)
       if (pathname === "/api/questions/practice" && req.method === "GET") {
         const subjectId = parseInt(parsedUrl.searchParams.get("subject") || "0", 10);
         const subSubject = (parsedUrl.searchParams.get("sub_subject") || "").trim();
         const chapterParam = (parsedUrl.searchParams.get("chapter") || "").trim();
         const count = parseInt(parsedUrl.searchParams.get("count") || "10", 10);
         const examTrack = (parsedUrl.searchParams.get("track") || "").trim();
+        const hasImageParam = (parsedUrl.searchParams.get("has_image") || "").trim();
+        const originType = (parsedUrl.searchParams.get("origin_type") || "").trim();
 
         let pool = QUESTIONS;
+
+        if (hasImageParam === "1" || hasImageParam === "true") {
+          pool = pool.filter(q => hasQuestionMedia(q));
+        }
+        if (originType) {
+          pool = pool.filter(q => ((q.source_meta && q.source_meta.origin_type) || "curated") === originType);
+        }
 
         // 1) Subject filter (1~6)
         if (subjectId >= 1 && subjectId <= 6) {
@@ -971,13 +1065,18 @@ function createServerHandler() {
         });
       }
 
-      // 3-2. Question Search (Keyword Search across question, explanation, source, KEC topics)
+      // 3-2. Question Search (Keyword Search across question, explanation, source, KEC topics, plus has_image/origin_type)
       if (pathname === "/api/questions/search" && req.method === "GET") {
         const qParam = (parsedUrl.searchParams.get("q") || "").trim().toLowerCase();
-        if (!qParam) {
+        const hasImageParam = (parsedUrl.searchParams.get("has_image") || "").trim();
+        const originType = (parsedUrl.searchParams.get("origin_type") || "").trim();
+        if (!qParam && hasImageParam !== "1" && hasImageParam !== "true" && !originType) {
           return sendJSON(res, 200, { query: "", total: 0, questions: [] });
         }
         const matched = QUESTIONS.filter(q => {
+          if ((hasImageParam === "1" || hasImageParam === "true") && !hasQuestionMedia(q)) return false;
+          if (originType && ((q.source_meta && q.source_meta.origin_type) || "curated") !== originType) return false;
+          if (!qParam) return true;
           const inQuestion = (q.question || "").toLowerCase().includes(qParam);
           const inExp = (q.explanation || "").toLowerCase().includes(qParam);
           const inSource = (q.official_source || "").toLowerCase().includes(qParam);
@@ -1686,6 +1785,44 @@ function createServerHandler() {
         fs.createReadStream(swPath).pipe(res);
         return;
       }
+    }
+
+    // Snapshot Image Serving (Dual path: DATA_DIR/snapshots -> PUBLIC_DIR/snapshots)
+    if (pathname.startsWith("/snapshots/")) {
+      const relPath = pathname.substring("/snapshots/".length);
+      let decodedRel = "";
+      try {
+        decodedRel = decodeURIComponent(relPath).replace(/^\/+/, "");
+      } catch (e) {
+        res.writeHead(403, SECURITY_HEADERS);
+        res.end("Forbidden");
+        return;
+      }
+      const ext = path.extname(decodedRel).toLowerCase();
+      if (!decodedRel || decodedRel.includes("\0") || decodedRel.split(/[\\/]/).includes("..") || !ALLOWED_SNAPSHOT_EXTS.has(ext)) {
+        res.writeHead(403, SECURITY_HEADERS);
+        res.end("Forbidden");
+        return;
+      }
+      const resolvedSnapshot = resolveSnapshotPath(relPath);
+      if (!resolvedSnapshot) {
+        res.writeHead(404, { ...SECURITY_HEADERS, "Content-Type": "text/plain; charset=utf-8" });
+        res.end("Snapshot Not Found");
+        return;
+      }
+      const snapStat = fs.statSync(resolvedSnapshot);
+      res.writeHead(200, {
+        ...SECURITY_HEADERS,
+        "Content-Type": MIME_TYPES[ext] || "application/octet-stream",
+        "Content-Length": snapStat.size,
+        "Cache-Control": "public, max-age=604800"
+      });
+      if (req.method === "HEAD") {
+        res.end();
+        return;
+      }
+      fs.createReadStream(resolvedSnapshot).pipe(res);
+      return;
     }
 
     // Block direct access to sensitive internal paths & dotfiles (403 Forbidden)
