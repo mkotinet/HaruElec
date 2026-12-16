@@ -1,17 +1,17 @@
-# Graph Report - HaruElec  (2026-12-01)
+# Graph Report - HaruElec  (2026-12-17)
 
 ## Corpus Check
-- 56 files · ~164,197 words
+- 58 files · ~172,721 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 9 file(s) not represented in the graph (top: .apk 3, .ipa 3, (none) 2)
 
 ## Summary
-- 707 nodes · 1191 edges · 42 communities (35 shown, 7 thin omitted)
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 55 edges (avg confidence: 0.85)
+- 749 nodes · 1263 edges · 42 communities (35 shown, 7 thin omitted)
+- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 57 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `df3f51c7`
+- Built from commit: `e313049a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -42,33 +42,33 @@
 - sw.js
 - atomicWriteJSON
 - getDailyQuestions
-- startServer
+- messages_api.test.js
 - snapshot_media_shuffle.test.js
-- version_check.test.js
+- ai_daily_ui.test.js
 - qnet_public_api.js
 - snapshot_storage.test.js
 - snapshot_ui_security.test.js
 - audit_logs.test.js
 - persistent_auth.test.js
 - server.test.js
-- lucky_box.test.js
-- collector_pipeline.test.js
+- ai_daily_api.test.js
+- pwa_manifest_sw.test.js
 - openSnapshotLightbox
-- ref_assert
+- startServer
 - leaderboard_rounds.test.js
 - getQNetSchedule
 
 ## God Nodes (most connected - your core abstractions)
-1. `initEvents()` - 51 edges
-2. `createServerHandler()` - 34 edges
+1. `initEvents()` - 53 edges
+2. `createServerHandler()` - 37 edges
 3. `showToast()` - 30 edges
-4. `startServer()` - 22 edges
-5. `updateItemUI()` - 20 edges
+4. `startServer()` - 24 edges
+5. `updateItemUI()` - 21 edges
 6. `saveLocalState()` - 19 edges
 7. `init()` - 18 edges
-8. `saveActiveQuizSession()` - 17 edges
-9. `renderQuestion()` - 16 edges
-10. `escapeHtml()` - 13 edges
+8. `saveActiveQuizSession()` - 18 edges
+9. `renderQuestion()` - 18 edges
+10. `switchMode()` - 14 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `runTests()` --calls--> `escapeHtml()`  [EXTRACTED]
@@ -76,11 +76,11 @@
 - `runTests()` --calls--> `selectUnsolvedFirstQuestions()`  [EXTRACTED]
   tests/unsolved_priority.test.js → public/js/app.js
 - `runTests()` --calls--> `startServer()`  [EXTRACTED]
+  tests/ai_daily_api.test.js → server.js
+- `runTests()` --calls--> `startServer()`  [EXTRACTED]
   tests/audit_logs.test.js → server.js
 - `runTests()` --calls--> `startServer()`  [EXTRACTED]
   tests/leaderboard_rounds.test.js → server.js
-- `runTests()` --calls--> `startServer()`  [EXTRACTED]
-  tests/level_quiz.test.js → server.js
 
 ## Import Cycles
 - None detected.
@@ -88,12 +88,12 @@
 ## Communities (42 total, 7 thin omitted)
 
 ### Community 0 - "server.js"
-Cohesion: 0.06
-Nodes (33): ALLOWED_CORS_ORIGINS, ALLOWED_ORIGIN_TYPES, ALLOWED_SNAPSHOT_EXTS, authRateMap, crypto, CUSTOM_QUESTIONS_FILE, CUSTOM_SNAPSHOTS_DIR, DB_FILE (+25 more)
+Cohesion: 0.05
+Nodes (35): AI_ASSISTANT_META, AI_DAILY_SETS_FILE, ALLOWED_CORS_ORIGINS, ALLOWED_ORIGIN_TYPES, ALLOWED_SNAPSHOT_EXTS, authRateMap, crypto, CUSTOM_QUESTIONS_FILE (+27 more)
 
 ### Community 1 - "app.js"
 Cohesion: 0.09
-Nodes (71): apply5050ToCurrentOptions(), checkAppVersionUpdate(), checkDateTransition(), checkUnreadMessages(), checkWhatsNewPopup(), clearActiveQuizSession(), escapeHtml(), fetchWrongQuestionDetails() (+63 more)
+Nodes (75): apply5050ToCurrentOptions(), checkAppVersionUpdate(), checkDateTransition(), checkUnreadMessages(), checkWhatsNewPopup(), claimAiDailyCompletionReward(), clearActiveQuizSession(), escapeHtml() (+67 more)
 
 ### Community 2 - "build_questions.js"
 Cohesion: 0.18
@@ -116,8 +116,8 @@ Cohesion: 0.01
 Nodes (9): closeLuckyBox(), closeSnapshotLightbox(), dismissWhatsNewPopup(), loadChapterRegistry(), loadLocalState(), loadQNetSchedule(), loadRecipientOptions(), unlockAudio() (+1 more)
 
 ### Community 8 - "merge_question_bank.js"
-Cohesion: 0.21
-Nodes (13): ALLOWED_ORIGINS, collectReferencedSnapshotUrls(), computeDedupeHash(), crypto, detectMediaFlag(), FORBIDDEN_FOREIGN_STANDARDS, fs, LEVEL_NAMES (+5 more)
+Cohesion: 0.11
+Nodes (23): ALLOWED_ORIGINS, collectReferencedSnapshotUrls(), computeDedupeHash(), crypto, detectMediaFlag(), FORBIDDEN_FOREIGN_STANDARDS, fs, LEVEL_NAMES (+15 more)
 
 ### Community 9 - "playTone"
 Cohesion: 0.40
@@ -128,12 +128,12 @@ Cohesion: 0.06
 Nodes (19): allQuestions, fs, levelNames, outPath, path, sub1, sub2, sub3 (+11 more)
 
 ### Community 11 - "ref_assert"
-Cohesion: 0.22
-Nodes (15): awardShieldForConsecutivePerfect(), processShieldDecision(), useItem2xLogic(), useItem5050Logic(), useItemCloverLogic(), useItemHeartLogic(), useItemHintLogic(), useItemMagnetLogic() (+7 more)
+Cohesion: 0.09
+Nodes (26): awardShieldForConsecutivePerfect(), isServerVersionNewer(), processShieldDecision(), rollLuckyBoxReward(), selectUnsolvedFirstQuestions(), shuffleArray(), useItem2xLogic(), useItem5050Logic() (+18 more)
 
 ### Community 12 - "createServerHandler"
-Cohesion: 0.11
-Nodes (20): authenticate(), checkAuthRateLimit(), computeDedupeHash(), createServerHandler(), detectImageFormat(), escapeHtmlServer(), generateToken(), getChapterRegistry() (+12 more)
+Cohesion: 0.09
+Nodes (25): authenticate(), checkAuthRateLimit(), computeDedupeHash(), createServerHandler(), detectImageFormat(), escapeHtmlServer(), generateToken(), getChapterRegistry() (+17 more)
 
 ### Community 13 - "manifest.json"
 Cohesion: 0.14
@@ -164,24 +164,24 @@ Cohesion: 0.21
 Nodes (11): mergeServerUserIntoState(), hashPassword(), hashPasswordLegacy(), verifyPassword(), assert, crypto, fs, http (+3 more)
 
 ### Community 24 - "atomicWriteJSON"
-Cohesion: 0.25
-Nodes (8): atomicWriteJSON(), getKSTTime(), loadLogs(), recordAccessLog(), saveDB(), saveLogs(), saveMessages(), savePushSubscriptions()
+Cohesion: 0.33
+Nodes (6): atomicWriteJSON(), saveAiDailySets(), saveDB(), saveLogs(), saveMessages(), savePushSubscriptions()
 
 ### Community 25 - "getDailyQuestions"
 Cohesion: 0.67
 Nodes (4): getDailyQuestions(), getDaySeed(), getLevelQuestions(), seededShuffle()
 
-### Community 26 - "startServer"
-Cohesion: 0.25
-Nodes (9): startServer(), assert, http, request(), runTests(), assert, http, request() (+1 more)
+### Community 26 - "messages_api.test.js"
+Cohesion: 0.50
+Nodes (4): assert, http, request(), runTests()
 
 ### Community 27 - "snapshot_media_shuffle.test.js"
 Cohesion: 0.20
 Nodes (9): appJsCode, assert, fn, fs, imgQ, lockedQ, path, positions (+1 more)
 
-### Community 28 - "version_check.test.js"
-Cohesion: 0.67
-Nodes (3): isServerVersionNewer(), assert, runTests()
+### Community 28 - "ai_daily_ui.test.js"
+Cohesion: 0.11
+Nodes (17): aiHintRes, aiOriginHintRes, assert, firstClaim, fs, indexHtml, mockAiState, mockAiStateWithItems (+9 more)
 
 ### Community 29 - "qnet_public_api.js"
 Cohesion: 0.29
@@ -207,21 +207,21 @@ Nodes (6): assert, fs, http, path, request(), runTests()
 Cohesion: 0.38
 Nodes (4): assert, http, request(), runTests()
 
-### Community 35 - "lucky_box.test.js"
-Cohesion: 0.40
-Nodes (4): rollLuckyBoxReward(), assert, mockStorage, runTests()
+### Community 35 - "ai_daily_api.test.js"
+Cohesion: 0.32
+Nodes (7): assert, fs, http, makeSampleTrioQuestions(), path, request(), runTests()
 
-### Community 36 - "collector_pipeline.test.js"
-Cohesion: 0.18
-Nodes (10): assert, egoCollectorSrc, existingSnapFile, foreignRes, fs, normA, normB, path (+2 more)
+### Community 36 - "pwa_manifest_sw.test.js"
+Cohesion: 0.50
+Nodes (4): assert, http, request(), runTests()
 
 ### Community 37 - "openSnapshotLightbox"
 Cohesion: 0.50
 Nodes (5): normalizeImageList(), openSnapshotLightbox(), renderMediaGallery(), sanitizeExternalUrl(), updateLightboxView()
 
-### Community 38 - "ref_assert"
-Cohesion: 0.22
-Nodes (8): selectUnsolvedFirstQuestions(), shuffleArray(), assert, http, request(), runTests(), assert, runTests()
+### Community 38 - "startServer"
+Cohesion: 0.47
+Nodes (5): startServer(), assert, http, request(), runTests()
 
 ### Community 39 - "leaderboard_rounds.test.js"
 Cohesion: 0.60
@@ -233,17 +233,17 @@ Nodes (4): assert, http, request(), runTests()
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `startServer()` connect `startServer` to `server.js`, `audit_logs.test.js`, `persistent_auth.test.js`, `ref_http`, `server.test.js`, `ref_assert`, `leaderboard_rounds.test.js`, `createServerHandler`, `security_and_bugfixes.test.js`, `snapshot_storage.test.js`?**
+- **Why does `startServer()` connect `startServer` to `server.js`, `audit_logs.test.js`, `persistent_auth.test.js`, `ref_http`, `ai_daily_api.test.js`, `pwa_manifest_sw.test.js`, `server.test.js`, `leaderboard_rounds.test.js`, `createServerHandler`, `security_and_bugfixes.test.js`, `messages_api.test.js`, `snapshot_storage.test.js`?**
   _High betweenness centrality (0.026) - this node is a cross-community bridge._
 - **Are the 18 inferred relationships involving `initEvents()` (e.g. with `closeLuckyBox()` and `closeSnapshotLightbox()`) actually correct?**
   _`initEvents()` has 18 INFERRED edges - model-reasoned connections that need verification._
 - **Should `server.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.05714285714285714 - nodes in this community are weakly interconnected._
-- **Why does `escapeHtml()` connect `app.js` to `security_and_bugfixes.test.js`, `app.js`?**
-  _High betweenness centrality (0.005) - this node is a cross-community bridge._
-- **Should `app.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.09389671361502347 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05405405405405406 - nodes in this community are weakly interconnected._
 - **Why does `runTests()` connect `server.test.js` to `startServer`?**
   _High betweenness centrality (0.005) - this node is a cross-community bridge._
+- **Should `app.js` be split into smaller, more focused modules?**
+  _Cohesion score 0.08912280701754385 - nodes in this community are weakly interconnected._
+- **Why does `escapeHtml()` connect `app.js` to `security_and_bugfixes.test.js`, `app.js`?**
+  _High betweenness centrality (0.004) - this node is a cross-community bridge._
 - **Should `haruelec` be split into smaller, more focused modules?**
   _Cohesion score 0.08695652173913043 - nodes in this community are weakly interconnected._
