@@ -1295,12 +1295,16 @@ function createServerHandler() {
           });
 
           return sendJSON(res, 200, {
+            ok: true,
             success: true,
             date: dateStr,
+            setDate: dateStr,
             batchId,
             mode,
             added,
+            inserted: added,
             updated,
+            totalInSet: questionIds.length,
             questionIds,
             assistantsSummary,
             totalBank: QUESTIONS.length
