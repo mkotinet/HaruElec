@@ -37,8 +37,9 @@ assert.ok(indexHtml.includes('id="filterHasImageBtn"'), "index.html must contain
 assert.ok(indexHtml.includes('id="searchFilterHasImageBtn"'), "index.html must contain #searchFilterHasImageBtn");
 assert.ok(indexHtml.includes('id="adminImportModal"'), "index.html must contain #adminImportModal");
 assert.ok(indexHtml.includes('id="importSubSubjectSelect"'), "index.html must contain #importSubSubjectSelect");
-assert.ok(indexHtml.includes('style.css?v=4.0.0'), "index.html must load style.css?v=4.0.0");
-assert.ok(indexHtml.includes('app.js?v=4.0.0'), "index.html must load app.js?v=4.0.0");
+const pkgVersion = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "version.json"), "utf8")).version;
+assert.ok(indexHtml.includes(`style.css?v=${pkgVersion}`), `index.html must load style.css?v=${pkgVersion}`);
+assert.ok(indexHtml.includes(`app.js?v=${pkgVersion}`), `index.html must load app.js?v=${pkgVersion}`);
 
 // 3. No unsafe innerHTML interpolation with media or source_meta fields
 assert.ok(!/innerHTML\s*=.*\b(q\.media|img\.alt|img\.caption|source_meta)\b/.test(appJsCode), "Must not interpolate media/source_meta into innerHTML");

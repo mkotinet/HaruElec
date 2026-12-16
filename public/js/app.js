@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const CURRENT_APP_VERSION = "4.0.0";
+  const CURRENT_APP_VERSION = "4.1.0";
 
   // Global HTML Escape Helper (XSS Defense across all dynamic innerHTML sinks)
   function escapeHtml(str) {
@@ -200,7 +200,11 @@
     selectedWrongChapterId: 0,
     chapterRegistry: null,
     subjectStats: {}, // { [subject_id]: { correct: number, total: number } }
-    inboxMessages: []
+    inboxMessages: [],
+    selectedAiAssistant: "all",
+    aiDailySetDate: "",
+    aiDailyMeta: null,
+    aiDailyRewardDates: []
   };
 
   function recordSubjectAnswer(question, isCorrect) {
@@ -318,6 +322,13 @@
     get explanationMediaGallery() { return $("explanationMediaGallery"); },
     get questionSourceAttribution() { return $("questionSourceAttribution"); },
     get filterHasImageBtn() { return $("filterHasImageBtn"); },
+    get aiDailyFilterBar() { return $("aiDailyFilterBar"); },
+    get aiAssistantChips() { return $$("#aiAssistantButtons .ai-assistant-chip"); },
+    get aiDailyMetaInfo() { return $("aiDailyMetaInfo"); },
+    get museHintWrap() { return $("museHintWrap"); },
+    get btnToggleMuseHint() { return $("btnToggleMuseHint"); },
+    get museHintToggleLabel() { return $("museHintToggleLabel"); },
+    get museHintBody() { return $("museHintBody"); },
     get searchFilterHasImageBtn() { return $("searchFilterHasImageBtn"); },
     get snapshotLightbox() { return $("snapshotLightbox"); },
     get lightboxImage() { return $("lightboxImage"); },
@@ -544,6 +555,9 @@
         if (typeof data.shieldCount === "number") state.shieldCount = Math.min(2, Math.max(0, data.shieldCount));
         if (typeof data.consecutivePerfectRounds === "number") state.consecutivePerfectRounds = data.consecutivePerfectRounds;
         if (data.items) state.items = { ...state.items, ...data.items };
+        if (Array.isArray(data.aiDailyRewardDates)) {
+          state.aiDailyRewardDates = data.aiDailyRewardDates.slice(-90);
+        }
         if (data.user) state.user = data.user;
       }
     } catch (e) {
@@ -572,6 +586,7 @@
         shieldCount: Math.min(2, Math.max(0, state.shieldCount || 0)),
         consecutivePerfectRounds: state.consecutivePerfectRounds || 0,
         items: state.items || { eraser5050: 2, heart: 2, booster2x: 2, hint: 2, clover: 1, timemachine: 1, magnet: 1 },
+        aiDailyRewardDates: Array.isArray(state.aiDailyRewardDates) ? state.aiDailyRewardDates.slice(-90) : [],
         user: state.user
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
@@ -595,6 +610,8 @@
       selectedChapterId: customState.selectedChapterId || 0,
       examTrack: customState.examTrack || "written",
       selectedLevel: customState.selectedLevel || 1,
+      selectedAiAssistant: customState.selectedAiAssistant || "all",
+      aiDailySetDate: customState.aiDailySetDate || "",
       currentRound: customState.currentRound || 1,
       currentIndex: customState.currentIndex || 0,
       questions: customState.questions,
@@ -656,6 +673,12 @@
       }
       if (typeof session.selectedLevel === "number") {
         targetState.selectedLevel = session.selectedLevel;
+      }
+      if (typeof session.selectedAiAssistant === "string") {
+        targetState.selectedAiAssistant = session.selectedAiAssistant || "all";
+      }
+      if (typeof session.aiDailySetDate === "string") {
+        targetState.aiDailySetDate = session.aiDailySetDate;
       }
       targetState.currentRound = session.currentRound || 1;
       targetState.currentIndex = session.currentIndex || 0;
@@ -805,13 +828,49 @@
     return { success: true, remaining: targetState.items.booster2x };
   }
 
+  const AI_ORIGIN_TYPES = new Set(["ai_muse", "ai_pickle", "ai_bird"]);
+
+  function isFreeHintQuestion(question, mode = state.mode) {
+    if (!question) return false;
+    if (question.free_hint === true) return true;
+    const originType = question.source_meta && question.source_meta.origin_type;
+    if (originType && AI_ORIGIN_TYPES.has(originType)) return true;
+    return mode === "ai_daily";
+  }
+
+  function claimAiDailyCompletionReward(targetState, setDate, score, multiplier = 1) {
+    if (!targetState) return { alreadyClaimed: false, pointsAdded: 0 };
+    if (!Array.isArray(targetState.aiDailyRewardDates)) {
+      targetState.aiDailyRewardDates = [];
+    }
+    const key = String(setDate || targetState.todayDateStr || getKSTDateString());
+    if (targetState.aiDailyRewardDates.includes(key)) {
+      return { alreadyClaimed: true, pointsAdded: 0 };
+    }
+    const mult = Math.max(1, Number(multiplier) || 1);
+    const pointsAdded = Math.max(0, Math.round((Number(score) || 0) * mult));
+    targetState.totalPoints = (targetState.totalPoints || 0) + pointsAdded;
+    targetState.aiDailyRewardDates.push(key);
+    if (targetState.aiDailyRewardDates.length > 90) {
+      targetState.aiDailyRewardDates = targetState.aiDailyRewardDates.slice(-90);
+    }
+    return { alreadyClaimed: false, pointsAdded };
+  }
+
   function useItemHintLogic(question, targetState = state) {
+    const mode = (targetState && targetState.mode) || state.mode;
+    const hintText = question?.hint || (question?.explanation ? question.explanation.slice(0, 120) + "..." : "핵심 공식 및 원리를 적용하세요.");
+    if (isFreeHintQuestion(question, mode)) {
+      const remaining = (targetState && targetState.items && typeof targetState.items.hint === "number")
+        ? targetState.items.hint
+        : 0;
+      return { success: true, free: true, hint: hintText, remaining };
+    }
     if (!targetState.items || targetState.items.hint <= 0) {
       return { success: false, reason: "NO_ITEM" };
     }
     targetState.items.hint = Math.max(0, targetState.items.hint - 1);
-    const hintText = question?.hint || (question?.explanation ? question.explanation.slice(0, 120) + "..." : "핵심 공식 및 원리를 적용하세요.");
-    return { success: true, hint: hintText, remaining: targetState.items.hint };
+    return { success: true, free: false, hint: hintText, remaining: targetState.items.hint };
   }
 
   function useItemCloverLogic(question, targetState = state) {
@@ -1125,9 +1184,26 @@
     showToast("🚀 2배 부스터 가동! 이번 라운드 포인트 2배 적립!");
   }
 
+  function toggleMuseHint(forceOpen = null) {
+    if (!DOM.museHintWrap || !DOM.museHintBody || !DOM.btnToggleMuseHint) return;
+    const isCurrentlyHidden = DOM.museHintBody.classList.contains("hidden");
+    const shouldOpen = forceOpen === null ? isCurrentlyHidden : Boolean(forceOpen);
+    DOM.museHintBody.classList.toggle("hidden", !shouldOpen);
+    DOM.btnToggleMuseHint.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+    DOM.museHintWrap.classList.toggle("open", shouldOpen);
+    if (shouldOpen) {
+      renderMath(DOM.museHintBody);
+    }
+  }
+
   function useItemHint() {
     const q = state.questions[state.currentIndex];
     if (!q) return;
+    if (isFreeHintQuestion(q, state.mode)) {
+      toggleMuseHint(true);
+      showToast("💡 AI 3비서 문항은 무료 힌트로 바로 확인할 수 있습니다! (공식 계측기 미차감)");
+      return;
+    }
     const res = useItemHintLogic(q, state);
     if (!res.success) {
       showToast("남은 공식 계측기(힌트) 아이템이 없습니다!");
@@ -1588,6 +1664,54 @@
     }
   }
 
+  // Load AI Trio Daily 5 Questions (Muse / Pickle / Bird)
+  async function loadAiDailyQuestions(assistant = state.selectedAiAssistant || "all") {
+    try {
+      const normalized = ["all", "muse", "pickle", "bird"].includes(assistant) ? assistant : "all";
+      state.selectedAiAssistant = normalized;
+      if (DOM.aiAssistantChips) {
+        DOM.aiAssistantChips.forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.assistant === normalized);
+        });
+      }
+      const roundBadge = document.getElementById("quizRoundBadge");
+      if (roundBadge) {
+        roundBadge.textContent = "🤖 AI 3비서 신작 5제";
+        roundBadge.classList.remove("hidden");
+      }
+      if (DOM.questionText) {
+        DOM.questionText.textContent = "뮤즈·피클·버드 3비서의 오늘의 전기기사 신작 5제를 불러오는 중입니다...";
+      }
+      const res = await fetch(`/api/questions/ai-daily?date=${encodeURIComponent(state.todayDateStr)}&assistant=${encodeURIComponent(normalized)}`);
+      const data = await res.json();
+      state.aiDailyMeta = data;
+      state.aiDailySetDate = data.setDate || data.date || state.todayDateStr;
+
+      if (DOM.aiDailyMetaInfo) {
+        if (!data.questions || data.questions.length === 0) {
+          DOM.aiDailyMetaInfo.textContent = "아직 오늘의 AI 신작 5제가 도착하지 않았습니다. 매일 오전 03:00(KST) 뮤즈·피클·버드 3비서가 자동 출제합니다.";
+        } else if (data.isLatestFallback) {
+          DOM.aiDailyMetaInfo.textContent = `📅 최근 출제 세트 (${data.setDate}) · 총 ${data.total}문항 · 매일 03:00 KST 자동 갱신 · 무료 힌트 포함`;
+        } else {
+          DOM.aiDailyMetaInfo.textContent = `📅 ${data.setDate} 새벽 03:00 KST 출제 · 총 ${data.total}문항 · 뮤즈·피클·버드 3비서 무료 힌트 포함`;
+        }
+      }
+
+      const rawList = Array.isArray(data.questions) ? data.questions : [];
+      state.questions = rawList.map(q => shuffleQuestionOptions(q));
+      state.currentIndex = 0;
+      state.userAnswers = {};
+      renderQuestion();
+      updateItemUI();
+      updateShieldBadge();
+      if (state.questions.length > 0) {
+        saveActiveQuizSession();
+      }
+    } catch (e) {
+      if (DOM.questionText) DOM.questionText.textContent = "AI 신작 5제를 불러오지 못했습니다. 네트워크를 확인해주세요.";
+    }
+  }
+
   // Load Level-Graduated Questions (1~5 Level Daily Challenge)
   async function loadLevelQuestions(level = 1, round = 1) {
     try {
@@ -2024,7 +2148,16 @@
     cbt_pdf: "기출 PDF",
     community: "커뮤니티 해설",
     public_api: "공공 API",
-    curated: "핵심 기출"
+    curated: "핵심 기출",
+    ai_muse: "📘 뮤즈 출제",
+    ai_pickle: "📙 피클 출제",
+    ai_bird: "🦜 버드 출제"
+  };
+
+  const AI_HINT_BUTTON_LABELS = {
+    ai_muse: "💡 뮤즈의 힌트 보기",
+    ai_pickle: "💡 피클의 힌트 보기",
+    ai_bird: "💡 버드의 힌트 보기"
   };
 
   function normalizeImageList(input) {
@@ -2143,6 +2276,7 @@
       if (DOM.explanationBox) DOM.explanationBox.classList.add("hidden");
       if (DOM.questionSnapshotBadge) DOM.questionSnapshotBadge.classList.add("hidden");
       if (DOM.questionOriginBadge) DOM.questionOriginBadge.classList.add("hidden");
+      if (DOM.museHintWrap) DOM.museHintWrap.classList.add("hidden");
       if (DOM.questionSourceAttribution) DOM.questionSourceAttribution.classList.add("hidden");
       return;
     }
@@ -2188,8 +2322,12 @@
     }
     if (DOM.questionOriginBadge) {
       const originKey = (q.source_meta && q.source_meta.origin_type) || "";
+      DOM.questionOriginBadge.classList.remove("origin-ai-muse", "origin-ai-pickle", "origin-ai-bird");
       if (originKey && ORIGIN_LABELS[originKey]) {
         DOM.questionOriginBadge.textContent = ORIGIN_LABELS[originKey];
+        if (originKey === "ai_muse") DOM.questionOriginBadge.classList.add("origin-ai-muse");
+        else if (originKey === "ai_pickle") DOM.questionOriginBadge.classList.add("origin-ai-pickle");
+        else if (originKey === "ai_bird") DOM.questionOriginBadge.classList.add("origin-ai-bird");
         DOM.questionOriginBadge.classList.remove("hidden");
       } else {
         DOM.questionOriginBadge.classList.add("hidden");
@@ -2209,6 +2347,27 @@
       renderMath(DOM.questionText);
     }
     renderMediaGallery(DOM.questionMediaGallery, media ? media.questionImages : null, { defaultCaption: "문제 그림/회로도 스냅샷" });
+
+    // Zero-Cost Muse-Style Coaching Hint Toggle (AI Trio / free_hint questions)
+    if (DOM.museHintWrap && DOM.museHintBody && DOM.btnToggleMuseHint) {
+      const showFreeHint = isFreeHintQuestion(q, state.mode) && Boolean(q.hint && String(q.hint).trim());
+      if (showFreeHint) {
+        const originKey = (q.source_meta && q.source_meta.origin_type) || "";
+        if (DOM.museHintToggleLabel) {
+          DOM.museHintToggleLabel.textContent = AI_HINT_BUTTON_LABELS[originKey] || "💡 뮤즈의 힌트 보기";
+        }
+        DOM.museHintBody.textContent = String(q.hint).trim();
+        DOM.museHintBody.classList.add("hidden");
+        DOM.btnToggleMuseHint.setAttribute("aria-expanded", "false");
+        DOM.museHintWrap.classList.remove("open", "hidden");
+      } else {
+        DOM.museHintBody.textContent = "";
+        DOM.museHintBody.classList.add("hidden");
+        DOM.btnToggleMuseHint.setAttribute("aria-expanded", "false");
+        DOM.museHintWrap.classList.remove("open");
+        DOM.museHintWrap.classList.add("hidden");
+      }
+    }
 
     // Options (Built with textContent to safely render < / > math inequalities and prevent XSS)
     if (DOM.optionsList) {
@@ -2552,6 +2711,50 @@
       updateItemUI();
       updateShieldBadge();
       updateDashboardStats();
+    } else if (state.mode === "ai_daily") {
+      if (nextRoundBtn) nextRoundBtn.classList.add("hidden");
+      if (DOM.shieldDecisionBox) DOM.shieldDecisionBox.classList.add("hidden");
+
+      if (state.lastAttendance !== state.todayDateStr) {
+        state.streak = (state.streak || 0) + 1;
+        state.lastAttendance = state.todayDateStr;
+        showToast(`🎉 오늘 출석 번개 도장 완료! (${state.streak}일 연속)`);
+      }
+
+      const setDate = state.aiDailySetDate || state.todayDateStr;
+      state.history.push({
+        date: state.todayDateStr,
+        mode: "ai_daily",
+        aiSetDate: setDate,
+        assistant: state.selectedAiAssistant || "all",
+        track: "written",
+        round: 1,
+        score,
+        total,
+        correctCount,
+        timestamp: new Date().toISOString()
+      });
+
+      const rewardRes = claimAiDailyCompletionReward(state, setDate, score, multiplier);
+      state.todayScore = Math.max(state.todayScore || 0, score);
+
+      if (DOM.resultTitle) DOM.resultTitle.textContent = "🤖 AI 3비서 신작 5제 완료!";
+      if (DOM.resultSubtitle) {
+        DOM.resultSubtitle.textContent = rewardRes.alreadyClaimed
+          ? `${setDate} 세트는 이미 포인트를 적립하셨습니다. 복습으로 실력을 다져 보세요!`
+          : `뮤즈·피클·버드 3비서 신작 5제 완주! (+${rewardRes.pointsAdded}P 적립)`;
+      }
+
+      state.pointMultiplier = 1;
+      state.activeItemHeart = false;
+      state.activeItemMagnet = false;
+      state.activeItem5050Indices = [];
+      hideActiveItemBanner();
+      updateItemUI();
+      updateDashboardStats();
+      clearActiveQuizSession();
+      saveLocalState();
+      syncWithServer("AI_DAILY_FINISH", { setDate, assistant: state.selectedAiAssistant || "all", score });
     } else {
       if (nextRoundBtn) nextRoundBtn.classList.add("hidden");
       if (DOM.shieldDecisionBox) DOM.shieldDecisionBox.classList.add("hidden");
@@ -2582,6 +2785,7 @@
 
     if (newMode === "leaderboard") {
       if (DOM.subjectFilterBar) DOM.subjectFilterBar.classList.add("hidden");
+      if (DOM.aiDailyFilterBar) DOM.aiDailyFilterBar.classList.add("hidden");
       if (DOM.wrongFilterBar) DOM.wrongFilterBar.classList.add("hidden");
       if (DOM.searchBarWrap) DOM.searchBarWrap.classList.add("hidden");
       if (DOM.quizSection) DOM.quizSection.classList.add("hidden");
@@ -2593,6 +2797,7 @@
 
     if (newMode === "stats") {
       if (DOM.subjectFilterBar) DOM.subjectFilterBar.classList.add("hidden");
+      if (DOM.aiDailyFilterBar) DOM.aiDailyFilterBar.classList.add("hidden");
       if (DOM.wrongFilterBar) DOM.wrongFilterBar.classList.add("hidden");
       if (DOM.searchBarWrap) DOM.searchBarWrap.classList.add("hidden");
       if (DOM.quizSection) DOM.quizSection.classList.add("hidden");
@@ -2607,13 +2812,21 @@
 
     if (newMode === "daily") {
       if (DOM.subjectFilterBar) DOM.subjectFilterBar.classList.add("hidden");
+      if (DOM.aiDailyFilterBar) DOM.aiDailyFilterBar.classList.add("hidden");
       if (DOM.wrongFilterBar) DOM.wrongFilterBar.classList.add("hidden");
       if (DOM.searchBarWrap) DOM.searchBarWrap.classList.add("hidden");
       if (!skipLoad) loadDailyQuestions(state.currentRound || 1);
+    } else if (newMode === "ai_daily") {
+      if (DOM.subjectFilterBar) DOM.subjectFilterBar.classList.add("hidden");
+      if (DOM.aiDailyFilterBar) DOM.aiDailyFilterBar.classList.remove("hidden");
+      if (DOM.wrongFilterBar) DOM.wrongFilterBar.classList.add("hidden");
+      if (DOM.searchBarWrap) DOM.searchBarWrap.classList.add("hidden");
+      if (!skipLoad) loadAiDailyQuestions(state.selectedAiAssistant || "all");
     } else if (newMode === "practice") {
       const roundBadge = document.getElementById("quizRoundBadge");
       if (roundBadge) roundBadge.classList.add("hidden");
       if (DOM.subjectFilterBar) DOM.subjectFilterBar.classList.remove("hidden");
+      if (DOM.aiDailyFilterBar) DOM.aiDailyFilterBar.classList.add("hidden");
       if (DOM.wrongFilterBar) DOM.wrongFilterBar.classList.add("hidden");
       if (DOM.searchBarWrap) DOM.searchBarWrap.classList.add("hidden");
       updatePracticeFilterUI();
@@ -2622,6 +2835,7 @@
       const roundBadge = document.getElementById("quizRoundBadge");
       if (roundBadge) roundBadge.classList.add("hidden");
       if (DOM.subjectFilterBar) DOM.subjectFilterBar.classList.add("hidden");
+      if (DOM.aiDailyFilterBar) DOM.aiDailyFilterBar.classList.add("hidden");
       if (DOM.wrongFilterBar) DOM.wrongFilterBar.classList.add("hidden");
       if (DOM.searchBarWrap) DOM.searchBarWrap.classList.add("hidden");
       if (!skipLoad) loadKecQuestions();
@@ -2629,6 +2843,7 @@
       const roundBadge = document.getElementById("quizRoundBadge");
       if (roundBadge) roundBadge.classList.add("hidden");
       if (DOM.subjectFilterBar) DOM.subjectFilterBar.classList.add("hidden");
+      if (DOM.aiDailyFilterBar) DOM.aiDailyFilterBar.classList.add("hidden");
       if (DOM.wrongFilterBar) DOM.wrongFilterBar.classList.add("hidden");
       if (DOM.searchBarWrap) DOM.searchBarWrap.classList.remove("hidden");
       if (!skipLoad) {
@@ -2642,6 +2857,7 @@
       const roundBadge = document.getElementById("quizRoundBadge");
       if (roundBadge) roundBadge.classList.add("hidden");
       if (DOM.subjectFilterBar) DOM.subjectFilterBar.classList.add("hidden");
+      if (DOM.aiDailyFilterBar) DOM.aiDailyFilterBar.classList.add("hidden");
       if (DOM.wrongFilterBar) DOM.wrongFilterBar.classList.remove("hidden");
       if (DOM.searchBarWrap) DOM.searchBarWrap.classList.add("hidden");
       if (!skipLoad) loadWrongQuestions();
@@ -2649,6 +2865,7 @@
       const roundBadge = document.getElementById("quizRoundBadge");
       if (roundBadge) roundBadge.classList.add("hidden");
       if (DOM.subjectFilterBar) DOM.subjectFilterBar.classList.add("hidden");
+      if (DOM.aiDailyFilterBar) DOM.aiDailyFilterBar.classList.add("hidden");
       if (DOM.wrongFilterBar) DOM.wrongFilterBar.classList.add("hidden");
       if (DOM.searchBarWrap) DOM.searchBarWrap.classList.add("hidden");
       if (!skipModal && DOM.modalLevelSelect) {
@@ -3518,8 +3735,28 @@
     }
 
     // Result Actions
-    if (DOM.restartDailyBtn) DOM.restartDailyBtn.addEventListener("click", () => switchMode("daily"));
+    if (DOM.restartDailyBtn) {
+      DOM.restartDailyBtn.addEventListener("click", () => {
+        if (state.mode === "ai_daily") switchMode("ai_daily");
+        else switchMode("daily");
+      });
+    }
     if (DOM.reviewWrongBtn) DOM.reviewWrongBtn.addEventListener("click", () => switchMode("wrong"));
+
+    // AI Trio Assistant Filter Chips & Free Muse Hint Toggle
+    if (DOM.aiAssistantChips && DOM.aiAssistantChips.length > 0) {
+      DOM.aiAssistantChips.forEach(chip => {
+        chip.addEventListener("click", () => {
+          const targetAssistant = chip.dataset.assistant || "all";
+          loadAiDailyQuestions(targetAssistant);
+        });
+      });
+    }
+    if (DOM.btnToggleMuseHint) {
+      DOM.btnToggleMuseHint.addEventListener("click", () => {
+        toggleMuseHint();
+      });
+    }
 
     // Reload page manual button
     if (DOM.btnReloadPage) {
@@ -4071,6 +4308,8 @@
       useItemHeartLogic,
       useItem2xLogic,
       useItemHintLogic,
+      isFreeHintQuestion,
+      claimAiDailyCompletionReward,
       useItemCloverLogic,
       useItemTimemachineLogic,
       useItemMagnetLogic,

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="app-version" content="4.0.0">
+  <meta name="app-version" content="4.1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>⚡ 하루전기 (Haru Elec) - 전기기사 필기 & 실기 10문제 CBT</title>
   <meta name="description" content="매일 10문제로 완성하는 전기기사 필기 & 실기 CBT 문제은행, KEC 해설 및 수험생 응원 메시지">
@@ -31,7 +31,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- App Stylesheet -->
-  <link rel="stylesheet" href="/css/style.css?v=4.0.0">
+  <link rel="stylesheet" href="/css/style.css?v=4.1.0">
 </head>
 <body>
   <!-- Header (Mobile Responsive & Zero-Overflow Layout) -->
@@ -185,6 +185,9 @@
       <button class="mode-tab active" data-mode="daily">
         <span class="tab-icon">⚡</span> 오늘의 10문제
       </button>
+      <button class="mode-tab" data-mode="ai_daily" id="tabModeAiDaily">
+        <span class="tab-icon">🤖</span> AI 신작 5제
+      </button>
       <button class="mode-tab" data-mode="level" id="tabModeLevel">
         <span class="tab-icon">🎓</span> 난이도별 5제
       </button>
@@ -245,6 +248,22 @@
       <div class="snapshot-filter-row">
         <span class="sub-filter-label">🖼️ 문항 유형:</span>
         <button class="sub-chip" id="filterHasImageBtn" type="button" aria-pressed="false">🖼️ 이미지·도면 포함만</button>
+      </div>
+    </div>
+
+    <!-- AI Trio Daily 5-Question Filter Bar -->
+    <div class="ai-daily-filter-bar glass hidden" id="aiDailyFilterBar">
+      <div class="filter-section-row">
+        <span class="filter-label">🤖 출제 비서:</span>
+        <div class="filter-buttons" id="aiAssistantButtons">
+          <button class="filter-btn ai-assistant-chip active" data-assistant="all" type="button">🤖 전체 5제</button>
+          <button class="filter-btn ai-assistant-chip" data-assistant="muse" type="button">📘 뮤즈</button>
+          <button class="filter-btn ai-assistant-chip" data-assistant="pickle" type="button">📙 피클</button>
+          <button class="filter-btn ai-assistant-chip" data-assistant="bird" type="button">🦜 버드</button>
+        </div>
+      </div>
+      <div class="ai-daily-meta-info" id="aiDailyMetaInfo">
+        매일 오전 03:00(KST) 뮤즈·피클·버드 3비서가 전기기사 필기 신작 5제를 자동 출제합니다.
       </div>
     </div>
 
@@ -368,6 +387,15 @@
           문제를 불러오는 중입니다...
         </div>
         <div class="media-gallery hidden" id="questionMediaGallery"></div>
+
+        <!-- Zero-Cost Muse-Style Coaching Hint (No Item Deduction) -->
+        <div class="muse-hint-wrap hidden" id="museHintWrap">
+          <button type="button" class="muse-hint-toggle" id="btnToggleMuseHint" aria-expanded="false" aria-controls="museHintBody">
+            <span id="museHintToggleLabel">💡 뮤즈의 힌트 보기</span>
+            <span class="muse-hint-free-tag">무료</span>
+          </button>
+          <div class="muse-hint-body hidden" id="museHintBody"></div>
+        </div>
 
         <!-- Multiple Choice Options -->
         <div class="options-list" id="optionsList">
@@ -1043,6 +1071,6 @@
   <div class="toast hidden" id="appToast">알림 메시지</div>
 
   <!-- App Script -->
-  <script src="/js/app.js?v=4.0.0"></script>
+  <script src="/js/app.js?v=4.1.0"></script>
 </body>
 </html>

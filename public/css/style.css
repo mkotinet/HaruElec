@@ -2382,3 +2382,94 @@ body.zen-fullscreen {
 }
 
 
+
+/* ==========================================================================
+   v4.1.0 AI Trio Daily 5-Quiz & Zero-Cost Muse-Style Hint Toggle
+   ========================================================================== */
+.ai-daily-filter-bar {
+  padding: 14px 16px;
+  border-radius: 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ai-daily-meta-info {
+  font-size: 0.84rem;
+  color: var(--text-muted, #94a3b8);
+  line-height: 1.45;
+  padding-top: 6px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.muse-hint-wrap {
+  margin: 12px 0 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(99, 102, 241, 0.08));
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.muse-hint-wrap.open {
+  border-color: rgba(56, 189, 248, 0.65);
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.14);
+}
+
+.muse-hint-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  background: transparent;
+  border: none;
+  color: var(--text-main, #f8fafc);
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+
+.muse-hint-toggle:hover {
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.muse-hint-free-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #0284c7;
+  background: rgba(186, 230, 253, 0.92);
+  padding: 2px 8px;
+  border-radius: 9999px;
+  letter-spacing: 0.02em;
+}
+
+.muse-hint-body {
+  padding: 12px 14px 14px;
+  border-top: 1px dashed rgba(56, 189, 248, 0.3);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-main, #e2e8f0);
+  white-space: pre-wrap;
+}
+
+.origin-badge.origin-ai-muse {
+  background: rgba(59, 130, 246, 0.18);
+  color: #93c5fd;
+  border: 1px solid rgba(59, 130, 246, 0.45);
+}
+
+.origin-badge.origin-ai-pickle {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.origin-badge.origin-ai-bird {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+}
