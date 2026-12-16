@@ -22,6 +22,7 @@ const VAPID_FILE = path.join(DATA_DIR, "vapid_keys.json");
 const RELEASES_DIR = path.resolve(__dirname, "releases");
 const QUESTIONS_FILE = path.join(__dirname, "data", "questions.json");
 const CUSTOM_QUESTIONS_FILE = path.join(DATA_DIR, "questions_custom.json");
+const AI_DAILY_SETS_FILE = path.join(DATA_DIR, "ai_daily_sets.json");
 const CUSTOM_SNAPSHOTS_DIR = path.resolve(DATA_DIR, "snapshots");
 const PUBLIC_SNAPSHOTS_DIR = path.resolve(PUBLIC_DIR, "snapshots");
 const ALLOWED_SNAPSHOT_EXTS = new Set([".webp", ".png", ".jpg", ".jpeg"]);
@@ -245,7 +246,67 @@ function resolveSnapshotPath(relPath) {
 }
 
 const MAX_ADMIN_UPLOAD_BYTES = 6 * 1024 * 1024;
-const ALLOWED_ORIGIN_TYPES = new Set(["curated", "public_api", "community", "cbt_web", "cbt_pdf"]);
+const ALLOWED_ORIGIN_TYPES = new Set([
+  "curated",
+  "public_api",
+  "community",
+  "cbt_web",
+  "cbt_pdf",
+  "ai_muse",
+  "ai_pickle",
+  "ai_bird"
+]);
+const AI_ASSISTANT_META = {
+  muse: { origin: "ai_muse", label: "뮤즈 (Muse)", sourceName: "뮤즈 (Meta Muse) 일일 출제" },
+  pickle: { origin: "ai_pickle", label: "피클 (Pickle)", sourceName: "피클 (Pickle) 일일 출제" },
+  bird: { origin: "ai_bird", label: "버드 (Bird)", sourceName: "버드 (Naver Bird) 일일 출제" }
+};
+
+function verifyInternalToken(req) {
+  const expected = String(process.env.HARUELEC_INTERNAL_TOKEN || "").trim();
+  if (!expected) {
+    return { ok: false, status: 503, error: "HARUELEC_INTERNAL_TOKEN이 설정되지 않았습니다." };
+  }
+  const provided = String(req.headers["x-internal-token"] || "").trim();
+  if (!provided) {
+    return { ok: false, status: 403, error: "내부 인증 토큰(X-Internal-Token)이 필요합니다." };
+  }
+  const a = Buffer.from(provided, "utf8");
+  const b = Buffer.from(expected, "utf8");
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+    return { ok: false, status: 403, error: "유효하지 않은 내부 인증 토큰입니다." };
+  }
+  return { ok: true, status: 200 };
+}
+
+function loadAiDailySets() {
+  try {
+    if (fs.existsSync(AI_DAILY_SETS_FILE)) {
+      const parsed = JSON.parse(fs.readFileSync(AI_DAILY_SETS_FILE, "utf8"));
+      if (parsed && typeof parsed === "object" && parsed.sets && typeof parsed.sets === "object") {
+        return parsed;
+      }
+    }
+  } catch (e) {
+    console.error("Failed to load ai_daily_sets.json:", e);
+  }
+  return { sets: {} };
+}
+
+function saveAiDailySets(store) {
+  try {
+    const setsObj = (store && store.sets && typeof store.sets === "object") ? store.sets : {};
+    const sortedDates = Object.keys(setsObj).sort();
+    // Retain at most 90 recent days
+    if (sortedDates.length > 90) {
+      const toDrop = sortedDates.slice(0, sortedDates.length - 90);
+      toDrop.forEach(d => delete setsObj[d]);
+    }
+    atomicWriteJSON(AI_DAILY_SETS_FILE, { sets: setsObj });
+  } catch (e) {
+    console.error("Failed to save ai_daily_sets.json:", e);
+  }
+}
 const SUBJECT_NAMES_MAP = {
   1: "전기자기학",
   2: "전력공학",
@@ -1030,6 +1091,223 @@ function createServerHandler() {
           total: daily.length,
           questions: daily
         });
+      }
+
+      // 2-0. AI Trio Daily Questions (Muse / Pickle / Bird 03:00 KST Sets)
+      if (pathname === "/api/questions/ai-daily" && (req.method === "GET" || req.method === "HEAD")) {
+        const requestedDate = (parsedUrl.searchParams.get("date") || getKSTDateString()).trim();
+        const assistantFilter = (parsedUrl.searchParams.get("assistant") || "all").trim().toLowerCase();
+        const store = loadAiDailySets();
+        const availableDates = Object.keys(store.sets || {}).sort();
+
+        let setDate = null;
+        let isLatestFallback = false;
+        if (store.sets && store.sets[requestedDate]) {
+          setDate = requestedDate;
+        } else if (availableDates.length > 0) {
+          setDate = availableDates[availableDates.length - 1];
+          isLatestFallback = true;
+        }
+
+        if (!setDate) {
+          return sendJSON(res, 200, {
+            success: true,
+            requestedDate,
+            setDate: null,
+            isLatestFallback: false,
+            scheduledHourKst: 3,
+            assistantsSummary: { muse: 0, pickle: 0, bird: 0 },
+            total: 0,
+            questions: []
+          });
+        }
+
+        const entry = store.sets[setDate];
+        const byId = new Map(QUESTIONS.map(q => [q.id, q]));
+        let list = (Array.isArray(entry.questionIds) ? entry.questionIds : [])
+          .map(id => byId.get(id))
+          .filter(Boolean);
+
+        if (assistantFilter && assistantFilter !== "all" && AI_ASSISTANT_META[assistantFilter]) {
+          list = list.filter(q => {
+            const aKey = (q.ai_meta && q.ai_meta.assistant) || (q.source_meta && q.source_meta.origin_type === AI_ASSISTANT_META[assistantFilter].origin ? assistantFilter : "");
+            return aKey === assistantFilter;
+          });
+        }
+
+        return sendJSON(res, 200, {
+          success: true,
+          requestedDate,
+          setDate,
+          batchId: entry.batchId || null,
+          mode: entry.mode || "split_5",
+          updatedAtKst: entry.updatedAtKst || null,
+          isLatestFallback,
+          scheduledHourKst: 3,
+          assistantsSummary: entry.assistantsSummary || { muse: 0, pickle: 0, bird: 0 },
+          total: list.length,
+          questions: list
+        });
+      }
+
+      // 2-0b. Internal AI Daily Import (Called by danmin-ai-hub 03:00 KST scheduler via X-Internal-Token)
+      if (pathname === "/api/internal/ai-daily/import" && req.method === "POST") {
+        const authCheck = verifyInternalToken(req);
+        if (!authCheck.ok) {
+          return sendJSON(res, authCheck.status, { success: false, error: authCheck.error });
+        }
+        try {
+          const body = await parseJSONBody(req, MAX_ADMIN_UPLOAD_BYTES);
+          const incoming = Array.isArray(body.questions) ? body.questions : [];
+          if (incoming.length === 0 || incoming.length > 50) {
+            return sendJSON(res, 400, { success: false, error: "questions 배열은 1~50문항이어야 합니다." });
+          }
+
+          const rawDate = String(body.date || getKSTDateString()).trim();
+          const dateStr = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : getKSTDateString();
+          const mode = body.mode === "each_5" ? "each_5" : "split_5";
+          const batchId = String(body.batchId || `ai_${dateStr.replace(/-/g, "")}_0300`).slice(0, 64);
+
+          let existingCustom = [];
+          try {
+            if (fs.existsSync(CUSTOM_QUESTIONS_FILE)) {
+              const parsed = JSON.parse(fs.readFileSync(CUSTOM_QUESTIONS_FILE, "utf8"));
+              if (Array.isArray(parsed)) existingCustom = parsed;
+            }
+          } catch (e) {}
+
+          const customById = new Map(existingCustom.filter(x => x && Number.isInteger(x.id)).map(x => [x.id, x]));
+          const knownHashes = new Map();
+          let maxId = 300;
+          for (const q of QUESTIONS) {
+            if (q.id > maxId) maxId = q.id;
+            const h = q.dedupe_hash || computeDedupeHash(q.question);
+            knownHashes.set(h, q.id);
+          }
+
+          let added = 0;
+          let updated = 0;
+          const questionIds = [];
+          const assistantsSummary = { muse: 0, pickle: 0, bird: 0 };
+          const nowIso = new Date(Date.now() + 9 * 3600 * 1000).toISOString().replace("Z", "+09:00");
+
+          for (const rawItem of incoming) {
+            const errMsg = validateImportedQuestion(rawItem);
+            if (errMsg) {
+              return sendJSON(res, 400, { success: false, error: errMsg });
+            }
+
+            const sid = parseInt(rawItem.subject_id, 10);
+            const hash = rawItem.dedupe_hash || computeDedupeHash(rawItem.question);
+            const rawAssistant = String(
+              (rawItem.ai_meta && rawItem.ai_meta.assistant) ||
+              (rawItem.source_meta && rawItem.source_meta.origin_type && rawItem.source_meta.origin_type.replace(/^ai_/, "")) ||
+              "muse"
+            ).toLowerCase();
+            const assistantKey = AI_ASSISTANT_META[rawAssistant] ? rawAssistant : "muse";
+            const aMeta = AI_ASSISTANT_META[assistantKey];
+            assistantsSummary[assistantKey] = (assistantsSummary[assistantKey] || 0) + 1;
+
+            const existingIdForHash = knownHashes.get(hash);
+            let finalId;
+            if (existingIdForHash && !SEED_QUESTION_IDS.has(existingIdForHash)) {
+              finalId = existingIdForHash;
+              updated++;
+            } else if (existingIdForHash && SEED_QUESTION_IDS.has(existingIdForHash)) {
+              // Avoid overwriting static seed questions; allocate new custom ID
+              finalId = ++maxId;
+              added++;
+            } else {
+              finalId = ++maxId;
+              added++;
+            }
+            if (finalId > maxId) maxId = finalId;
+
+            const normalizedSubSubject = sid === 4
+              ? (["회로이론", "제어공학"].includes(rawItem.sub_subject) ? rawItem.sub_subject : "회로이론")
+              : (rawItem.sub_subject || SUBJECT_NAMES_MAP[sid]);
+            const normalizedExplanation = (typeof rawItem.explanation === "string" && rawItem.explanation.trim())
+              ? rawItem.explanation.trim()
+              : `【공식 출처】 Q-Net ${SUBJECT_NAMES_MAP[sid]} 출제기준\n【상세 풀이】 정답은 ${parseInt(rawItem.answer, 10)}번입니다.\n【오답 분석】 나머지 보기는 공식 또는 조건이 다릅니다.`;
+
+            const normalized = {
+              ...rawItem,
+              id: finalId,
+              subject_id: sid,
+              subject: SUBJECT_NAMES_MAP[sid],
+              sub_subject: normalizedSubSubject,
+              chapter_id: Number.isInteger(rawItem.chapter_id) && rawItem.chapter_id > 0 ? rawItem.chapter_id : 1,
+              chapter_name: rawItem.chapter_name || "제1장 AI 일일 기출",
+              exam_track: sid === 6 ? "practical" : "written",
+              level: Number.isInteger(rawItem.level) && rawItem.level >= 1 && rawItem.level <= 5 ? rawItem.level : 3,
+              level_name: rawItem.level_name || LEVEL_NAMES[rawItem.level] || "실전/응용",
+              answer: parseInt(rawItem.answer, 10),
+              explanation: normalizedExplanation,
+              hint: (typeof rawItem.hint === "string" && rawItem.hint.trim())
+                ? rawItem.hint.trim()
+                : "핵심 공식과 KEC 규정의 조건을 먼저 떠올려 보세요.",
+              free_hint: true,
+              official_source: rawItem.official_source || `Q-Net ${SUBJECT_NAMES_MAP[sid]} 출제기준 (${aMeta.label} 출제)`,
+              year: rawItem.year || `${dateStr} AI 출제`,
+              dedupe_hash: hash,
+              ai_meta: {
+                assistant: assistantKey,
+                assistant_label: (rawItem.ai_meta && rawItem.ai_meta.assistant_label) || aMeta.label,
+                generated_date: dateStr,
+                batch_id: batchId,
+                is_fallback: Boolean(rawItem.ai_meta && rawItem.ai_meta.is_fallback)
+              },
+              source_meta: {
+                origin_type: aMeta.origin,
+                source_name: (rawItem.source_meta && rawItem.source_meta.source_name) || aMeta.sourceName,
+                source_url: (rawItem.source_meta && rawItem.source_meta.source_url) || "",
+                captured_at: (rawItem.source_meta && rawItem.source_meta.captured_at) || nowIso
+              },
+              has_image: hasQuestionMedia(rawItem)
+            };
+
+            customById.set(finalId, normalized);
+            knownHashes.set(hash, finalId);
+            questionIds.push(finalId);
+          }
+
+          atomicWriteJSON(CUSTOM_QUESTIONS_FILE, Array.from(customById.values()));
+          loadQuestions();
+
+          const setsStore = loadAiDailySets();
+          setsStore.sets[dateStr] = {
+            date: dateStr,
+            batchId,
+            mode,
+            updatedAtKst: getKSTTime(),
+            questionIds,
+            assistantsSummary
+          };
+          saveAiDailySets(setsStore);
+
+          recordAccessLog("danmin-ai-hub", "AI_DAILY_IMPORT", clientIp, userAgent, {
+            date: dateStr,
+            mode,
+            added,
+            updated,
+            count: questionIds.length,
+            assistantsSummary
+          });
+
+          return sendJSON(res, 200, {
+            success: true,
+            date: dateStr,
+            batchId,
+            mode,
+            added,
+            updated,
+            questionIds,
+            assistantsSummary,
+            totalBank: QUESTIONS.length
+          });
+        } catch (e) {
+          return sendJSON(res, e.statusCode || 400, { success: false, error: e.message });
+        }
       }
 
       // 2-1. Level-Graduated Questions (1~5 Level Daily Challenge)

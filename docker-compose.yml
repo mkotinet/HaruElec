@@ -12,6 +12,7 @@ services:
     environment:
       - PORT=80
       - GITHUB_TOKEN=${GITHUB_TOKEN:-}
+      - HARUELEC_INTERNAL_TOKEN=${HARUELEC_INTERNAL_TOKEN:-}
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:80/api/health || exit 1"]
       interval: 30s

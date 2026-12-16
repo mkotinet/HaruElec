@@ -9,6 +9,7 @@ data/questions_custom.json
 data/snapshots/
 data/staging/
 data/qnet_schedule_cache.json
+data/ai_daily_sets.json
 .env
 npm-debug.log*
 yarn-debug.log*
