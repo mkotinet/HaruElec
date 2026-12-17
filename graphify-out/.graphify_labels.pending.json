@@ -37,5 +37,7 @@
   "38": "startServer",
   "39": "leaderboard_rounds.test.js",
   "40": "ego_snapshot_collector.mjs",
-  "41": "getQNetSchedule"
+  "41": "getQNetSchedule",
+  "42": "build_300_questions.js",
+  "43": "validateImportedQuestion"
 }

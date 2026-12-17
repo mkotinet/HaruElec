@@ -185,6 +185,48 @@ async function runTests() {
     assert.strictEqual(getFallback.data.setDate, testDate);
     assert.strictEqual(getFallback.data.total, 5);
 
+    // 7. Reject prompt template placeholder questions with 400
+    const badPlaceholder = await request("POST", "/api/internal/ai-daily/import", {
+      setDate: testDate,
+      questions: [
+        {
+          subject_id: 1,
+          question: "(문항 본문)",
+          options: ["(첫 번째 보기)", "(두 번째 보기)", "(세 번째 보기)", "(네 번째 보기)"],
+          answer: 1,
+          hint: "(정답 번호를 밝히지 않는 뮤즈 스타일 공식·접근법 힌트)",
+          explanation: "【공식 출처】 ... 【상세 풀이】 ... 【오답 분석】 ...",
+          source_meta: { origin_type: "ai_muse" }
+        }
+      ]
+    }, { "X-Internal-Token": TEST_TOKEN });
+    assert.strictEqual(badPlaceholder.status, 400, `Expected 400 for placeholder item, got ${badPlaceholder.status}`);
+
+    // 8. Re-importing same date prunes old replaced question IDs from custom_questions.json
+    const replacedRes = await request("POST", "/api/internal/ai-daily/import", {
+      setDate: testDate,
+      questions: [
+        {
+          subject_id: 1,
+          question: "교체된 전기자기학 실전 문항: 진공 중 전계 세기 $E$의 단위로 옳은 것은?",
+          options: ["$V/m$", "$A/m$", "$Wb$", "$T$"],
+          answer: 1,
+          hint: "전위 경도 $E = -\\nabla V$에서 단위를 바로 유도해 보세요.",
+          explanation: "【공식 출처】 전기자기학 【상세 풀이】 $E = V/d$이므로 단위는 $V/m$입니다. 【오답 분석】 나머지는 자계·자속·자속밀도 단위입니다.",
+          source_meta: { origin_type: "ai_muse" }
+        }
+      ]
+    }, { "X-Internal-Token": TEST_TOKEN });
+    assert.strictEqual(replacedRes.status, 200);
+    assert.strictEqual(replacedRes.data.ok, true);
+    assert.strictEqual(replacedRes.data.totalInSet, 1);
+    const afterReplace = await request("GET", `/api/questions/ai-daily?date=${testDate}`);
+    assert.strictEqual(afterReplace.data.total, 1);
+    const customAfter = JSON.parse(fs.readFileSync(customPath, "utf8"));
+    for (const oldId of imp1.data.questionIds) {
+      assert.ok(!customAfter.some(item => item.id === oldId), `Stale replaced ID ${oldId} must be pruned from custom_questions.json`);
+    }
+
     console.log("✅ All HaruElec AI Daily API tests passed!");
   } finally {
     server.close();

@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const CURRENT_APP_VERSION = "4.1.0";
+  const CURRENT_APP_VERSION = "4.1.1";
 
   // Global HTML Escape Helper (XSS Defense across all dynamic innerHTML sinks)
   function escapeHtml(str) {
@@ -1184,6 +1184,21 @@
     showToast("🚀 2배 부스터 가동! 이번 라운드 포인트 2배 적립!");
   }
 
+  // Auto-wrap bare LaTeX tokens (e.g. 400\text{V}, 0.1\text{M}\Omega) when an AI reply omitted $...$
+  function normalizeBareLatex(raw) {
+    const str = String(raw == null ? "" : raw);
+    if (!str.includes("\\")) return str;
+    // Split preserving existing $...$ or $$...$$ segments untouched
+    const parts = str.split(/(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/g);
+    return parts.map((seg, idx) => {
+      if (idx % 2 === 1) return seg;
+      return seg.replace(
+        /(?:\d+(?:\.\d+)?\s*)?(?:\\(?:text|mathrm)\{[^}]+\}|\\Omega|\\mu|\\pi|\\theta|\\phi|\\alpha|\\beta|\\gamma|\\Delta|\\sqrt\{[^}]+\}|\\frac\{[^}]+\}\{[^}]+\})(?:\s*(?:\\(?:text|mathrm)\{[^}]+\}|\\Omega|\\mu|\\times|\\cdot))*/g,
+        (match) => `$${match.trim()}$`
+      );
+    }).join("");
+  }
+
   function toggleMuseHint(forceOpen = null) {
     if (!DOM.museHintWrap || !DOM.museHintBody || !DOM.btnToggleMuseHint) return;
     const isCurrentlyHidden = DOM.museHintBody.classList.contains("hidden");
@@ -1191,6 +1206,8 @@
     DOM.museHintBody.classList.toggle("hidden", !shouldOpen);
     DOM.btnToggleMuseHint.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
     DOM.museHintWrap.classList.toggle("open", shouldOpen);
+    const chevron = document.getElementById("museHintChevron");
+    if (chevron) chevron.textContent = shouldOpen ? "▲" : "▼";
     if (shouldOpen) {
       renderMath(DOM.museHintBody);
     }
@@ -2343,7 +2360,7 @@
 
     // Question body & question snapshot gallery
     if (DOM.questionText) {
-      DOM.questionText.textContent = q.question;
+      DOM.questionText.textContent = normalizeBareLatex(q.question);
       renderMath(DOM.questionText);
     }
     renderMediaGallery(DOM.questionMediaGallery, media ? media.questionImages : null, { defaultCaption: "문제 그림/회로도 스냅샷" });
@@ -2356,9 +2373,11 @@
         if (DOM.museHintToggleLabel) {
           DOM.museHintToggleLabel.textContent = AI_HINT_BUTTON_LABELS[originKey] || "💡 뮤즈의 힌트 보기";
         }
-        DOM.museHintBody.textContent = String(q.hint).trim();
+        DOM.museHintBody.textContent = normalizeBareLatex(String(q.hint).trim());
         DOM.museHintBody.classList.add("hidden");
         DOM.btnToggleMuseHint.setAttribute("aria-expanded", "false");
+        const chevron = document.getElementById("museHintChevron");
+        if (chevron) chevron.textContent = "▼";
         DOM.museHintWrap.classList.remove("open", "hidden");
       } else {
         DOM.museHintBody.textContent = "";
@@ -2398,7 +2417,7 @@
         bodyWrap.className = "option-body-wrap";
         const textSpan = document.createElement("span");
         textSpan.className = "option-text";
-        textSpan.textContent = optText;
+        textSpan.textContent = normalizeBareLatex(optText);
         bodyWrap.appendChild(textSpan);
 
         const optImgRaw = media && Array.isArray(media.optionImages) ? media.optionImages[idx] : null;
@@ -2449,7 +2468,7 @@
     const answeredOption = state.userAnswers[q.id];
     const isAnswered = answeredOption !== undefined;
     if (isAnswered) {
-      if (DOM.explanationContent) DOM.explanationContent.textContent = q.explanation;
+      if (DOM.explanationContent) DOM.explanationContent.textContent = normalizeBareLatex(q.explanation);
 
       // KEC Revision Highlight Card
       if (DOM.kecDiffCard) {

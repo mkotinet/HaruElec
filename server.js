@@ -354,13 +354,52 @@ function isSafeMediaUrl(url) {
   return /^https?:\/\/[^\s]+$/i.test(trimmed);
 }
 
+const TEMPLATE_PLACEHOLDER_PATTERNS = [
+  "(문항 본문)",
+  "(첫 번째 보기)",
+  "(두 번째 보기)",
+  "(세 번째 보기)",
+  "(네 번째 보기)",
+  "(배정된 숫자",
+  "(정답 번호를 밝히지",
+  "【공식 출처】 ...",
+  "... 【상세 풀이】",
+  "... 【오답 분석】"
+];
+
+function containsTemplatePlaceholder(text) {
+  if (typeof text !== "string") return false;
+  return TEMPLATE_PLACEHOLDER_PATTERNS.some((marker) => text.includes(marker));
+}
+
 function validateImportedQuestion(q) {
   if (!q || typeof q !== "object") return "문항 객체 형식이 올바르지 않습니다.";
   const sid = parseInt(q.subject_id, 10);
   if (!(sid >= 1 && sid <= 6)) return "subject_id는 1~6 사이여야 합니다.";
-  if (typeof q.question !== "string" || q.question.trim().length < 4) return "question 본문이 너무 짧습니다.";
+  const qText = typeof q.question === "string" ? q.question.trim() : "";
+  if (qText.length < 8) return "question 본문이 너무 짧습니다.";
+  if (containsTemplatePlaceholder(qText) || qText.endsWith("…")) {
+    return "question에 템플릿 안내문 또는 잘림(…)이 포함되어 있습니다.";
+  }
   if (!Array.isArray(q.options) || q.options.length !== 4 || q.options.some(o => typeof o !== "string" || !o.trim())) {
     return "options는 비어 있지 않은 4개 보기 배열이어야 합니다.";
+  }
+  const normalizedOpts = new Set();
+  for (const opt of q.options) {
+    const trimmed = opt.trim();
+    if (containsTemplatePlaceholder(trimmed) || trimmed.endsWith("…")) {
+      return "options에 템플릿 안내문 또는 잘림(…)이 포함되어 있습니다.";
+    }
+    normalizedOpts.add(trimmed.toLowerCase());
+  }
+  if (normalizedOpts.size < 4) {
+    return "options의 4개 보기는 서로 중복될 수 없습니다.";
+  }
+  if (typeof q.hint === "string" && (containsTemplatePlaceholder(q.hint) || q.hint.trim().endsWith("…"))) {
+    return "hint에 템플릿 안내문 또는 잘림(…)이 포함되어 있습니다.";
+  }
+  if (typeof q.explanation === "string" && containsTemplatePlaceholder(q.explanation)) {
+    return "explanation에 템플릿 안내문이 포함되어 있습니다.";
   }
   const ans = parseInt(q.answer, 10);
   if (!(ans >= 1 && ans <= 4)) return "answer는 1~4 사이여야 합니다.";
@@ -1163,10 +1202,21 @@ function createServerHandler() {
             return sendJSON(res, 400, { success: false, error: "questions 배열은 1~50문항이어야 합니다." });
           }
 
-          const rawDate = String(body.date || getKSTDateString()).trim();
+          const rawDate = String(body.date || body.setDate || getKSTDateString()).trim();
           const dateStr = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : getKSTDateString();
           const mode = body.mode === "each_5" ? "each_5" : "split_5";
           const batchId = String(body.batchId || `ai_${dateStr.replace(/-/g, "")}_0300`).slice(0, 64);
+
+          const setsStore = loadAiDailySets();
+          const prevDateIds = Array.isArray(setsStore.sets[dateStr]?.questionIds)
+            ? setsStore.sets[dateStr].questionIds
+            : [];
+          const referencedByOtherDates = new Set();
+          for (const [k, v] of Object.entries(setsStore.sets || {})) {
+            if (k !== dateStr && v && Array.isArray(v.questionIds)) {
+              for (const id of v.questionIds) referencedByOtherDates.add(id);
+            }
+          }
 
           let existingCustom = [];
           try {
@@ -1271,10 +1321,17 @@ function createServerHandler() {
             questionIds.push(finalId);
           }
 
+          // Prune stale IDs that belonged solely to the previous version of this same date set
+          const newIdSet = new Set(questionIds);
+          for (const oldId of prevDateIds) {
+            if (!newIdSet.has(oldId) && !referencedByOtherDates.has(oldId) && !SEED_QUESTION_IDS.has(oldId)) {
+              customById.delete(oldId);
+            }
+          }
+
           atomicWriteJSON(CUSTOM_QUESTIONS_FILE, Array.from(customById.values()));
           loadQuestions();
 
-          const setsStore = loadAiDailySets();
           setsStore.sets[dateStr] = {
             date: dateStr,
             batchId,

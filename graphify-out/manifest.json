@@ -18,15 +18,15 @@
     "semantic_hash": "94ac6b07752a7afa4360a9174b58ec44"
   },
   "package.json": {
-    "mtime": 1797457389.4762275,
-    "seen": 1797457844.147755,
-    "ast_hash": "8b8d8d08b96a4e4a03d660a5027772ad",
+    "mtime": 1797475801.0725188,
+    "seen": 1797475950.6502662,
+    "ast_hash": "1119c2deeb701821a85f2e6c09d9d468",
     "semantic_hash": ""
   },
   "public/js/app.js": {
-    "mtime": 1797457358.5000925,
-    "seen": 1797457844.147756,
-    "ast_hash": "597dc222257b468de4627644f8fcc809",
+    "mtime": 1797475800.4976969,
+    "seen": 1797475950.6502678,
+    "ast_hash": "37ced7f37784ceef370abe09916bcb37",
     "semantic_hash": ""
   },
   "scripts/build_questions.js": {
@@ -66,9 +66,9 @@
     "semantic_hash": "0af6dac1778d0260a3728f17a04554ac"
   },
   "server.js": {
-    "mtime": 1797457148.6553164,
-    "seen": 1797457844.1477902,
-    "ast_hash": "65dc1273a9a98a94d1db8cf814d7a971",
+    "mtime": 1797475774.9078941,
+    "seen": 1797475950.6502998,
+    "ast_hash": "c7b4d5ba0efb9b1677d94f80ce44ab70",
     "semantic_hash": ""
   },
   "tests/audit_logs.test.js": {
@@ -132,9 +132,9 @@
     "semantic_hash": ""
   },
   "version.json": {
-    "mtime": 1797457389.2000716,
-    "seen": 1797457844.1478221,
-    "ast_hash": "7227b4bd4767ca10f7d89fbd7c75c9cf",
+    "mtime": 1797475800.7323637,
+    "seen": 1797475950.65033,
+    "ast_hash": "ed2d1811495d3ad487b1d732d5cac613",
     "semantic_hash": ""
   },
   "README.md": {
@@ -162,9 +162,9 @@
     "semantic_hash": ""
   },
   "public/index.html": {
-    "mtime": 1797457304.2223022,
-    "seen": 1797457844.147836,
-    "ast_hash": "5a7f7821c1b7fde8386866f4b2bbda19",
+    "mtime": 1797475800.6114392,
+    "seen": 1797475950.650343,
+    "ast_hash": "53fb86c902678f8dcb7abf90c400f545",
     "semantic_hash": ""
   },
   "\uae30\uc220\ub808\ud3ec\ud2b8.md": {
@@ -276,9 +276,9 @@
     "semantic_hash": ""
   },
   "public/sw.js": {
-    "mtime": 1797457389.3031552,
-    "seen": 1797457844.1477592,
-    "ast_hash": "36d830a89a95e676ca6dda8b34fed8a1",
+    "mtime": 1797475800.847941,
+    "seen": 1797475950.65027,
+    "ast_hash": "f58c61cd23616258122e580031141519",
     "semantic_hash": ""
   },
   "scripts/generate_mobile_binaries.py": {
@@ -294,9 +294,9 @@
     "semantic_hash": ""
   },
   "sw.js": {
-    "mtime": 1797457389.3910651,
-    "seen": 1797457844.1477911,
-    "ast_hash": "36d830a89a95e676ca6dda8b34fed8a1",
+    "mtime": 1797475800.9594758,
+    "seen": 1797475950.650301,
+    "ast_hash": "f58c61cd23616258122e580031141519",
     "semantic_hash": ""
   },
   "tests/messages_api.test.js": {
@@ -372,9 +372,9 @@
     "semantic_hash": ""
   },
   "\ud2b8\ub7ec\ube14\uc288\ud305.md": {
-    "mtime": 1797457829.5842566,
-    "seen": 1797457844.14784,
-    "ast_hash": "270acde509de39627a06ca8722b349ee",
+    "mtime": 1797475931.9040346,
+    "seen": 1797475950.650347,
+    "ast_hash": "41fb9dae41fc36f4604bc2e70a3ca9e5",
     "semantic_hash": ""
   },
   "scripts/collectors/ego_snapshot_collector.mjs": {
@@ -1002,15 +1002,15 @@
     "semantic_hash": ""
   },
   "tests/ai_daily_api.test.js": {
-    "mtime": 1797457116.1217237,
-    "seen": 1797457844.1477919,
-    "ast_hash": "2c5d4884da4381630a4750d160bc4bd1",
+    "mtime": 1797475757.666289,
+    "seen": 1797475950.650302,
+    "ast_hash": "3cd56628921c438f4a33216e5e87ac4f",
     "semantic_hash": ""
   },
   "tests/ai_daily_ui.test.js": {
-    "mtime": 1797457285.1208458,
-    "seen": 1797457844.1477928,
-    "ast_hash": "b37d4b34a667ac5f51657ad2d123c925",
+    "mtime": 1797475801.2225416,
+    "seen": 1797475950.650303,
+    "ast_hash": "85d91e4025cf504b9f63a36efa28e12a",
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-12-17-haruelec-v41-ai-trio-daily-plan.md": {
