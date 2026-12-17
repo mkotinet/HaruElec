@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const CURRENT_APP_VERSION = "4.2.0";
+  const CURRENT_APP_VERSION = "4.2.1";
 
   // Global HTML Escape Helper (XSS Defense across all dynamic innerHTML sinks)
   function escapeHtml(str) {
@@ -1877,10 +1877,10 @@
     }
   }
 
-  // Load AI Trio Daily 5 Questions (Muse / Pickle / Bird)
+  // Load AI Duo Daily 10 Questions (Muse 5 + Pickle 5)
   async function loadAiDailyQuestions(assistant = state.selectedAiAssistant || "all") {
     try {
-      const normalized = ["all", "muse", "pickle", "bird"].includes(assistant) ? assistant : "all";
+      const normalized = ["all", "muse", "pickle"].includes(assistant) ? assistant : "all";
       state.selectedAiAssistant = normalized;
       if (DOM.aiAssistantChips) {
         DOM.aiAssistantChips.forEach(btn => {
@@ -1889,43 +1889,44 @@
       }
       const roundBadge = document.getElementById("quizRoundBadge");
       if (roundBadge) {
-        roundBadge.textContent = "🤖 AI 3비서 신작 15제";
+        roundBadge.textContent = "🤖 AI 신작 10제";
         roundBadge.classList.remove("hidden");
       }
       if (DOM.questionText) {
-        DOM.questionText.textContent = "뮤즈·피클·버드 3비서의 오늘의 전기기사 신작 문항을 불러오는 중입니다...";
+        DOM.questionText.textContent = "뮤즈·피클 2비서의 오늘의 전기기사 신작 문항을 불러오는 중입니다...";
       }
       const res = await fetch(`/api/questions/ai-daily?date=${encodeURIComponent(state.todayDateStr)}&assistant=${encodeURIComponent(normalized)}`);
       const data = await res.json();
       state.aiDailyMeta = data;
       state.aiDailySetDate = data.setDate || data.date || state.todayDateStr;
 
-      const summary = data.assistantsSummary || { muse: 0, pickle: 0, bird: 0 };
-      const totalAll = (summary.muse || 0) + (summary.pickle || 0) + (summary.bird || 0);
+      const summary = data.assistantsSummary || { muse: 0, pickle: 0 };
+      const totalAll = (summary.muse || 0) + (summary.pickle || 0);
       if (roundBadge && totalAll > 0) {
-        roundBadge.textContent = `🤖 AI 3비서 신작 ${totalAll}제`;
+        roundBadge.textContent = `🤖 AI 신작 ${totalAll}제`;
       }
       if (DOM.aiAssistantChips) {
         DOM.aiAssistantChips.forEach(btn => {
           const k = btn.dataset.assistant;
-          if (k === "all") btn.textContent = `🤖 전체 ${totalAll || 15}제`;
+          if (k === "all") btn.textContent = `🤖 전체 ${totalAll || 10}제`;
           else if (k === "muse") btn.textContent = `📘 뮤즈 (${summary.muse || 0})`;
           else if (k === "pickle") btn.textContent = `📙 피클 (${summary.pickle || 0})`;
-          else if (k === "bird") btn.textContent = `🦜 버드 (${summary.bird || 0})`;
         });
       }
 
       if (DOM.aiDailyMetaInfo) {
         if (!data.questions || data.questions.length === 0) {
-          DOM.aiDailyMetaInfo.textContent = "아직 오늘의 AI 신작 15제가 도착하지 않았습니다. 매일 오전 03:00(KST) 뮤즈·피클·버드 3비서가 각 5문제를 자동 출제합니다.";
+          DOM.aiDailyMetaInfo.textContent = "아직 오늘의 AI 신작 10제가 도착하지 않았습니다. 매일 오전 03:00(KST) 뮤즈·피클 2비서가 각 5문제를 자동 출제합니다.";
         } else if (data.isLatestFallback) {
           DOM.aiDailyMetaInfo.textContent = `📅 최근 출제 세트 (${data.setDate}) · 전체 ${totalAll}문항(현재 ${data.total}문항) · 표·도해·무료 힌트 포함`;
         } else {
-          DOM.aiDailyMetaInfo.textContent = `📅 ${data.setDate} 새벽 03:00 KST 출제 · 전체 ${totalAll}문항(뮤즈 ${summary.muse || 0} · 피클 ${summary.pickle || 0} · 버드 ${summary.bird || 0}) · 표·도해·무료 힌트 포함`;
+          DOM.aiDailyMetaInfo.textContent = `📅 ${data.setDate} 새벽 03:00 KST 출제 · 전체 ${totalAll}문항(뮤즈 ${summary.muse || 0} · 피클 ${summary.pickle || 0}) · 표·도해·무료 힌트 포함`;
         }
       }
 
-      const rawList = Array.isArray(data.questions) ? data.questions : [];
+      const rawList = Array.isArray(data.questions)
+        ? data.questions.filter(q => (q.ai_meta?.assistant || q.assistant) !== "bird")
+        : [];
       state.questions = rawList.map(q => shuffleQuestionOptions(q));
       state.currentIndex = 0;
       state.userAnswers = {};
@@ -1936,7 +1937,7 @@
         saveActiveQuizSession();
       }
     } catch (e) {
-      if (DOM.questionText) DOM.questionText.textContent = "AI 신작 5제를 불러오지 못했습니다. 네트워크를 확인해주세요.";
+      if (DOM.questionText) DOM.questionText.textContent = "AI 신작 10제를 불러오지 못했습니다. 네트워크를 확인해주세요.";
     }
   }
 
@@ -2967,11 +2968,11 @@
       const rewardRes = claimAiDailyCompletionReward(state, setDate, score, multiplier);
       state.todayScore = Math.max(state.todayScore || 0, score);
 
-      if (DOM.resultTitle) DOM.resultTitle.textContent = `🤖 AI 3비서 신작 ${total}제 완료!`;
+      if (DOM.resultTitle) DOM.resultTitle.textContent = `🤖 AI 신작 ${total}제 완료!`;
       if (DOM.resultSubtitle) {
         DOM.resultSubtitle.textContent = rewardRes.alreadyClaimed
           ? `${setDate} 세트는 이미 포인트를 적립하셨습니다. 복습으로 실력을 다져 보세요!`
-          : `뮤즈·피클·버드 3비서 신작 ${total}제 완주! (+${rewardRes.pointsAdded}P 적립)`;
+          : `뮤즈·피클 AI 신작 ${total}제 완주! (+${rewardRes.pointsAdded}P 적립)`;
       }
 
       state.pointMultiplier = 1;

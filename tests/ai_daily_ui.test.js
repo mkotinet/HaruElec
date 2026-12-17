@@ -16,7 +16,7 @@ const app = require("../public/js/app.js");
 console.log("🎨 Testing HaruElec AI Daily UI, Zero-Cost Muse Hint & Reward Guard...");
 
 // 1. Version bump check
-assert.strictEqual(app.CURRENT_APP_VERSION, "4.2.0", `Expected CURRENT_APP_VERSION 4.2.0, got ${app.CURRENT_APP_VERSION}`);
+assert.strictEqual(app.CURRENT_APP_VERSION, "4.2.1", `Expected CURRENT_APP_VERSION 4.2.1, got ${app.CURRENT_APP_VERSION}`);
 
 // 2. isFreeHintQuestion helper
 assert.strictEqual(typeof app.isFreeHintQuestion, "function", "isFreeHintQuestion must be exported");
@@ -116,8 +116,9 @@ assert.ok(indexHtml.includes('id="aiDailyFilterBar"'), "index.html must include 
 assert.ok(indexHtml.includes('id="museHintWrap"'), "index.html must include #museHintWrap");
 assert.ok(indexHtml.includes('id="btnToggleMuseHint"'), "index.html must include #btnToggleMuseHint");
 assert.ok(indexHtml.includes('id="museHintBody"'), "index.html must include #museHintBody");
-assert.ok(indexHtml.includes("?v=4.2.0"), "index.html must reference v4.2.0 assets");
-assert.ok(indexHtml.includes("AI 신작 15제"), "index.html must label AI 신작 15제 mode");
+assert.ok(indexHtml.includes("?v=4.2.1"), "index.html must reference v4.2.1 assets");
+assert.ok(indexHtml.includes("AI 신작 10제"), "index.html must label AI 신작 10제 mode");
+assert.ok(!indexHtml.includes('data-assistant="bird"'), "index.html must NOT include Bird filter button");
 
 // 7. Rich content block parser (tables, circuit diagrams, safe inline images, XSS blocking)
 assert.strictEqual(typeof app.parseRichBlocks, "function", "parseRichBlocks must be exported");
