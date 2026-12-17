@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const CURRENT_APP_VERSION = "4.2.1";
+  const CURRENT_APP_VERSION = "4.2.2";
 
   // Global HTML Escape Helper (XSS Defense across all dynamic innerHTML sinks)
   function escapeHtml(str) {
@@ -1213,7 +1213,8 @@
   }
 
   function parseRichBlocks(rawText) {
-    const text = normalizeBareLatex(rawText);
+    const normalizedBreaks = String(rawText == null ? "" : rawText).replace(/<br\s*\/?>/gi, "\n");
+    const text = normalizeBareLatex(normalizedBreaks);
     const lines = text.split(/\r?\n/);
     const blocks = [];
     let paraBuf = [];

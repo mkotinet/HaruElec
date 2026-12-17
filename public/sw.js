@@ -1,14 +1,14 @@
 /**
- * 하루 10제 전기기사 (HaruElec) - PWA Service Worker & Web Push Engine (v4.2.1)
+ * 하루 10제 전기기사 (HaruElec) - PWA Service Worker & Web Push Engine (v4.2.2)
  * Handles App Shell Precaching, Network-First Caching, Background Push & Realtime Message Routing
  */
 
-const CACHE_NAME = 'haruelec-pwa-v4.2.1';
+const CACHE_NAME = 'haruelec-pwa-v4.2.2';
 const APP_SHELL_URLS = [
   '/',
   '/index.html',
-  '/css/style.css?v=4.2.1',
-  '/js/app.js?v=4.2.1',
+  '/css/style.css?v=4.2.2',
+  '/js/app.js?v=4.2.2',
   '/public/icons/icon-192.png',
   '/public/icons/icon-512.png'
 ];

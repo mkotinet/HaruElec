@@ -16,7 +16,7 @@ const app = require("../public/js/app.js");
 console.log("🎨 Testing HaruElec AI Daily UI, Zero-Cost Muse Hint & Reward Guard...");
 
 // 1. Version bump check
-assert.strictEqual(app.CURRENT_APP_VERSION, "4.2.1", `Expected CURRENT_APP_VERSION 4.2.1, got ${app.CURRENT_APP_VERSION}`);
+assert.strictEqual(app.CURRENT_APP_VERSION, "4.2.2", `Expected CURRENT_APP_VERSION 4.2.2, got ${app.CURRENT_APP_VERSION}`);
 
 // 2. isFreeHintQuestion helper
 assert.strictEqual(typeof app.isFreeHintQuestion, "function", "isFreeHintQuestion must be exported");
@@ -116,7 +116,7 @@ assert.ok(indexHtml.includes('id="aiDailyFilterBar"'), "index.html must include 
 assert.ok(indexHtml.includes('id="museHintWrap"'), "index.html must include #museHintWrap");
 assert.ok(indexHtml.includes('id="btnToggleMuseHint"'), "index.html must include #btnToggleMuseHint");
 assert.ok(indexHtml.includes('id="museHintBody"'), "index.html must include #museHintBody");
-assert.ok(indexHtml.includes("?v=4.2.1"), "index.html must reference v4.2.1 assets");
+assert.ok(indexHtml.includes("?v=4.2.2"), "index.html must reference v4.2.2 assets");
 assert.ok(indexHtml.includes("AI 신작 10제"), "index.html must label AI 신작 10제 mode");
 assert.ok(!indexHtml.includes('data-assistant="bird"'), "index.html must NOT include Bird filter button");
 
@@ -152,5 +152,11 @@ const imgBlocks = blocks.filter(b => b.type === "image");
 assert.strictEqual(imgBlocks.length, 1, "Must keep safe https image and drop javascript: XSS image");
 assert.strictEqual(imgBlocks[0].alt, "등가회로");
 assert.strictEqual(imgBlocks[0].url, "https://elec.danminlove.com/snapshots/cbt/sample.webp");
+
+// 8. <br> / <br/> tags in AI explanations convert cleanly to newlines with zero literal "<br>"
+const brBlocks = app.parseRichBlocks("【공식 출처】 전기자기학<br>【상세 풀이】 $H = 10/\\pi$<br/>【오답 분석】 1번 오답");
+assert.strictEqual(brBlocks.length, 1);
+assert.ok(!brBlocks[0].text.includes("<br"), "Literal <br> tags must be converted to newlines");
+assert.ok(brBlocks[0].text.includes("\n【상세 풀이】"), "Line break must be inserted at <br>");
 
 console.log("✅ All HaruElec AI Daily UI & Muse Hint tests passed!");
