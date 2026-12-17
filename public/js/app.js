@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const CURRENT_APP_VERSION = "4.2.2";
+  const CURRENT_APP_VERSION = "4.3.0";
 
   // Global HTML Escape Helper (XSS Defense across all dynamic innerHTML sinks)
   function escapeHtml(str) {
@@ -202,6 +202,7 @@
     subjectStats: {}, // { [subject_id]: { correct: number, total: number } }
     inboxMessages: [],
     selectedAiAssistant: "all",
+    selectedAiDate: "",
     aiDailySetDate: "",
     aiDailyMeta: null,
     aiDailyRewardDates: []
@@ -324,6 +325,8 @@
     get filterHasImageBtn() { return $("filterHasImageBtn"); },
     get aiDailyFilterBar() { return $("aiDailyFilterBar"); },
     get aiAssistantChips() { return $$("#aiAssistantButtons .ai-assistant-chip"); },
+    get aiDailyDateSelect() { return $("aiDailyDateSelect"); },
+    get aiBankTotalPill() { return $("aiBankTotalPill"); },
     get aiDailyMetaInfo() { return $("aiDailyMetaInfo"); },
     get museHintWrap() { return $("museHintWrap"); },
     get btnToggleMuseHint() { return $("btnToggleMuseHint"); },
@@ -611,6 +614,7 @@
       examTrack: customState.examTrack || "written",
       selectedLevel: customState.selectedLevel || 1,
       selectedAiAssistant: customState.selectedAiAssistant || "all",
+      selectedAiDate: customState.selectedAiDate || "",
       aiDailySetDate: customState.aiDailySetDate || "",
       currentRound: customState.currentRound || 1,
       currentIndex: customState.currentIndex || 0,
@@ -676,6 +680,9 @@
       }
       if (typeof session.selectedAiAssistant === "string") {
         targetState.selectedAiAssistant = session.selectedAiAssistant || "all";
+      }
+      if (typeof session.selectedAiDate === "string") {
+        targetState.selectedAiDate = session.selectedAiDate;
       }
       if (typeof session.aiDailySetDate === "string") {
         targetState.aiDailySetDate = session.aiDailySetDate;
@@ -1878,11 +1885,19 @@
     }
   }
 
-  // Load AI Duo Daily 10 Questions (Muse 5 + Pickle 5)
-  async function loadAiDailyQuestions(assistant = state.selectedAiAssistant || "all") {
+  // Load AI Duo Daily 10 Questions (Muse 5 + Pickle 5) with Past-Date Selector
+  async function loadAiDailyQuestions(
+    assistant = state.selectedAiAssistant || "all",
+    dateOverride = state.selectedAiDate || ""
+  ) {
     try {
       const normalized = ["all", "muse", "pickle"].includes(assistant) ? assistant : "all";
+      const targetDate = (typeof dateOverride === "string" && /^\d{4}-\d{2}-\d{2}$/.test(dateOverride.trim()))
+        ? dateOverride.trim()
+        : "";
       state.selectedAiAssistant = normalized;
+      state.selectedAiDate = targetDate;
+
       if (DOM.aiAssistantChips) {
         DOM.aiAssistantChips.forEach(btn => {
           btn.classList.toggle("active", btn.dataset.assistant === normalized);
@@ -1894,12 +1909,44 @@
         roundBadge.classList.remove("hidden");
       }
       if (DOM.questionText) {
-        DOM.questionText.textContent = "뮤즈·피클 2비서의 오늘의 전기기사 신작 문항을 불러오는 중입니다...";
+        DOM.questionText.textContent = "뮤즈·피클 2비서의 전기기사 신작 문항을 불러오는 중입니다...";
       }
-      const res = await fetch(`/api/questions/ai-daily?date=${encodeURIComponent(state.todayDateStr)}&assistant=${encodeURIComponent(normalized)}`);
+      const queryDate = targetDate || state.todayDateStr;
+      const res = await fetch(`/api/questions/ai-daily?date=${encodeURIComponent(queryDate)}&assistant=${encodeURIComponent(normalized)}`);
       const data = await res.json();
       state.aiDailyMeta = data;
       state.aiDailySetDate = data.setDate || data.date || state.todayDateStr;
+
+      // Populate past-date selector & accumulated AI question pill
+      const avail = Array.isArray(data.availableDates) ? data.availableDates : [];
+      if (DOM.aiDailyDateSelect) {
+        DOM.aiDailyDateSelect.replaceChildren();
+        if (avail.length === 0) {
+          const opt = document.createElement("option");
+          opt.value = "";
+          opt.textContent = "출제 대기 중 (03:00 KST)";
+          DOM.aiDailyDateSelect.appendChild(opt);
+        } else {
+          avail.forEach((item) => {
+            const opt = document.createElement("option");
+            opt.value = item.date;
+            const isToday = item.date === state.todayDateStr;
+            opt.textContent = isToday
+              ? `${item.date} (오늘 · ${item.total}제)`
+              : `${item.date} (${item.total}제)`;
+            DOM.aiDailyDateSelect.appendChild(opt);
+          });
+          if (data.setDate) {
+            DOM.aiDailyDateSelect.value = data.setDate;
+          }
+        }
+      }
+      if (DOM.aiBankTotalPill) {
+        const accTotal = Number(data.totalAccumulatedAi) || avail.reduce((s, x) => s + (x.total || 0), 0);
+        DOM.aiBankTotalPill.textContent = avail.length > 0
+          ? `누적 AI ${accTotal}제 · ${avail.length}일`
+          : "누적 AI 0제";
+      }
 
       const summary = data.assistantsSummary || { muse: 0, pickle: 0 };
       const totalAll = (summary.muse || 0) + (summary.pickle || 0);
@@ -1921,7 +1968,7 @@
         } else if (data.isLatestFallback) {
           DOM.aiDailyMetaInfo.textContent = `📅 최근 출제 세트 (${data.setDate}) · 전체 ${totalAll}문항(현재 ${data.total}문항) · 표·도해·무료 힌트 포함`;
         } else {
-          DOM.aiDailyMetaInfo.textContent = `📅 ${data.setDate} 새벽 03:00 KST 출제 · 전체 ${totalAll}문항(뮤즈 ${summary.muse || 0} · 피클 ${summary.pickle || 0}) · 표·도해·무료 힌트 포함`;
+          DOM.aiDailyMetaInfo.textContent = `📅 ${data.setDate} 출제 세트 · 전체 ${totalAll}문항(뮤즈 ${summary.muse || 0} · 피클 ${summary.pickle || 0}) · 표·도해·무료 힌트 포함`;
         }
       }
 
@@ -3974,13 +4021,19 @@
     }
     if (DOM.reviewWrongBtn) DOM.reviewWrongBtn.addEventListener("click", () => switchMode("wrong"));
 
-    // AI Trio Assistant Filter Chips & Free Muse Hint Toggle
+    // AI Duo Assistant Filter Chips, Past-Date Selector & Free Muse Hint Toggle
     if (DOM.aiAssistantChips && DOM.aiAssistantChips.length > 0) {
       DOM.aiAssistantChips.forEach(chip => {
         chip.addEventListener("click", () => {
           const targetAssistant = chip.dataset.assistant || "all";
-          loadAiDailyQuestions(targetAssistant);
+          loadAiDailyQuestions(targetAssistant, state.selectedAiDate || "");
         });
+      });
+    }
+    if (DOM.aiDailyDateSelect) {
+      DOM.aiDailyDateSelect.addEventListener("change", (e) => {
+        const pickedDate = (e.target && e.target.value) ? e.target.value : "";
+        loadAiDailyQuestions(state.selectedAiAssistant || "all", pickedDate);
       });
     }
     if (DOM.btnToggleMuseHint) {

@@ -1137,14 +1137,27 @@ function createServerHandler() {
         const requestedDate = (parsedUrl.searchParams.get("date") || getKSTDateString()).trim();
         const assistantFilter = (parsedUrl.searchParams.get("assistant") || "all").trim().toLowerCase();
         const store = loadAiDailySets();
-        const availableDates = Object.keys(store.sets || {}).sort();
+        const sortedAsc = Object.keys(store.sets || {}).sort();
+        const availableDatesMeta = [...sortedAsc].reverse().map((dKey) => {
+          const s = store.sets[dKey] || {};
+          const sum = s.assistantsSummary || {};
+          const muse = Number(sum.muse) || 0;
+          const pickle = Number(sum.pickle) || 0;
+          return {
+            date: dKey,
+            total: Array.isArray(s.questionIds) ? s.questionIds.length : (muse + pickle),
+            muse,
+            pickle
+          };
+        });
+        const totalAccumulatedAi = availableDatesMeta.reduce((acc, item) => acc + (item.total || 0), 0);
 
         let setDate = null;
         let isLatestFallback = false;
         if (store.sets && store.sets[requestedDate]) {
           setDate = requestedDate;
-        } else if (availableDates.length > 0) {
-          setDate = availableDates[availableDates.length - 1];
+        } else if (sortedAsc.length > 0) {
+          setDate = sortedAsc[sortedAsc.length - 1];
           isLatestFallback = true;
         }
 
@@ -1156,6 +1169,8 @@ function createServerHandler() {
             isLatestFallback: false,
             scheduledHourKst: 3,
             assistantsSummary: { muse: 0, pickle: 0, bird: 0 },
+            availableDates: [],
+            totalAccumulatedAi: 0,
             total: 0,
             questions: []
           });
@@ -1184,6 +1199,8 @@ function createServerHandler() {
           isLatestFallback,
           scheduledHourKst: 3,
           assistantsSummary: entry.assistantsSummary || { muse: 0, pickle: 0, bird: 0 },
+          availableDates: availableDatesMeta,
+          totalAccumulatedAi,
           total: list.length,
           questions: list
         });

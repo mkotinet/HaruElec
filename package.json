@@ -1,6 +1,6 @@
 {
   "name": "haru-elec",
-  "version": "4.2.2",
+  "version": "4.3.0",
   "description": "전기기사 필기 및 실기 시험 하루 10문제 CBT & 스냅샷 문제은행 웹 애플리케이션",
   "main": "server.js",
   "scripts": {

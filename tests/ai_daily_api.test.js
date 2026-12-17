@@ -165,6 +165,9 @@ async function runTests() {
     assert.strictEqual(getAll.data.isLatestFallback, false);
     assert.strictEqual(getAll.data.scheduledHourKst, 3);
     assert.strictEqual(getAll.data.total, 5);
+    assert.ok(Array.isArray(getAll.data.availableDates) && getAll.data.availableDates.length >= 1, "availableDates must list stored AI sets");
+    assert.strictEqual(getAll.data.availableDates[0].date, testDate);
+    assert.ok(getAll.data.totalAccumulatedAi >= 5, "totalAccumulatedAi must count accumulated AI questions");
     getAll.data.questions.forEach((q) => {
       assert.strictEqual(q.free_hint, true, "All AI daily questions must have free_hint=true");
       if (q.subject_id === 4) {

@@ -1,17 +1,17 @@
 # Graph Report - HaruElec  (2026-12-17)
 
 ## Corpus Check
-- 58 files · ~174,699 words
+- 58 files · ~175,082 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 9 file(s) not represented in the graph (top: .apk 3, .ipa 3, (none) 2)
 
 ## Summary
-- 763 nodes · 1289 edges · 43 communities (36 shown, 7 thin omitted)
+- 765 nodes · 1291 edges · 44 communities (37 shown, 7 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 58 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8d88695b`
+- Built from commit: `ad975150`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -35,6 +35,7 @@
 - pdf_snapshot_extractor.py
 - ref_path
 - security_and_bugfixes.test.js
+- ref_fs
 - generate_pwa_icons.sh
 - public/sw.js
 - sw.js
@@ -85,15 +86,15 @@
 ## Import Cycles
 - None detected.
 
-## Communities (43 total, 7 thin omitted)
+## Communities (44 total, 7 thin omitted)
 
 ### Community 0 - "server.js"
 Cohesion: 0.05
 Nodes (34): AI_ASSISTANT_META, AI_DAILY_SETS_FILE, ALLOWED_CORS_ORIGINS, ALLOWED_ORIGIN_TYPES, ALLOWED_SNAPSHOT_EXTS, authRateMap, crypto, CUSTOM_QUESTIONS_FILE (+26 more)
 
 ### Community 1 - "app.js"
-Cohesion: 0.06
-Nodes (92): appendFormattedInline(), apply5050ToCurrentOptions(), checkAppVersionUpdate(), checkDateTransition(), checkUnreadMessages(), checkWhatsNewPopup(), claimAiDailyCompletionReward(), clearActiveQuizSession() (+84 more)
+Cohesion: 0.07
+Nodes (86): apply5050ToCurrentOptions(), checkAppVersionUpdate(), checkDateTransition(), checkUnreadMessages(), checkWhatsNewPopup(), claimAiDailyCompletionReward(), clearActiveQuizSession(), closeLuckyBox() (+78 more)
 
 ### Community 2 - "build_questions.js"
 Cohesion: 0.18
@@ -124,8 +125,8 @@ Cohesion: 0.10
 Nodes (12): allQuestions, fs, levelNames, outPath, path, sub1, sub2, sub3 (+4 more)
 
 ### Community 11 - "ref_assert"
-Cohesion: 0.12
-Nodes (22): awardShieldForConsecutivePerfect(), isServerVersionNewer(), processShieldDecision(), rollLuckyBoxReward(), useItem2xLogic(), useItem5050Logic(), useItemCloverLogic(), useItemHeartLogic() (+14 more)
+Cohesion: 0.09
+Nodes (26): awardShieldForConsecutivePerfect(), isServerVersionNewer(), processShieldDecision(), rollLuckyBoxReward(), selectUnsolvedFirstQuestions(), shuffleArray(), useItem2xLogic(), useItem5050Logic() (+18 more)
 
 ### Community 12 - "createServerHandler"
 Cohesion: 0.10
@@ -152,12 +153,16 @@ Cohesion: 0.09
 Nodes (10): crop_webp(), extract_exam_pair(), find_explanation_bbox_map(), find_question_bbox_map(), has_all_four_choices(), main(), parse_stem_and_options(), parse_teacher_answers() (+2 more)
 
 ### Community 18 - "ref_path"
-Cohesion: 0.18
-Nodes (8): dataDir, fs, path, questions, fs, levelNames, path, upgradedExisting
+Cohesion: 0.25
+Nodes (4): fs, levelNames, path, upgradedExisting
 
 ### Community 19 - "security_and_bugfixes.test.js"
 Cohesion: 0.23
 Nodes (11): mergeServerUserIntoState(), hashPassword(), hashPasswordLegacy(), verifyPassword(), assert, crypto, fs, http (+3 more)
+
+### Community 20 - "ref_fs"
+Cohesion: 0.33
+Nodes (4): dataDir, fs, path, questions
 
 ### Community 24 - "atomicWriteJSON"
 Cohesion: 0.22
@@ -212,8 +217,8 @@ Cohesion: 0.50
 Nodes (4): assert, http, request(), runTests()
 
 ### Community 37 - "openSnapshotLightbox"
-Cohesion: 0.28
-Nodes (9): isTableSeparatorLine(), normalizeBareLatex(), normalizeImageList(), openSnapshotLightbox(), parseRichBlocks(), parseTableRow(), renderMediaGallery(), sanitizeExternalUrl() (+1 more)
+Cohesion: 0.24
+Nodes (11): appendFormattedInline(), isTableSeparatorLine(), normalizeBareLatex(), normalizeImageList(), openSnapshotLightbox(), parseRichBlocks(), parseTableRow(), renderMediaGallery() (+3 more)
 
 ### Community 38 - "startServer"
 Cohesion: 0.47
@@ -224,7 +229,7 @@ Cohesion: 0.60
 Nodes (4): assert, http, request(), runTests()
 
 ### Community 42 - "build_300_questions.js"
-Cohesion: 0.17
+Cohesion: 0.20
 Nodes (7): allQuestions, fs, levelNames, new50, normalized, path, stats
 
 ### Community 43 - "validateImportedQuestion"
@@ -246,7 +251,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `runTests()` connect `server.test.js` to `startServer`?**
   _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **Should `app.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.06360100663463739 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07110398289227479 - nodes in this community are weakly interconnected._
 - **Why does `escapeHtml()` connect `app.js` to `security_and_bugfixes.test.js`, `app.js`?**
   _High betweenness centrality (0.004) - this node is a cross-community bridge._
 - **Should `haruelec` be split into smaller, more focused modules?**

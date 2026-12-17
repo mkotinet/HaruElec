@@ -16,7 +16,7 @@ const app = require("../public/js/app.js");
 console.log("🎨 Testing HaruElec AI Daily UI, Zero-Cost Muse Hint & Reward Guard...");
 
 // 1. Version bump check
-assert.strictEqual(app.CURRENT_APP_VERSION, "4.2.2", `Expected CURRENT_APP_VERSION 4.2.2, got ${app.CURRENT_APP_VERSION}`);
+assert.strictEqual(app.CURRENT_APP_VERSION, "4.3.0", `Expected CURRENT_APP_VERSION 4.3.0, got ${app.CURRENT_APP_VERSION}`);
 
 // 2. isFreeHintQuestion helper
 assert.strictEqual(typeof app.isFreeHintQuestion, "function", "isFreeHintQuestion must be exported");
@@ -96,6 +96,7 @@ const saved = app.saveActiveQuizSession({
   todayDateStr: today,
   mode: "ai_daily",
   selectedAiAssistant: "muse",
+  selectedAiDate: "2026-12-16",
   aiDailySetDate: today,
   currentIndex: 2,
   questions: [{ id: 90001, question: "AI Q1", options: ["1", "2", "3", "4"], answer: 1 }],
@@ -107,6 +108,7 @@ const restored = app.restoreActiveQuizSession(restoredTarget);
 assert.strictEqual(restored, true);
 assert.strictEqual(restoredTarget.mode, "ai_daily");
 assert.strictEqual(restoredTarget.selectedAiAssistant, "muse");
+assert.strictEqual(restoredTarget.selectedAiDate, "2026-12-16");
 assert.strictEqual(restoredTarget.aiDailySetDate, today);
 
 // 6. HTML & SW static markup checks
@@ -116,7 +118,9 @@ assert.ok(indexHtml.includes('id="aiDailyFilterBar"'), "index.html must include 
 assert.ok(indexHtml.includes('id="museHintWrap"'), "index.html must include #museHintWrap");
 assert.ok(indexHtml.includes('id="btnToggleMuseHint"'), "index.html must include #btnToggleMuseHint");
 assert.ok(indexHtml.includes('id="museHintBody"'), "index.html must include #museHintBody");
-assert.ok(indexHtml.includes("?v=4.2.2"), "index.html must reference v4.2.2 assets");
+assert.ok(indexHtml.includes("?v=4.3.0"), "index.html must reference v4.3.0 assets");
+assert.ok(indexHtml.includes('id="aiDailyDateSelect"'), "index.html must include past-date selector #aiDailyDateSelect");
+assert.ok(indexHtml.includes('id="aiBankTotalPill"'), "index.html must include accumulated counter #aiBankTotalPill");
 assert.ok(indexHtml.includes("AI 신작 10제"), "index.html must label AI 신작 10제 mode");
 assert.ok(!indexHtml.includes('data-assistant="bird"'), "index.html must NOT include Bird filter button");
 

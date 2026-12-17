@@ -1,17 +1,17 @@
 # Graph Report - HaruElec  (2026-12-17)
 
 ## Corpus Check
-- 58 files · ~174,516 words
+- 58 files · ~174,699 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 9 file(s) not represented in the graph (top: .apk 3, .ipa 3, (none) 2)
 
 ## Summary
-- 762 nodes · 1288 edges · 42 communities (36 shown, 6 thin omitted)
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 58 edges (avg confidence: 0.85)
+- 763 nodes · 1289 edges · 43 communities (36 shown, 7 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 58 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a3f3944c`
+- Built from commit: `8d88695b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -22,6 +22,7 @@
 - ref_http
 - haruelec
 - package.json
+- openPwaGuideModal
 - merge_question_bank.js
 - playTone
 - build_250_questions.js
@@ -84,15 +85,15 @@
 ## Import Cycles
 - None detected.
 
-## Communities (42 total, 6 thin omitted)
+## Communities (43 total, 7 thin omitted)
 
 ### Community 0 - "server.js"
 Cohesion: 0.05
 Nodes (34): AI_ASSISTANT_META, AI_DAILY_SETS_FILE, ALLOWED_CORS_ORIGINS, ALLOWED_ORIGIN_TYPES, ALLOWED_SNAPSHOT_EXTS, authRateMap, crypto, CUSTOM_QUESTIONS_FILE (+26 more)
 
 ### Community 1 - "app.js"
-Cohesion: 0.07
-Nodes (90): appendFormattedInline(), apply5050ToCurrentOptions(), checkAppVersionUpdate(), checkDateTransition(), checkUnreadMessages(), checkWhatsNewPopup(), claimAiDailyCompletionReward(), clearActiveQuizSession() (+82 more)
+Cohesion: 0.06
+Nodes (92): appendFormattedInline(), apply5050ToCurrentOptions(), checkAppVersionUpdate(), checkDateTransition(), checkUnreadMessages(), checkWhatsNewPopup(), claimAiDailyCompletionReward(), clearActiveQuizSession() (+84 more)
 
 ### Community 2 - "build_questions.js"
 Cohesion: 0.18
@@ -123,8 +124,8 @@ Cohesion: 0.10
 Nodes (12): allQuestions, fs, levelNames, outPath, path, sub1, sub2, sub3 (+4 more)
 
 ### Community 11 - "ref_assert"
-Cohesion: 0.09
-Nodes (26): awardShieldForConsecutivePerfect(), isServerVersionNewer(), processShieldDecision(), rollLuckyBoxReward(), selectUnsolvedFirstQuestions(), shuffleArray(), useItem2xLogic(), useItem5050Logic() (+18 more)
+Cohesion: 0.12
+Nodes (22): awardShieldForConsecutivePerfect(), isServerVersionNewer(), processShieldDecision(), rollLuckyBoxReward(), useItem2xLogic(), useItem5050Logic(), useItemCloverLogic(), useItemHeartLogic() (+14 more)
 
 ### Community 12 - "createServerHandler"
 Cohesion: 0.10
@@ -175,8 +176,8 @@ Cohesion: 0.20
 Nodes (9): appJsCode, assert, fn, fs, imgQ, lockedQ, path, positions (+1 more)
 
 ### Community 28 - "ai_daily_ui.test.js"
-Cohesion: 0.09
-Nodes (22): aiHintRes, aiOriginHintRes, assert, blocks, diagBlock, firstClaim, fs, imgBlocks (+14 more)
+Cohesion: 0.08
+Nodes (23): aiHintRes, aiOriginHintRes, assert, blocks, brBlocks, diagBlock, firstClaim, fs (+15 more)
 
 ### Community 29 - "qnet_public_api.js"
 Cohesion: 0.29
@@ -231,7 +232,7 @@ Cohesion: 0.67
 Nodes (3): containsTemplatePlaceholder(), isSafeMediaUrl(), validateImportedQuestion()
 
 ## Knowledge Gaps
-- **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
@@ -245,7 +246,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `runTests()` connect `server.test.js` to `startServer`?**
   _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **Should `app.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.06642246642246642 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06360100663463739 - nodes in this community are weakly interconnected._
 - **Why does `escapeHtml()` connect `app.js` to `security_and_bugfixes.test.js`, `app.js`?**
   _High betweenness centrality (0.004) - this node is a cross-community bridge._
 - **Should `haruelec` be split into smaller, more focused modules?**
