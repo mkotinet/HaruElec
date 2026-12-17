@@ -18,15 +18,15 @@
     "semantic_hash": "94ac6b07752a7afa4360a9174b58ec44"
   },
   "package.json": {
-    "mtime": 1797475801.0725188,
-    "seen": 1797475950.6502662,
-    "ast_hash": "1119c2deeb701821a85f2e6c09d9d468",
+    "mtime": 1797477798.476022,
+    "seen": 1797477978.575016,
+    "ast_hash": "c698325f5669d23c81fb1877c0c62c4d",
     "semantic_hash": ""
   },
   "public/js/app.js": {
-    "mtime": 1797475800.4976969,
-    "seen": 1797475950.6502678,
-    "ast_hash": "37ced7f37784ceef370abe09916bcb37",
+    "mtime": 1797477797.7193437,
+    "seen": 1797477978.575018,
+    "ast_hash": "a250d4ffeb17a25955d15cb72779b956",
     "semantic_hash": ""
   },
   "scripts/build_questions.js": {
@@ -132,9 +132,9 @@
     "semantic_hash": ""
   },
   "version.json": {
-    "mtime": 1797475800.7323637,
-    "seen": 1797475950.65033,
-    "ast_hash": "ed2d1811495d3ad487b1d732d5cac613",
+    "mtime": 1797477798.08124,
+    "seen": 1797477978.575083,
+    "ast_hash": "29c60303246c91b75ca943896b09e02e",
     "semantic_hash": ""
   },
   "README.md": {
@@ -162,9 +162,9 @@
     "semantic_hash": ""
   },
   "public/index.html": {
-    "mtime": 1797475800.6114392,
-    "seen": 1797475950.650343,
-    "ast_hash": "53fb86c902678f8dcb7abf90c400f545",
+    "mtime": 1797477797.8299189,
+    "seen": 1797477978.5750961,
+    "ast_hash": "f7e8a2089e05339b81488e7e70e7a9c5",
     "semantic_hash": ""
   },
   "\uae30\uc220\ub808\ud3ec\ud2b8.md": {
@@ -174,9 +174,9 @@
     "semantic_hash": ""
   },
   "\uc81c\uc791\ud788\uc2a4\ud1a0\ub9ac.md": {
-    "mtime": 1797457829.3758547,
-    "seen": 1797457844.147839,
-    "ast_hash": "7f6ad9c4d52dd6d4ad5a042757bae095",
+    "mtime": 1797477961.445801,
+    "seen": 1797477978.575098,
+    "ast_hash": "c1baedbdcb2aadc058c470476b155f77",
     "semantic_hash": ""
   },
   "scripts/build_250_questions.js": {
@@ -276,9 +276,9 @@
     "semantic_hash": ""
   },
   "public/sw.js": {
-    "mtime": 1797475800.847941,
-    "seen": 1797475950.65027,
-    "ast_hash": "f58c61cd23616258122e580031141519",
+    "mtime": 1797477798.2025034,
+    "seen": 1797477978.57502,
+    "ast_hash": "9c395217c163f33e40115cbd044c40d8",
     "semantic_hash": ""
   },
   "scripts/generate_mobile_binaries.py": {
@@ -294,9 +294,9 @@
     "semantic_hash": ""
   },
   "sw.js": {
-    "mtime": 1797475800.9594758,
-    "seen": 1797475950.650301,
-    "ast_hash": "f58c61cd23616258122e580031141519",
+    "mtime": 1797477798.3221087,
+    "seen": 1797477978.575052,
+    "ast_hash": "9c395217c163f33e40115cbd044c40d8",
     "semantic_hash": ""
   },
   "tests/messages_api.test.js": {
@@ -1008,9 +1008,9 @@
     "semantic_hash": ""
   },
   "tests/ai_daily_ui.test.js": {
-    "mtime": 1797475801.2225416,
-    "seen": 1797475950.650303,
-    "ast_hash": "85d91e4025cf504b9f63a36efa28e12a",
+    "mtime": 1797477753.311532,
+    "seen": 1797477978.5750551,
+    "ast_hash": "b2e71671ad69588618a2234c2902e71c",
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-12-17-haruelec-v41-ai-trio-daily-plan.md": {

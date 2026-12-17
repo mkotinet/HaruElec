@@ -16,7 +16,7 @@ const app = require("../public/js/app.js");
 console.log("🎨 Testing HaruElec AI Daily UI, Zero-Cost Muse Hint & Reward Guard...");
 
 // 1. Version bump check
-assert.strictEqual(app.CURRENT_APP_VERSION, "4.1.1", `Expected CURRENT_APP_VERSION 4.1.1, got ${app.CURRENT_APP_VERSION}`);
+assert.strictEqual(app.CURRENT_APP_VERSION, "4.2.0", `Expected CURRENT_APP_VERSION 4.2.0, got ${app.CURRENT_APP_VERSION}`);
 
 // 2. isFreeHintQuestion helper
 assert.strictEqual(typeof app.isFreeHintQuestion, "function", "isFreeHintQuestion must be exported");
@@ -116,6 +116,40 @@ assert.ok(indexHtml.includes('id="aiDailyFilterBar"'), "index.html must include 
 assert.ok(indexHtml.includes('id="museHintWrap"'), "index.html must include #museHintWrap");
 assert.ok(indexHtml.includes('id="btnToggleMuseHint"'), "index.html must include #btnToggleMuseHint");
 assert.ok(indexHtml.includes('id="museHintBody"'), "index.html must include #museHintBody");
-assert.ok(indexHtml.includes("?v=4.1.1"), "index.html must reference v4.1.1 assets");
+assert.ok(indexHtml.includes("?v=4.2.0"), "index.html must reference v4.2.0 assets");
+assert.ok(indexHtml.includes("AI 신작 15제"), "index.html must label AI 신작 15제 mode");
+
+// 7. Rich content block parser (tables, circuit diagrams, safe inline images, XSS blocking)
+assert.strictEqual(typeof app.parseRichBlocks, "function", "parseRichBlocks must be exported");
+const richSample = [
+  "아래 KEC 표를 참고하여 구하시오.",
+  "| 구분 | 시험전압 | 최소 절연저항 |",
+  "| --- | --- | --- |",
+  "| SELV/PELV | $250\\,\\text{V}$ | $0.5\\,\\text{M}\\Omega$ |",
+  "| $500\\,\\text{V}$ 이하 | $500\\,\\text{V}$ | $1.0\\,\\text{M}\\Omega$ |",
+  "",
+  "```circuit",
+  "V(+) ---[ R1 ]---+---[ R2 ]--- GND",
+  "```",
+  "",
+  "![등가회로](https://elec.danminlove.com/snapshots/cbt/sample.webp)",
+  "![XSS차단](javascript:alert(1))"
+].join("\n");
+
+const blocks = app.parseRichBlocks(richSample);
+const tableBlock = blocks.find(b => b.type === "table");
+assert.ok(tableBlock, "Must parse GFM Markdown table block");
+assert.deepStrictEqual(tableBlock.headers, ["구분", "시험전압", "최소 절연저항"]);
+assert.strictEqual(tableBlock.rows.length, 2);
+assert.strictEqual(tableBlock.rows[1][2], "$1.0\\,\\text{M}\\Omega$");
+
+const diagBlock = blocks.find(b => b.type === "diagram");
+assert.ok(diagBlock, "Must parse fenced diagram/code block");
+assert.ok(diagBlock.text.includes("[ R1 ]"));
+
+const imgBlocks = blocks.filter(b => b.type === "image");
+assert.strictEqual(imgBlocks.length, 1, "Must keep safe https image and drop javascript: XSS image");
+assert.strictEqual(imgBlocks[0].alt, "등가회로");
+assert.strictEqual(imgBlocks[0].url, "https://elec.danminlove.com/snapshots/cbt/sample.webp");
 
 console.log("✅ All HaruElec AI Daily UI & Muse Hint tests passed!");

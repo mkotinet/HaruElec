@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const CURRENT_APP_VERSION = "4.1.1";
+  const CURRENT_APP_VERSION = "4.2.0";
 
   // Global HTML Escape Helper (XSS Defense across all dynamic innerHTML sinks)
   function escapeHtml(str) {
@@ -1199,6 +1199,202 @@
     }).join("");
   }
 
+  // Safe GFM Markdown block parser (tables, fenced diagrams/code, inline images, paragraphs)
+  function parseTableRow(line) {
+    const trimmed = line.trim().replace(/^\|/, "").replace(/\|$/, "");
+    return trimmed.split("|").map(cell => cell.trim());
+  }
+
+  function isTableSeparatorLine(line) {
+    const trimmed = line.trim();
+    if (!trimmed.includes("|")) return false;
+    const cells = parseTableRow(trimmed);
+    return cells.length >= 2 && cells.every(c => /^:?-{2,}:?$/.test(c));
+  }
+
+  function parseRichBlocks(rawText) {
+    const text = normalizeBareLatex(rawText);
+    const lines = text.split(/\r?\n/);
+    const blocks = [];
+    let paraBuf = [];
+
+    const flushPara = () => {
+      if (paraBuf.length === 0) return;
+      const joined = paraBuf.join("\n").trim();
+      if (joined) blocks.push({ type: "paragraph", text: joined });
+      paraBuf = [];
+    };
+
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      const trimmed = line.trim();
+
+      // 1) Fenced code / circuit diagram block ```...```
+      if (trimmed.startsWith("```")) {
+        flushPara();
+        const lang = trimmed.slice(3).trim().toLowerCase();
+        const codeLines = [];
+        i++;
+        while (i < lines.length && !lines[i].trim().startsWith("```")) {
+          codeLines.push(lines[i]);
+          i++;
+        }
+        const codeText = codeLines.join("\n").trimEnd();
+        if (codeText) {
+          blocks.push({ type: "diagram", lang, text: codeText });
+        }
+        continue;
+      }
+
+      // 2) Standalone Markdown image ![alt](url)
+      const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
+      if (imgMatch) {
+        flushPara();
+        const safeUrl = sanitizeExternalUrl(imgMatch[2]);
+        if (safeUrl) {
+          blocks.push({
+            type: "image",
+            alt: (imgMatch[1] || "전기기사 도해 이미지").trim(),
+            url: safeUrl
+          });
+        }
+        continue;
+      }
+
+      // 3) GFM Markdown table (header line + |---|---| separator + body rows)
+      if (trimmed.includes("|") && i + 1 < lines.length && isTableSeparatorLine(lines[i + 1])) {
+        flushPara();
+        const headers = parseTableRow(trimmed);
+        i += 2;
+        const rows = [];
+        while (i < lines.length) {
+          const rTrim = lines[i].trim();
+          if (!rTrim || !rTrim.includes("|")) {
+            i--;
+            break;
+          }
+          const cells = parseTableRow(rTrim);
+          while (cells.length < headers.length) cells.push("");
+          rows.push(cells.slice(0, headers.length));
+          i++;
+        }
+        if (headers.length >= 2) {
+          blocks.push({ type: "table", headers, rows });
+        }
+        continue;
+      }
+
+      // 4) Blank line separates paragraphs
+      if (!trimmed) {
+        flushPara();
+        continue;
+      }
+
+      paraBuf.push(line);
+    }
+    flushPara();
+    return blocks;
+  }
+
+  function appendFormattedInline(parentEl, rawStr) {
+    const str = String(rawStr == null ? "" : rawStr);
+    const parts = str.split(/(\*\*[^*\n]+?\*\*)/g);
+    parts.forEach((seg, idx) => {
+      if (!seg) return;
+      if (idx % 2 === 1 && seg.startsWith("**") && seg.endsWith("**")) {
+        const strong = document.createElement("strong");
+        strong.textContent = seg.slice(2, -2);
+        parentEl.appendChild(strong);
+      } else {
+        parentEl.appendChild(document.createTextNode(seg));
+      }
+    });
+  }
+
+  function renderRichText(containerEl, rawText) {
+    if (!containerEl) return;
+    containerEl.replaceChildren();
+    const blocks = parseRichBlocks(rawText);
+    if (blocks.length === 0) {
+      containerEl.textContent = "";
+      return;
+    }
+
+    const inlineImages = blocks.filter(b => b.type === "image");
+
+    blocks.forEach((block) => {
+      if (block.type === "table") {
+        const wrap = document.createElement("div");
+        wrap.className = "rich-table-wrap";
+        const table = document.createElement("table");
+        table.className = "rich-table";
+        const thead = document.createElement("thead");
+        const headTr = document.createElement("tr");
+        block.headers.forEach((h) => {
+          const th = document.createElement("th");
+          appendFormattedInline(th, h);
+          headTr.appendChild(th);
+        });
+        thead.appendChild(headTr);
+        table.appendChild(thead);
+
+        const tbody = document.createElement("tbody");
+        block.rows.forEach((row) => {
+          const tr = document.createElement("tr");
+          row.forEach((cell) => {
+            const td = document.createElement("td");
+            appendFormattedInline(td, cell);
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        wrap.appendChild(table);
+        containerEl.appendChild(wrap);
+      } else if (block.type === "diagram") {
+        const pre = document.createElement("pre");
+        pre.className = "rich-diagram-block";
+        const code = document.createElement("code");
+        code.textContent = block.text;
+        pre.appendChild(code);
+        containerEl.appendChild(pre);
+      } else if (block.type === "image") {
+        const card = document.createElement("figure");
+        card.className = "rich-inline-img-card";
+        const img = document.createElement("img");
+        img.src = block.url;
+        img.alt = block.alt;
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.addEventListener("click", () => {
+          const idx = inlineImages.findIndex(item => item.url === block.url);
+          openSnapshotLightbox(
+            inlineImages.map(item => ({ url: item.url, alt: item.alt, caption: item.alt })),
+            Math.max(0, idx)
+          );
+        });
+        card.appendChild(img);
+        if (block.alt) {
+          const cap = document.createElement("figcaption");
+          cap.textContent = block.alt;
+          card.appendChild(cap);
+        }
+        containerEl.appendChild(card);
+      } else {
+        const p = document.createElement("div");
+        p.className = "rich-p";
+        const subLines = block.text.split("\n");
+        subLines.forEach((sl, sIdx) => {
+          if (sIdx > 0) p.appendChild(document.createElement("br"));
+          appendFormattedInline(p, sl);
+        });
+        containerEl.appendChild(p);
+      }
+    });
+
+    renderMath(containerEl);
+  }
+
   function toggleMuseHint(forceOpen = null) {
     if (!DOM.museHintWrap || !DOM.museHintBody || !DOM.btnToggleMuseHint) return;
     const isCurrentlyHidden = DOM.museHintBody.classList.contains("hidden");
@@ -1693,24 +1889,39 @@
       }
       const roundBadge = document.getElementById("quizRoundBadge");
       if (roundBadge) {
-        roundBadge.textContent = "🤖 AI 3비서 신작 5제";
+        roundBadge.textContent = "🤖 AI 3비서 신작 15제";
         roundBadge.classList.remove("hidden");
       }
       if (DOM.questionText) {
-        DOM.questionText.textContent = "뮤즈·피클·버드 3비서의 오늘의 전기기사 신작 5제를 불러오는 중입니다...";
+        DOM.questionText.textContent = "뮤즈·피클·버드 3비서의 오늘의 전기기사 신작 문항을 불러오는 중입니다...";
       }
       const res = await fetch(`/api/questions/ai-daily?date=${encodeURIComponent(state.todayDateStr)}&assistant=${encodeURIComponent(normalized)}`);
       const data = await res.json();
       state.aiDailyMeta = data;
       state.aiDailySetDate = data.setDate || data.date || state.todayDateStr;
 
+      const summary = data.assistantsSummary || { muse: 0, pickle: 0, bird: 0 };
+      const totalAll = (summary.muse || 0) + (summary.pickle || 0) + (summary.bird || 0);
+      if (roundBadge && totalAll > 0) {
+        roundBadge.textContent = `🤖 AI 3비서 신작 ${totalAll}제`;
+      }
+      if (DOM.aiAssistantChips) {
+        DOM.aiAssistantChips.forEach(btn => {
+          const k = btn.dataset.assistant;
+          if (k === "all") btn.textContent = `🤖 전체 ${totalAll || 15}제`;
+          else if (k === "muse") btn.textContent = `📘 뮤즈 (${summary.muse || 0})`;
+          else if (k === "pickle") btn.textContent = `📙 피클 (${summary.pickle || 0})`;
+          else if (k === "bird") btn.textContent = `🦜 버드 (${summary.bird || 0})`;
+        });
+      }
+
       if (DOM.aiDailyMetaInfo) {
         if (!data.questions || data.questions.length === 0) {
-          DOM.aiDailyMetaInfo.textContent = "아직 오늘의 AI 신작 5제가 도착하지 않았습니다. 매일 오전 03:00(KST) 뮤즈·피클·버드 3비서가 자동 출제합니다.";
+          DOM.aiDailyMetaInfo.textContent = "아직 오늘의 AI 신작 15제가 도착하지 않았습니다. 매일 오전 03:00(KST) 뮤즈·피클·버드 3비서가 각 5문제를 자동 출제합니다.";
         } else if (data.isLatestFallback) {
-          DOM.aiDailyMetaInfo.textContent = `📅 최근 출제 세트 (${data.setDate}) · 총 ${data.total}문항 · 매일 03:00 KST 자동 갱신 · 무료 힌트 포함`;
+          DOM.aiDailyMetaInfo.textContent = `📅 최근 출제 세트 (${data.setDate}) · 전체 ${totalAll}문항(현재 ${data.total}문항) · 표·도해·무료 힌트 포함`;
         } else {
-          DOM.aiDailyMetaInfo.textContent = `📅 ${data.setDate} 새벽 03:00 KST 출제 · 총 ${data.total}문항 · 뮤즈·피클·버드 3비서 무료 힌트 포함`;
+          DOM.aiDailyMetaInfo.textContent = `📅 ${data.setDate} 새벽 03:00 KST 출제 · 전체 ${totalAll}문항(뮤즈 ${summary.muse || 0} · 피클 ${summary.pickle || 0} · 버드 ${summary.bird || 0}) · 표·도해·무료 힌트 포함`;
         }
       }
 
@@ -2358,10 +2569,9 @@
       DOM.bookmarkBtn.classList.toggle("active", isBookmarked);
     }
 
-    // Question body & question snapshot gallery
+    // Question body & question snapshot gallery (supports GFM tables, circuit diagrams, inline images, KaTeX)
     if (DOM.questionText) {
-      DOM.questionText.textContent = normalizeBareLatex(q.question);
-      renderMath(DOM.questionText);
+      renderRichText(DOM.questionText, q.question);
     }
     renderMediaGallery(DOM.questionMediaGallery, media ? media.questionImages : null, { defaultCaption: "문제 그림/회로도 스냅샷" });
 
@@ -2373,14 +2583,14 @@
         if (DOM.museHintToggleLabel) {
           DOM.museHintToggleLabel.textContent = AI_HINT_BUTTON_LABELS[originKey] || "💡 뮤즈의 힌트 보기";
         }
-        DOM.museHintBody.textContent = normalizeBareLatex(String(q.hint).trim());
+        renderRichText(DOM.museHintBody, String(q.hint).trim());
         DOM.museHintBody.classList.add("hidden");
         DOM.btnToggleMuseHint.setAttribute("aria-expanded", "false");
         const chevron = document.getElementById("museHintChevron");
         if (chevron) chevron.textContent = "▼";
         DOM.museHintWrap.classList.remove("open", "hidden");
       } else {
-        DOM.museHintBody.textContent = "";
+        DOM.museHintBody.replaceChildren();
         DOM.museHintBody.classList.add("hidden");
         DOM.btnToggleMuseHint.setAttribute("aria-expanded", "false");
         DOM.museHintWrap.classList.remove("open");
@@ -2468,7 +2678,7 @@
     const answeredOption = state.userAnswers[q.id];
     const isAnswered = answeredOption !== undefined;
     if (isAnswered) {
-      if (DOM.explanationContent) DOM.explanationContent.textContent = normalizeBareLatex(q.explanation);
+      if (DOM.explanationContent) renderRichText(DOM.explanationContent, q.explanation);
 
       // KEC Revision Highlight Card
       if (DOM.kecDiffCard) {
@@ -2757,11 +2967,11 @@
       const rewardRes = claimAiDailyCompletionReward(state, setDate, score, multiplier);
       state.todayScore = Math.max(state.todayScore || 0, score);
 
-      if (DOM.resultTitle) DOM.resultTitle.textContent = "🤖 AI 3비서 신작 5제 완료!";
+      if (DOM.resultTitle) DOM.resultTitle.textContent = `🤖 AI 3비서 신작 ${total}제 완료!`;
       if (DOM.resultSubtitle) {
         DOM.resultSubtitle.textContent = rewardRes.alreadyClaimed
           ? `${setDate} 세트는 이미 포인트를 적립하셨습니다. 복습으로 실력을 다져 보세요!`
-          : `뮤즈·피클·버드 3비서 신작 5제 완주! (+${rewardRes.pointsAdded}P 적립)`;
+          : `뮤즈·피클·버드 3비서 신작 ${total}제 완주! (+${rewardRes.pointsAdded}P 적립)`;
       }
 
       state.pointMultiplier = 1;
@@ -4329,6 +4539,7 @@
       useItemHintLogic,
       isFreeHintQuestion,
       claimAiDailyCompletionReward,
+      parseRichBlocks,
       useItemCloverLogic,
       useItemTimemachineLogic,
       useItemMagnetLogic,

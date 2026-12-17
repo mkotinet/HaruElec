@@ -1,17 +1,17 @@
 # Graph Report - HaruElec  (2026-12-17)
 
 ## Corpus Check
-- 58 files · ~172,721 words
+- 58 files · ~173,586 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 9 file(s) not represented in the graph (top: .apk 3, .ipa 3, (none) 2)
 
 ## Summary
-- 749 nodes · 1263 edges · 42 communities (35 shown, 7 thin omitted)
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 57 edges (avg confidence: 0.85)
+- 752 nodes · 1268 edges · 44 communities (37 shown, 7 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 57 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e313049a`
+- Built from commit: `19430599`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -57,6 +57,8 @@
 - startServer
 - leaderboard_rounds.test.js
 - getQNetSchedule
+- build_300_questions.js
+- validateImportedQuestion
 
 ## God Nodes (most connected - your core abstractions)
 1. `initEvents()` - 53 edges
@@ -65,9 +67,9 @@
 4. `startServer()` - 24 edges
 5. `updateItemUI()` - 21 edges
 6. `saveLocalState()` - 19 edges
-7. `init()` - 18 edges
-8. `saveActiveQuizSession()` - 18 edges
-9. `renderQuestion()` - 18 edges
+7. `renderQuestion()` - 19 edges
+8. `init()` - 18 edges
+9. `saveActiveQuizSession()` - 18 edges
 10. `switchMode()` - 14 edges
 
 ## Surprising Connections (you probably didn't know these)
@@ -85,11 +87,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (42 total, 7 thin omitted)
+## Communities (44 total, 7 thin omitted)
 
 ### Community 0 - "server.js"
 Cohesion: 0.05
-Nodes (35): AI_ASSISTANT_META, AI_DAILY_SETS_FILE, ALLOWED_CORS_ORIGINS, ALLOWED_ORIGIN_TYPES, ALLOWED_SNAPSHOT_EXTS, authRateMap, crypto, CUSTOM_QUESTIONS_FILE (+27 more)
+Nodes (34): AI_ASSISTANT_META, AI_DAILY_SETS_FILE, ALLOWED_CORS_ORIGINS, ALLOWED_ORIGIN_TYPES, ALLOWED_SNAPSHOT_EXTS, authRateMap, crypto, CUSTOM_QUESTIONS_FILE (+26 more)
 
 ### Community 1 - "app.js"
 Cohesion: 0.09
@@ -113,10 +115,10 @@ Nodes (10): author, description, keywords, license, main, name, scripts, start (
 
 ### Community 6 - "app.js"
 Cohesion: 0.01
-Nodes (9): closeLuckyBox(), closeSnapshotLightbox(), dismissWhatsNewPopup(), loadChapterRegistry(), loadLocalState(), loadQNetSchedule(), loadRecipientOptions(), unlockAudio() (+1 more)
+Nodes (10): closeLuckyBox(), closeSnapshotLightbox(), dismissWhatsNewPopup(), loadChapterRegistry(), loadLocalState(), loadQNetSchedule(), loadRecipientOptions(), normalizeBareLatex() (+2 more)
 
 ### Community 8 - "merge_question_bank.js"
-Cohesion: 0.11
+Cohesion: 0.10
 Nodes (23): ALLOWED_ORIGINS, collectReferencedSnapshotUrls(), computeDedupeHash(), crypto, detectMediaFlag(), FORBIDDEN_FOREIGN_STANDARDS, fs, LEVEL_NAMES (+15 more)
 
 ### Community 9 - "playTone"
@@ -124,16 +126,16 @@ Cohesion: 0.40
 Nodes (5): correct(), finish(), messageChime(), playTone(), wrong()
 
 ### Community 10 - "build_250_questions.js"
-Cohesion: 0.06
-Nodes (19): allQuestions, fs, levelNames, outPath, path, sub1, sub2, sub3 (+11 more)
+Cohesion: 0.10
+Nodes (12): allQuestions, fs, levelNames, outPath, path, sub1, sub2, sub3 (+4 more)
 
 ### Community 11 - "ref_assert"
 Cohesion: 0.09
 Nodes (26): awardShieldForConsecutivePerfect(), isServerVersionNewer(), processShieldDecision(), rollLuckyBoxReward(), selectUnsolvedFirstQuestions(), shuffleArray(), useItem2xLogic(), useItem5050Logic() (+18 more)
 
 ### Community 12 - "createServerHandler"
-Cohesion: 0.09
-Nodes (25): authenticate(), checkAuthRateLimit(), computeDedupeHash(), createServerHandler(), detectImageFormat(), escapeHtmlServer(), generateToken(), getChapterRegistry() (+17 more)
+Cohesion: 0.10
+Nodes (22): authenticate(), checkAuthRateLimit(), computeDedupeHash(), createServerHandler(), detectImageFormat(), escapeHtmlServer(), generateToken(), getChapterRegistry() (+14 more)
 
 ### Community 13 - "manifest.json"
 Cohesion: 0.14
@@ -160,12 +162,12 @@ Cohesion: 0.18
 Nodes (8): dataDir, fs, path, questions, fs, levelNames, path, upgradedExisting
 
 ### Community 19 - "security_and_bugfixes.test.js"
-Cohesion: 0.21
+Cohesion: 0.23
 Nodes (11): mergeServerUserIntoState(), hashPassword(), hashPasswordLegacy(), verifyPassword(), assert, crypto, fs, http (+3 more)
 
 ### Community 24 - "atomicWriteJSON"
-Cohesion: 0.33
-Nodes (6): atomicWriteJSON(), saveAiDailySets(), saveDB(), saveLogs(), saveMessages(), savePushSubscriptions()
+Cohesion: 0.22
+Nodes (9): atomicWriteJSON(), getKSTTime(), loadLogs(), recordAccessLog(), saveAiDailySets(), saveDB(), saveLogs(), saveMessages() (+1 more)
 
 ### Community 25 - "getDailyQuestions"
 Cohesion: 0.67
@@ -226,6 +228,14 @@ Nodes (5): startServer(), assert, http, request(), runTests()
 ### Community 39 - "leaderboard_rounds.test.js"
 Cohesion: 0.60
 Nodes (4): assert, http, request(), runTests()
+
+### Community 42 - "build_300_questions.js"
+Cohesion: 0.17
+Nodes (7): allQuestions, fs, levelNames, new50, normalized, path, stats
+
+### Community 43 - "validateImportedQuestion"
+Cohesion: 0.67
+Nodes (3): containsTemplatePlaceholder(), isSafeMediaUrl(), validateImportedQuestion()
 
 ## Knowledge Gaps
 - **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.

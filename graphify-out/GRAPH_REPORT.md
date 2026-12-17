@@ -1,17 +1,17 @@
 # Graph Report - HaruElec  (2026-12-17)
 
 ## Corpus Check
-- 58 files · ~173,586 words
+- 58 files · ~174,493 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 9 file(s) not represented in the graph (top: .apk 3, .ipa 3, (none) 2)
 
 ## Summary
-- 752 nodes · 1268 edges · 44 communities (37 shown, 7 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 57 edges (avg confidence: 0.85)
+- 762 nodes · 1288 edges · 42 communities (36 shown, 6 thin omitted)
+- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 58 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `19430599`
+- Built from commit: `7e0acfb2`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -22,8 +22,6 @@
 - ref_http
 - haruelec
 - package.json
-- app.js
-- isStandalonePwa
 - merge_question_bank.js
 - playTone
 - build_250_questions.js
@@ -36,7 +34,6 @@
 - pdf_snapshot_extractor.py
 - ref_path
 - security_and_bugfixes.test.js
-- openPwaGuideModal
 - generate_pwa_icons.sh
 - public/sw.js
 - sw.js
@@ -66,8 +63,8 @@
 3. `showToast()` - 30 edges
 4. `startServer()` - 24 edges
 5. `updateItemUI()` - 21 edges
-6. `saveLocalState()` - 19 edges
-7. `renderQuestion()` - 19 edges
+6. `renderQuestion()` - 20 edges
+7. `saveLocalState()` - 19 edges
 8. `init()` - 18 edges
 9. `saveActiveQuizSession()` - 18 edges
 10. `switchMode()` - 14 edges
@@ -87,15 +84,15 @@
 ## Import Cycles
 - None detected.
 
-## Communities (44 total, 7 thin omitted)
+## Communities (42 total, 6 thin omitted)
 
 ### Community 0 - "server.js"
 Cohesion: 0.05
 Nodes (34): AI_ASSISTANT_META, AI_DAILY_SETS_FILE, ALLOWED_CORS_ORIGINS, ALLOWED_ORIGIN_TYPES, ALLOWED_SNAPSHOT_EXTS, authRateMap, crypto, CUSTOM_QUESTIONS_FILE (+26 more)
 
 ### Community 1 - "app.js"
-Cohesion: 0.09
-Nodes (75): apply5050ToCurrentOptions(), checkAppVersionUpdate(), checkDateTransition(), checkUnreadMessages(), checkWhatsNewPopup(), claimAiDailyCompletionReward(), clearActiveQuizSession(), escapeHtml() (+67 more)
+Cohesion: 0.07
+Nodes (90): appendFormattedInline(), apply5050ToCurrentOptions(), checkAppVersionUpdate(), checkDateTransition(), checkUnreadMessages(), checkWhatsNewPopup(), claimAiDailyCompletionReward(), clearActiveQuizSession() (+82 more)
 
 ### Community 2 - "build_questions.js"
 Cohesion: 0.18
@@ -112,10 +109,6 @@ Nodes (22): command, container_name, environment, healthcheck, image, networks, 
 ### Community 5 - "package.json"
 Cohesion: 0.18
 Nodes (10): author, description, keywords, license, main, name, scripts, start (+2 more)
-
-### Community 6 - "app.js"
-Cohesion: 0.01
-Nodes (10): closeLuckyBox(), closeSnapshotLightbox(), dismissWhatsNewPopup(), loadChapterRegistry(), loadLocalState(), loadQNetSchedule(), loadRecipientOptions(), normalizeBareLatex() (+2 more)
 
 ### Community 8 - "merge_question_bank.js"
 Cohesion: 0.10
@@ -182,8 +175,8 @@ Cohesion: 0.20
 Nodes (9): appJsCode, assert, fn, fs, imgQ, lockedQ, path, positions (+1 more)
 
 ### Community 28 - "ai_daily_ui.test.js"
-Cohesion: 0.11
-Nodes (17): aiHintRes, aiOriginHintRes, assert, firstClaim, fs, indexHtml, mockAiState, mockAiStateWithItems (+9 more)
+Cohesion: 0.09
+Nodes (22): aiHintRes, aiOriginHintRes, assert, blocks, diagBlock, firstClaim, fs, imgBlocks (+14 more)
 
 ### Community 29 - "qnet_public_api.js"
 Cohesion: 0.29
@@ -218,8 +211,8 @@ Cohesion: 0.50
 Nodes (4): assert, http, request(), runTests()
 
 ### Community 37 - "openSnapshotLightbox"
-Cohesion: 0.50
-Nodes (5): normalizeImageList(), openSnapshotLightbox(), renderMediaGallery(), sanitizeExternalUrl(), updateLightboxView()
+Cohesion: 0.28
+Nodes (9): isTableSeparatorLine(), normalizeBareLatex(), normalizeImageList(), openSnapshotLightbox(), parseRichBlocks(), parseTableRow(), renderMediaGallery(), sanitizeExternalUrl() (+1 more)
 
 ### Community 38 - "startServer"
 Cohesion: 0.47
@@ -238,7 +231,7 @@ Cohesion: 0.67
 Nodes (3): containsTemplatePlaceholder(), isSafeMediaUrl(), validateImportedQuestion()
 
 ## Knowledge Gaps
-- **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
@@ -252,7 +245,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `runTests()` connect `server.test.js` to `startServer`?**
   _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **Should `app.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.08912280701754385 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06642246642246642 - nodes in this community are weakly interconnected._
 - **Why does `escapeHtml()` connect `app.js` to `security_and_bugfixes.test.js`, `app.js`?**
   _High betweenness centrality (0.004) - this node is a cross-community bridge._
 - **Should `haruelec` be split into smaller, more focused modules?**
